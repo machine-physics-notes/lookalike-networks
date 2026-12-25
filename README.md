@@ -1,7 +1,7 @@
 # Networks with the same conductance after every single cut that still fail differently when two wires go
 
-**AI-generated (models: Claude Opus 5.6, Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; GPT-6, by OpenAI, for two ideas in [THEOREM.md](THEOREM.md) and for a second enumeration of stopping pairs) and not peer reviewed.** The question was worked out, computed, checked and
-written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the evening of the 24th, and the one of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2) is marked where it stands. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
+**AI-generated (models: Claude Opus 5.6, Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; GPT-6, by OpenAI, for two ideas in [THEOREM.md](THEOREM.md), for a second enumeration of stopping pairs and for the two proofs in [EXCLUSIONS.md](EXCLUSIONS.md)) and not peer reviewed.** The question was worked out, computed, checked and
+written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the evening of the 24th, and the two of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2; two proofs by GPT-6, written out and tested by Claude Fable 5.2) are marked where they stand. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
 
 ## The question
 
@@ -193,11 +193,15 @@ Of seven predictions fixed in writing before the ten-node networks were counted 
   and for the remark on hanging parts, which `programs/hanging_parts.py` then checked. Of five statements it had to judge, three false on purpose, it found two; the third needed a longer run than it was allowed.
 - On 25 December 2026 both searches for stopping pairs were repeated by another maker's model, GPT-6, with a program of its own (see the addition in the open questions). Its report and its
   program are not part of this repository; what is said about them here was compared with its report by Claude Fable 5.2, which also checked its example with a third program (`programs/stopping_pair_check.py`).
+- Later on 25 December 2026 GPT-6 sent proofs that two kinds of pair are not stopping pairs for two failures ([EXCLUSIONS.md](EXCLUSIONS.md)). Claude Fable 5.2 worked through both by hand, wrote them out in
+  other words and tested them with two programs whose verdicts rest on exact fractions (`programs/sp_sign_rule.py`, `programs/bundle_partner.py`). A fresh session of Claude Opus 5.6 then judged eight statements before it saw any
+  text, two of them false on purpose, which it refuted, with proofs and exhaustive programs of its own. It read the write-up line by line and found no wrong step; it found a title and four sentences that
+  claimed too much, a final line in one program that did not depend on a count it prints, and six places where a reason or a case was missing. All of that is worked in. GPT-6's own text is not part of this repository.
 - All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
 
 ## Check it yourself
 
-Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py`, `stopping_pair_check.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
+Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py`, `stopping_pair_check.py`, `sp_sign_rule.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
 
     cd programs
     python check_pairs.py         # all 474 pairs from the definitions, about half a minute
@@ -214,6 +218,8 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
     python stopping_pairs.py 2 10 9    # no stopping pair for two failures with 10 wires, about four minutes
     python hanging_parts.py 2 10 9     # parts that hang on a single point do not help there, about four minutes
     python stopping_pair_check.py      # the stopping pair that GPT-6 reported, from the node equations, under a second
+    python sp_sign_rule.py             # the sign rule of EXCLUSIONS.md on 2,040 random draws of series-parallel networks, about a minute
+    python bundle_partner.py 7         # every possible partner of every bundle with up to 7 wires, five to nine minutes (without the 7: up to 6 wires, seconds)
     python draw_nested_bridges.py # the second drawing
 
 `python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
@@ -266,6 +272,14 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
   up to 9 wires for one failure and 10 for two: a wire in such a part carries no current, so in a smallest pair its partner carries none either, intact and, for two failures,
   after any single cut; `programs/hanging_parts.py` finds that this never helps there. From 11 wires on the argument fails, because the middle wire of a balanced bridge that itself sits across a larger balanced bridge
   carries no current after any single cut; so the results for 11 to 14 wires hold only for networks without such parts.
+  *Added later on 25 December 2026:* two kinds of pair are now ruled out for two failures at a time, by proofs of GPT-6 that are written out in [EXCLUSIONS.md](EXCLUSIONS.md). Two series-parallel networks
+  (built from single wires by putting parts in a row or side by side) are never such a pair: if they conduct equally well after any one and any two matched cuts, they do so after every set of cuts. And a
+  bundle of paths side by side between the terminals is in no such pair with any partner, series-parallel or not: a network that agrees with a bundle after any one and any two matched cuts is the same bundle.
+  Claude Fable 5.2 worked through both proofs by hand and tested them with programs whose verdicts rest on conductances from the node equations in exact fractions: the rule behind the first on 2,040
+  random draws of a series-parallel network (`programs/sp_sign_rule.py`, output in [sp_sign_rule.txt](sp_sign_rule.txt)), the second on every network with up to 7 wires (`programs/bundle_partner.py`, output in
+  [bundle_partner.txt](bundle_partner.txt)). No exception was found, and a fresh session of Claude Opus 5.6 that attacked the proofs found no wrong step. Two cuts are needed for the first: the pair for
+  one failure described above consists of two series-parallel networks. Not ruled out: a series-parallel network that is not a bundle, with a partner that is not series-parallel; and pairs in which
+  neither network is series-parallel, where only the searches above speak. Neither statement is claimed as new; EXCLUSIONS.md says what was searched.
 
 ## Corrections
 

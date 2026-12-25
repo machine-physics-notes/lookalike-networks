@@ -1,0 +1,16 @@
+Bundles against every network with the same number of unit wires, run 2026-12-25 14:21 UTC, Python 3.14.3, numpy 2.5.5
+teeth: the ten-wire pair for one failure: equal after no cut and every single cut: True | sets of cuts that disconnect exactly one of the two: 256 | pairs of cuts with different conductance: 25 of 45 | matchings equal after two cuts: 0
+m = 2: bundles 2 | networks gone through 6 | same conductance as a bundle 2 | same single-cut list too 2 | exactly the same lists after 0, 1 and 2 cuts 2
+        with a matching of the wires 2 (matchings 4) | matchings whose cut sets differ: 0 | partners that are not the same bundle: 0
+m = 3: bundles 3 | networks gone through 56 | same conductance as a bundle 5 | same single-cut list too 5 | exactly the same lists after 0, 1 and 2 cuts 5
+        with a matching of the wires 5 (matchings 22) | matchings whose cut sets differ: 0 | partners that are not the same bundle: 0
+m = 4: bundles 5 | networks gone through 715 | same conductance as a bundle 154 | same single-cut list too 19 | exactly the same lists after 0, 1 and 2 cuts 19
+        with a matching of the wires 19 (matchings 240) | matchings whose cut sets differ: 0 | partners that are not the same bundle: 0
+m = 5: bundles 7 | networks gone through 11628 | same conductance as a bundle 591 | same single-cut list too 95 | exactly the same lists after 0, 1 and 2 cuts 95
+        with a matching of the wires 95 (matchings 4104) | matchings whose cut sets differ: 0 | partners that are not the same bundle: 0
+m = 6: bundles 11 | networks gone through 230230 | same conductance as a bundle 17606 | same single-cut list too 586 | exactly the same lists after 0, 1 and 2 cuts 586
+        with a matching of the wires 586 (matchings 116800) | matchings whose cut sets differ: 0 | partners that are not the same bundle: 0
+m = 7: bundles 15 | networks gone through 5379616 | same conductance as a bundle 135366 | same single-cut list too 4272 | exactly the same lists after 0, 1 and 2 cuts 4272
+        with a matching of the wires 4272 (matchings 4581600) | matchings whose cut sets differ: 0 | partners that are not the same bundle: 0
+seconds: 355
+ALL CHECKS HOLD: True

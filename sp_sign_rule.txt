@@ -1,0 +1,19 @@
+Exact test of the sign rule for series-parallel networks, run 2026-12-25 14:12 UTC, Python 3.14.3, seed 20261225
+
+== unit wires: sizes 2 to 12 wires, 120 networks per size
+networks 1320 | pairs of wires 34320: series ancestor 17115, parallel ancestor 17205 (D < 0: 6609, D = 0: 10596)
+pairs where the rule fails: 0 | pairs where the opposite rule fails (control): 34320
+trees rebuilt from the signs alone: 1320 of 1320
+sets of cuts where the rebuilt tree and the node equations were compared: 408000, different: 0
+
+== random conductances p/q with p, q from 1 to 9: sizes 2 to 10 wires, 80 networks per size
+networks 720 | pairs of wires 13200: series ancestor 6918, parallel ancestor 6282 (D < 0: 2656, D = 0: 3626)
+pairs where the rule fails: 0 | pairs where the opposite rule fails (control): 13200
+trees rebuilt from the signs alone: 720 of 720
+
+== contrast: the bridge of five unit wires (not series-parallel); wires 0: a-c, 1: a-d, 2: c-b, 3: d-b, 4: c-d, terminals a and b
+D_ij: 01: -1/5, 02: 3/10, 03: 2/15, 04: -1/10, 12: 2/15, 13: 3/10, 14: -1/10, 23: -1/5, 24: -1/10, 34: -1/10
+the signs happen to fit a tree, ('P', (('L', 4), ('S', (('P', (('L', 0), ('L', 1))), ('P', (('L', 2), ('L', 3))))))), but that tree gives the wrong conductance for 22 of 32 sets of cuts, the first of them ()
+
+TOTAL: 2040 networks, 47520 pairs, rule wrong on 0, trees rebuilt 2040, cut sets compared 408000, different 0
+ALL CHECKS HOLD: True
