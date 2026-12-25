@@ -1,0 +1,16 @@
+Faults planted in partner_search.py, run 2026-12-25 20:19 UTC, Python 3.14.3, numpy 2.5.5; every copy is run for up to 6 wires
+unchanged program: ALL CHECKS HOLD: True (exit 0)
+fault 1  every network that is not series-parallel is lost: ALL CHECKS HOLD: False (exit 1)
+fault 2  no two shapes are ever put into one group: ALL CHECKS HOLD: False (exit 1)
+fault 3  a shape is compared only with itself: ALL CHECKS HOLD: False (exit 1)
+fault 4  sets of exactly three cuts are never compared: ALL CHECKS HOLD: False (exit 1)
+fault 5  the loops are never compared: ALL CHECKS HOLD: False (exit 1)
+fault 6  the floating-point step drops networks with small currents: ALL CHECKS HOLD: False (exit 1)
+fault 7  none of the dropped networks is solved exactly: ALL CHECKS HOLD: False (exit 1)
+fault 8  every second network of the complete list is never looked at: ALL CHECKS HOLD: False (exit 1)
+fault 9  sets of cuts that leave three wires or fewer are never compared: ALL CHECKS HOLD: False (exit 1)
+fault 10  the source is left out when the loops are compared: ALL CHECKS HOLD: False (exit 1)
+fault 11  every list of matchings is cut off after 1,000: ALL CHECKS HOLD: False (exit 1)
+fault 12  where A has a reversal, every matching is called different later and with other loops: ALL CHECKS HOLD: False (exit 1)
+fault 13  of a dropped network only the first wire is tried as an idle wire: ALL CHECKS HOLD: False (exit 1)
+the unchanged program ends with True and every one of the 13 faulty copies with False: True

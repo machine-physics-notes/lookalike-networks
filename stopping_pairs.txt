@@ -1,5 +1,5 @@
 STOPPING PAIRS, every run behind the addition to README.md of 24 December 2026, with everything it printed.
-AI-generated (model: Claude Opus 5.5, by Anthropic), not checked by a person. Run on 24 December 2026 (Pacific time) with the two programs in programs/, one
+AI-generated (model: Claude Opus 5.5, by Anthropic), not checked by a person. Run on 24 December 2026 with the two programs in programs/, one
 thread each, at low priority on a desktop computer that was busy with other work, so the times vary.
 
 python stopping_pairs.py K M N   every network with M wires and 3 to N points, the terminals counted, that survives any K cuts; several wires between two

@@ -1,0 +1,9 @@
+From two cuts to every set of cuts, run 2026-12-25 20:02 UTC, Python 3.14.3, seed 20261225
+series-parallel networks 108 (3 to 12 wires) | sets of three or more cuts predicted from the numbers after at most two cuts: 26592 | predicted wrongly: 0
+random networks drawn 1057 (5 to 10 wires on 4 to 6 points) | with current in every wire and no reversal: 60 series-parallel and 25 that are not | sets predicted: 40492 | predicted wrongly: 0
+   three of those that are not series-parallel: 01 03 03 02 01 03 23 12 12 13 ; 23 12 24 13 01 04 24 13 02 03 ; 24 13 03 34 34 02 14 02 03 12
+control 1, networks with current in every wire and WITH a reversal: 60 | the recipe goes wrong in 60 of them (12290 of 32531 sets)
+the cut of ALL wires, expression of step 7 with the smaller roots at b = x: equal to C in 85 of the 85 networks without reversal | above C in 60 of the 60 networks with a reversal | there the routine, which solves linear equations, gives a wrong value for the cut of all wires in 7 | the wires of the pairs with a reversal do not join the terminals by themselves in 40, and in 40 of these the routine gives C
+the bridge with two doubled arms, 7 wires: series-parallel False | idle wires [] | reversals [] | sets predicted 99, wrongly 0
+control 2, the same network with the larger root at one pair: pairs with two different roots 21 of 21 | the recipe then goes wrong for 21 of them
+ALL CHECKS HOLD: True

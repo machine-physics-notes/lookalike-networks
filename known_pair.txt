@@ -1,0 +1,22 @@
+Two pairs with idle wires against Statement 3, run 2026-12-25 18:01 UTC, Python 3.14.3
+pair 1, 14 wires (a bridge inside a bridge):
+    first network: series-parallel False | wires without current [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] | single cuts that strictly reverse a current: 0 []
+    second network: series-parallel False | wires without current [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] | single cuts that strictly reverse a current: 0 []
+    sets of cuts with different conductance, by number of cuts: 0: 0 of 1, 1: 0 of 14, 2: 0 of 91, 3: 80 of 364, 4: 320 of 1001, 5: 516 of 2002, 6: 428 of 3003, 7: 192 of 3432, 8: 44 of 3003, 9: 4 of 2002, 10: 0 of 1001, 11: 0 of 364, 12: 0 of 91, 13: 0 of 14, 14: 0 of 1
+    the same wires are idle in both: True | sets of cuts with different conductance: 1584 | of these without an idle wire: 0, without a wire that carries current: 0 | sets of cuts made of wires with current only: 16, all equal: True
+    no single cut reverses a current: first network True, second network True
+    reading: the pair agrees after up to two cuts and differs after three (80 sets of three, 1584 sets in all, as counted before).
+    sets of cuts that stop one of the two networks and not the other: 64 (by number of cuts: {6: 4, 7: 32, 8: 24, 9: 4}) | fewest cuts that stop the first network: 2, the second: 2 | a stopping pair for two failures: False
+    reading: it does not contradict Statement 3, because both networks have idle wires.  Every set of cuts after which they differ contains an idle wire and a wire with current, as the remark on idle wires says.  So the condition that EVERY wire carries current cannot be left out: here a network without any reversal has a partner that differs after three cuts.
+pair 2, 8 wires (one network, matched in two ways):
+    first network: series-parallel False | wires without current [4, 5, 6, 7] | single cuts that strictly reverse a current: 0 []
+    second network: series-parallel False | wires without current [4, 5, 6, 7] | single cuts that strictly reverse a current: 0 []
+    sets of cuts with different conductance, by number of cuts: 0: 0 of 1, 1: 0 of 8, 2: 0 of 28, 3: 16 of 56, 4: 8 of 70, 5: 0 of 56, 6: 0 of 28, 7: 0 of 8, 8: 0 of 1
+    the same wires are idle in both: True | sets of cuts with different conductance: 24 | of these without an idle wire: 0, without a wire that carries current: 0 | sets of cuts made of wires with current only: 16, all equal: True
+    no single cut reverses a current: first network True, second network True
+    reading: the pair agrees after up to two cuts and differs after three (16 sets of three, 24 sets in all, as counted before).
+    sets of cuts that stop one of the two networks and not the other: 8 (by number of cuts: {4: 8}) | fewest cuts that stop the first network: 2, the second: 2 | a stopping pair for two failures: False
+    reading: it does not contradict Statement 3, because both networks have idle wires.  Every set of cuts after which they differ contains an idle wire and a wire with current, as the remark on idle wires says.  So the condition that EVERY wire carries current cannot be left out: here a network without any reversal has a partner that differs after three cuts.
+    pair 2 after the cuts of its wires 1, 5 and 6: 1/2 and 4/7 (expected 1/2 and 4/7: True)
+    pair 2 after the cuts of its wires 2, 3, 5 and 6: 0 and 1/4 (expected 0 and 1/4: True)
+ALL CHECKS HOLD: True

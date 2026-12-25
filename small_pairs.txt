@@ -1,0 +1,9 @@
+The smallest pair that agrees after single cuts and differs later, run 2026-12-25 19:54 UTC, Python 3.14.3
+m = 1: lists of wires 4 | different tables of conductances 2 | groups that agree after no cut and every single cut: 2 | of these with tables that differ after more cuts: 0 (pairs of different tables in them: 0)
+m = 2: lists of wires 29 | different tables of conductances 5 | groups that agree after no cut and every single cut: 5 | of these with tables that differ after more cuts: 0 (pairs of different tables in them: 0)
+m = 3: lists of wires 321 | different tables of conductances 18 | groups that agree after no cut and every single cut: 18 | of these with tables that differ after more cuts: 0 (pairs of different tables in them: 0)
+m = 4: lists of wires 4900 | different tables of conductances 101 | groups that agree after no cut and every single cut: 97 | of these with tables that differ after more cuts: 2 (pairs of different tables in them: 6)
+        a group with conductance 1 uncut and 2/3, 2/3, 2/3, 2/3 after the single cuts: 3 different tables | numbers of cuts at which they differ: [2] | the networks in it, wires sorted: 02 02 12 12
+        a group with conductance 1 uncut and 1/2, 1/2, 1/2, 1/2 after the single cuts: 3 different tables | numbers of cuts at which they differ: [2] | the networks in it, wires sorted: 02 03 12 13
+the example of the text, 02 21 03 31 against 02 31 03 21: conductance uncut 1 and 1 | after each single cut 1/2, 1/2, 1/2, 1/2 and 1/2, 1/2, 1/2, 1/2 | after the cut of the first two wires 1/2 and 0 | sets of cuts at which the two differ: 4 of 16
+ALL CHECKS HOLD: True

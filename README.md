@@ -1,7 +1,7 @@
 # Networks with the same conductance after every single cut that still fail differently when two wires go
 
-**AI-generated (models: Claude Opus 5.6, Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; GPT-6, by OpenAI, for two ideas in [THEOREM.md](THEOREM.md), for a second enumeration of stopping pairs and for the two proofs in [EXCLUSIONS.md](EXCLUSIONS.md)) and not peer reviewed.** The question was worked out, computed, checked and
-written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the evening of the 24th, and the two of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2; two proofs by GPT-6, written out and tested by Claude Fable 5.2) are marked where they stand. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
+**AI-generated (models: Claude Opus 5.6, Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; GPT-6, by OpenAI, for two ideas in [THEOREM.md](THEOREM.md), for a second enumeration of stopping pairs and for the proofs in [EXCLUSIONS.md](EXCLUSIONS.md); Claude Sonnet 5.6, by Anthropic, for a literature search reported there) and not peer reviewed.** The question was worked out, computed, checked and
+written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the 24th, and the three of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2; two proofs by GPT-6 and later a third, written out and tested by Claude Fable 5.2) are marked where they stand. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository. (Edited on 25 December 2026: a remark on the time of day was taken out of this paragraph and out of the second line of stopping_pairs.txt; nothing else was changed there.)
 
 ## The question
 
@@ -197,11 +197,19 @@ Of seven predictions fixed in writing before the ten-node networks were counted 
   other words and tested them with two programs whose verdicts rest on exact fractions (`programs/sp_sign_rule.py`, `programs/bundle_partner.py`). A fresh session of Claude Opus 5.6 then judged eight statements before it saw any
   text, two of them false on purpose, which it refuted, with proofs and exhaustive programs of its own. It read the write-up line by line and found no wrong step; it found a title and four sentences that
   claimed too much, a final line in one program that did not depend on a count it prints, and six places where a reason or a case was missing. All of that is worked in. GPT-6's own text is not part of this repository.
+- Still later on 25 December 2026 GPT-6 sent a third proof (Statement 3 of [EXCLUSIONS.md](EXCLUSIONS.md)). Claude Fable 5.2 worked through it by hand, wrote it out in other words and tested it with six
+  programs (`programs/partner_search.py` on every network with up to 8 wires in which every wire carries current, `sp_no_reversal.py`, `proof_steps.py`, `from_two_cuts.py`, `known_pair.py`, `small_pairs.py`; a seventh, `partner_search_faults.py`, plants faults in the search program to see that its last line notices them). Four fresh
+  sessions of Claude Opus 5.6 attacked it: three had GPT-6's text, each after judging statements of which some were false on purpose, and all of those were refuted; the fourth had the statement only and
+  proved it on its own. None found a wrong step. They found a wrong sentence in a remark that the proof does not use, reasons that GPT-6's text leaves out, five weaknesses in four of the test programs, which
+  are mended, and two smaller examples. A session of Claude Sonnet 5.6 searched the literature. Two more fresh sessions of Claude Opus 5.6 then attacked the write-up and the programs, again after judging
+  statements of which four were false on purpose (all four refuted). They found no wrong step and no wrong number in the outputs. They found one reason in the proof that was attached to the wrong half of
+  a sum, five places where a short reason or a case was missing, four loose wordings, sentences that said more than the programs do, a last line of the search program that did not depend on the counts the text relies on,
+  and a sentence about four wires that no program backed. All of that is mended too (the sixth program and the one that plants faults are new), and the programs that were changed were run again. In a third round two more fresh sessions of Claude Opus 5.6, after the same kind of blind test (four planted false statements, all refuted), went through these repairs. Again no wrong step and no wrong number. Two of the repairs were wrong themselves (a bracket in step 1, and a sentence that called unproved what two lines prove), some sentences still said too much, and of 17 faults that the referee planted in copies of the search program nine left its last line at True. Seven of the nine are caught now and are planted again by `partner_search_faults.py`; the other two are named there. No referee has seen the state after these last repairs. EXCLUSIONS.md has the details.
 - All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
 
 ## Check it yourself
 
-Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py`, `stopping_pair_check.py`, `sp_sign_rule.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
+Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py`, `stopping_pair_check.py`, `sp_sign_rule.py`, `sp_no_reversal.py`, `proof_steps.py`, `from_two_cuts.py`, `known_pair.py`, `small_pairs.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
 
     cd programs
     python check_pairs.py         # all 474 pairs from the definitions, about half a minute
@@ -220,6 +228,13 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
     python stopping_pair_check.py      # the stopping pair that GPT-6 reported, from the node equations, under a second
     python sp_sign_rule.py             # the sign rule of EXCLUSIONS.md on 2,040 random draws of series-parallel networks, about a minute
     python bundle_partner.py 7         # every possible partner of every bundle with up to 7 wires, five to nine minutes (without the 7: up to 6 wires, seconds)
+    python partner_search.py 8         # Statement 3 of EXCLUSIONS.md on every network with up to 8 wires in which every wire carries current, twenty to thirty-five minutes (without the 8: up to 6 wires, a quarter of a minute)
+    python partner_search_faults.py    # thirteen faults planted in copies of that program, each run up to 6 wires: its last line must turn to False every time, three to five minutes
+    python sp_no_reversal.py           # no cut reverses a current in any series-parallel network with up to 8 wires, nor in 360 random larger ones (from 10 wires on: random sets of three or more cuts), a minute or two
+    python proof_steps.py              # steps 1 to 5 of the proof of Statement 3 on 1,000 random networks, about half a minute
+    python from_two_cuts.py            # the recipe of that proof: from the numbers after two cuts to every set of cuts, about a minute
+    python known_pair.py               # two pairs with idle wires, of 14 and of 8 wires, held against Statement 3, a few seconds
+    python small_pairs.py              # why two cuts are asked for: the smallest networks that agree after every single cut and differ after two, a second or two
     python draw_nested_bridges.py # the second drawing
 
 `python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
@@ -241,6 +256,8 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
 - That the first sign of warming up measures the fourth moment of the currents in a resistor network, and that it is related to breakdown, is known: Rammal, Tannous, Breton and Tremblay, Phys. Rev. Lett. 54, 1718 (1985), for noise; Dubson, Hui,
   Weissman and Garland, Phys. Rev. B 39, 6807 (1989), for heating; Yagil, Deutscher and Bergman, Phys. Rev. Lett. 69, 1423 (1992), for the current at which thin metal films break down (abstracts read). We found no use of the second sign, the U⁵
   term, to tell double failures apart, in a short search.
+- *Added on 25 December 2026:* that the currents in a series-parallel network keep their directions whatever the resistances are is classical: Duffin, *Topology of series-parallel networks*,
+  J. Math. Anal. Appl. 10, 303 (1965), [doi:10.1016/0022-247X(65)90125-3](https://doi.org/10.1016/0022-247X(65)90125-3), Theorem 0 together with Theorem 3 (read in a scanned copy). Statement 3 of [EXCLUSIONS.md](EXCLUSIONS.md) needs it for cut wires, and proves that case directly.
 - The [edge reconstruction conjecture](https://en.wikipedia.org/wiki/Reconstruction_conjecture) says that a graph with at least four edges is fixed by the list of its *graphs* with one edge removed. The pairs here do not touch it:
   an inspector knows only one number, the conductance, of each network with one wire removed.
 - No earlier list or count of networks with equal single-failure data and different double failures was found. That means: not found in a limited number of searches of the web, OpenAlex, zbMATH and
@@ -280,6 +297,14 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
   [bundle_partner.txt](bundle_partner.txt)). No exception was found, and a fresh session of Claude Opus 5.6 that attacked the proofs found no wrong step. Two cuts are needed for the first: the pair for
   one failure described above consists of two series-parallel networks. Not ruled out: a series-parallel network that is not a bundle, with a partner that is not series-parallel; and pairs in which
   neither network is series-parallel, where only the searches above speak. Neither statement is claimed as new; EXCLUSIONS.md says what was searched.
+  *Added still later on 25 December 2026:* the first of these two cases is now ruled out as well, by a third proof of GPT-6 (Statement 3 in [EXCLUSIONS.md](EXCLUSIONS.md)): no series-parallel network is in
+  such a pair, whatever its partner. More generally, a network in which every wire carries current and no single cut reverses the current in another wire is in no such pair: if a partner conducts
+  equally well after any one and any two matched cuts, it does so after every set of cuts. It follows that a pair for two failures is of one of two kinds: both networks have wires without current,
+  the same ones; or every wire carries current in both and each of them has a cut that reverses a current. For the second kind, `programs/partner_search.py` went through every network with up to 8 wires
+  in which every wire carries current: no two of them agree after any one and any two matched cuts and differ after a larger set of cuts. (Every partner it met is the same network drawn differently, with
+  the same loops; so the search shows that, with current in every wire and at most 8 wires, agreement up to two cuts always forced the same loops, and nothing about partners of another kind.) Networks with wires without current can differ
+  later, already with 8 wires (`programs/known_pair.py`), but the examples known are not pairs of the kind asked for. Four fresh AI sessions attacked the proof before it was written out here, one of them
+  without seeing it, and four more attacked the write-up and the programs afterwards, in two rounds; none found a wrong step, and EXCLUSIONS.md says what they did find. This statement is not claimed as new either; its part about series-parallel networks is in a paper of 1965 (see "Known before, and credit").
 
 ## Corrections
 

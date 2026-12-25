@@ -1,0 +1,16 @@
+Steps of the proof on random networks, run 2026-12-25 18:44 UTC, Python 3.14.3, seed 20261225
+first batch: networks 700 (3 to 9 wires on 3 to 7 points; 149 drawn with the terminals not joined, at most 60 kept) | with an idle wire: 431 | wires that P sends to zero, in all networks together: 586 | networks with a current that a single cut reverses: 26
+        pairs of wires whose two projected directions lie on one line: 2865 | pairs that use the larger root: 51 | steps tried in this batch: (a) 700, (b) 700, (c) 4262, (d) 4262, (e) 35101, (f) 7694, (g) 4351, (h) 1657, (i) 1686, (j) 9724
+second batch: networks 300, each with a current that a single cut reverses (7 to 10 wires on 4 to 6 points; 2119 drawn to find them, seed 20261226) | with an idle wire: 60 | pairs that use the larger root: 703 | networks whose reversal the steps did not meet: 0
+step (a): tried 1000, failed 0
+step (b): tried 1000, failed 0
+step (c): tried 6978, failed 0
+step (d): tried 6978, failed 0
+step (e): tried 61632, failed 0
+step (f): tried 18173, failed 0
+step (g): tried 13106, failed 0
+step (h): tried 2484, failed 0
+step (i): tried 2583, failed 0
+step (j): tried 21114, failed 0
+step (d) in detail: formula (2) itself in 6340 single cuts; in the other 638 the cut wire is sent to zero by P (586 in the first batch, 52 in the second), the formula does not exist, and what is checked is that the cut changes no current
+ALL CHECKS HOLD: True
