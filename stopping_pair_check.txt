@@ -1,0 +1,15 @@
+Check of the reported stopping pair, run 2026-12-25 10:32 UTC, Python 3.14.3
+reported first network : [(0, 2), (0, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 4), (2, 5), (3, 6), (3, 7)]
+reported second network: [(0, 2), (1, 2), (0, 3), (0, 4), (1, 5), (1, 6), (3, 7), (4, 7), (5, 7), (6, 7)]
+nothing removed: 1 and 1 | equal: True
+one matched removal, first | second: 1/2 | 1/2, 1/2 | 1/2, 5/6 | 5/6, 5/6 | 5/6, 5/6 | 5/6, 5/6 | 5/6, 5/6 | 5/6, 5/6 | 5/6, 5/6 | 5/6, 5/6 | 5/6
+all ten single removals agree: True | values in the first network: {'1/2': 2, '5/6': 8}
+pairs of removals that disconnect the first : [[(0, 2), (0, 3)]]
+pairs of removals that disconnect the second: [] (of 45 pairs)
+for information, matched double removals with equal conductance: 20 of 45 (not required for one cut)
+conventions, first: {'wire between the terminals': False, 'every point used': True, 'points that hold a hanging part': [], 'fewest wires at a point': 2}
+conventions, second: {'wire between the terminals': False, 'every point used': True, 'points that hold a hanging part': [], 'fewest wires at a point': 2}
+IS A STOPPING PAIR FOR ONE CUT UNDER THE STATED CONVENTIONS: True
+same two networks as the first pair of this page, terminals as they are: first False, second True
+same two networks as the first pair of this page, terminals exchanged: first True, second True
+the first pair of this page, by this program: nothing removed 1 and 1; single removals as sorted lists agree: True (1/2, 1/2, 5/6, 5/6, 5/6, 5/6, 5/6, 5/6, 5/6, 5/6); pairs that disconnect the first: [[(3, 1), (6, 1)]], the second: []

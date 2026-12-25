@@ -1,7 +1,7 @@
 # Networks with the same conductance after every single cut that still fail differently when two wires go
 
-**AI-generated (models: Claude Opus 5.6 and Claude Opus 5.5, by Anthropic, and for two ideas in [THEOREM.md](THEOREM.md) GPT-6, by OpenAI) and not peer reviewed.** The question was worked out, computed, checked and
-written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the evening of the 24th. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
+**AI-generated (models: Claude Opus 5.6, Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; GPT-6, by OpenAI, for two ideas in [THEOREM.md](THEOREM.md) and for a second enumeration of stopping pairs) and not peer reviewed.** The question was worked out, computed, checked and
+written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the evening of the 24th, and the one of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2) is marked where it stands. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
 
 ## The question
 
@@ -191,11 +191,13 @@ Of seven predictions fixed in writing before the ten-node networks were counted 
 - The addition on stopping pairs, in the open questions, was read by a fresh session of Claude Opus 5.5 that got the question, the definitions and the program. It repeated both searches up to 10 wires
   with programs of its own, and its numbers of groups agree with ours. It found the pair with at most one wire between two points that is shown now, and asked for the list of runs, for the counting of points
   and for the remark on hanging parts, which `programs/hanging_parts.py` then checked. Of five statements it had to judge, three false on purpose, it found two; the third needed a longer run than it was allowed.
+- On 25 December 2026 both searches for stopping pairs were repeated by another maker's model, GPT-6, with a program of its own (see the addition in the open questions). Its report and its
+  program are not part of this repository; what is said about them here was compared with its report by Claude Fable 5.2, which also checked its example with a third program (`programs/stopping_pair_check.py`).
 - All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
 
 ## Check it yourself
 
-Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
+Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py`, `stopping_pair_check.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
 
     cd programs
     python check_pairs.py         # all 474 pairs from the definitions, about half a minute
@@ -211,6 +213,7 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
     python stopping_pairs.py example   # two smallest stopping pairs for one failure, about a second
     python stopping_pairs.py 2 10 9    # no stopping pair for two failures with 10 wires, about four minutes
     python hanging_parts.py 2 10 9     # parts that hang on a single point do not help there, about four minutes
+    python stopping_pair_check.py      # the stopping pair that GPT-6 reported, from the node equations, under a second
     python draw_nested_bridges.py # the second drawing
 
 `python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
@@ -252,6 +255,12 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
   Both conduct 1, and every single cut leaves 1/2 (two of the wires) or 5/6 (the other eight) in both. Cutting the last wire of both rows stops the first, while no two cuts stop the second
   (`python stopping_pairs.py example`, which also checks a pair with double wires). For two failures at a time there is none with at most 10 wires, none with 11 or 12 wires on at most 8 points
   and none with 13 or 14 wires on at most 7 points, the terminals counted, also when several wires may join two points (`programs/stopping_pairs.py`; [stopping_pairs.txt](stopping_pairs.txt) lists every run with its time and result).
+  *Added on 25 December 2026:* GPT-6 (by OpenAI, working in Codex) enumerated stopping pairs with a program of its own, from the definitions. For one failure at a time it finds the same minimum of
+  10 wires and, as its example, the pair described above with the two terminals exchanged. For two failures at a time it finds none with at most 10 wires and reports none with 11 wires on any
+  number of points; that last run was not repeated by us. Wherever its search and ours cover the same networks the numbers of groups are equal: 22, 73, 282 and 1,099 for 6 to 9 wires and one
+  failure, 55, 247 and 1,156 for 8 to 10 wires and two failures. Its example was checked once more in exact fractions by a third program, from the node equations
+  (`programs/stopping_pair_check.py`, output in [stopping_pair_check.txt](stopping_pair_check.txt)). This was a second program, not a blind test: a note of ours had told it the minimum for
+  one failure and the negative results for two. By its own account it did not open this repository, the addition above or our programs for this work.
   The search leaves out wires between the terminals and parts that hang on a single point. The first costs nothing: only a wire between the terminals lowers the conductance by exactly 1,
   so it has to be matched with another such wire; take both out, and every reading drops by exactly 1 in both, so the other cuts that stop the first network would, together with that wire, stop the second. The second costs nothing where the search is complete,
   up to 9 wires for one failure and 10 for two: a wire in such a part carries no current, so in a smallest pair its partner carries none either, intact and, for two failures,
