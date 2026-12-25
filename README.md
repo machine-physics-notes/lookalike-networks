@@ -1,0 +1,252 @@
+# Networks with the same conductance after every single cut that still fail differently when two wires go
+
+**AI-generated (models: Claude Opus 5.6, by Anthropic, and for two ideas in [THEOREM.md](THEOREM.md) GPT-6, by OpenAI) and not peer reviewed.** The question was worked out, computed, checked and
+written up by sessions of the first model on 23 and 24 December 2026. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
+
+## The question
+
+Take a network of equal wires with two terminals, at most one wire between any two points. Measure how well it conducts. Take out one wire, measure, put it back,
+and do this for every wire. Does the complete list of results tell how badly the loss of **two** wires can hurt? (The wiring diagram is not known, and the list does not say which value belongs to which
+wire. A network here is a graph together with its two terminals.)
+
+## The answer
+
+**No, not even together with the following data of the intact network.** There are pairs of networks that agree on
+
+- the conductance between the terminals,
+- the complete list of conductances after each single cut,
+- the number of wires at every node, the spectrum of the Laplacian matrix, and the answer at the terminals to a voltage of any frequency (same capacitance to
+  earth at every node),
+
+that both survive any two cuts, and whose worst two cuts still leave different conductances. **Nine is the smallest number of nodes.** Two of the nine-node pairs have only 15 wires.
+In the one drawn here the worst two cuts leave 15/37 = 0.405 of one wire in the first box and 52/99 = 0.525 in the second:
+
+![A smallest pair](smallest_pair.svg)
+
+**In plain words.** Two parts of equal strength have changed places: one direct wire, and two paths of two wires side by side. Both places carry the same voltage while all is well, and both give way equally
+when a current is pushed through them. So every wire carries exactly the current it carried before, and any single cut costs the same. But the direct wire now has other neighbours. In box 1 it ends at
+terminal A, whose two other wires carry 0.45 and 0.25 (at one volt). Lose the direct wire and the one with 0.45, and A hangs on a single path of two wires. In box 2 it ends at terminal B, whose two other
+wires carry 0.35 each. Lose the direct wire and one of them, and B still has a whole wire to a point with two further connections. What the list of single cuts cannot say is *how much of a lost wire's load
+lands on which other wire*. (A line is drawn thicker the more current it carries.)
+
+**After a single cut only this one number agrees.** The currents in the other wires after the single cuts tell 469 of the 474 pairs below apart, and the answer at the terminals to one alternating voltage after the
+single cuts tells 353 of them apart. So this is not a gap in the usual inspection of power grids, which looks at the load of every line after every single failure.
+
+**Testing more failures at a time does not settle it either, however many.** For every k there are two networks that give exactly the same reading after every set of up to k cuts, even if one
+writes down which wires were cut. Yet some k + 1 cuts take almost everything from the first, while no k + 1 cuts take more than a little from the second. The trick is a balanced bridge: whatever sits in its
+middle carries no current, and cannot be noticed, until one of its sides is cut. With k bridges inside each other, a weak spot in the innermost middle shows up only after k + 1 cuts.
+[More on this below](#more-failures-at-a-time); proof and sizes are in [THEOREM.md](THEOREM.md).
+
+That single failures do not simply add up to double ones has long been known to people who run power grids (see below). What is added here are explicit pairs with
+the same conductance after every single cut, a complete count of the small ones, a test of what tells them apart, and the theorem for any number of failures.
+
+## The complete count
+
+All two-connected graphs (still in one piece after the loss of any one node) with 3 to 10 nodes, every pair of nodes as terminals. "Look-alike" means equal in
+everything listed above; the exact definitions are in [definitions.txt](definitions.txt).
+
+| nodes | graphs | terminal placements that survive any two cuts | look-alike groups that hold two or more graphs | look-alike groups with different worst two cuts |
+|---|---|---|---|---|
+| 3 to 7 | 538 | 7,104 | 0 | 0 |
+| 8 | 7,123 | 147,958 | 30 | 0 |
+| 9 | 194,066 | 5,671,114 | 975 | **16** |
+| 10 | 9,743,542 | 382,134,327 | 34,182 | **458** |
+
+- The last column also counts groups on one graph: in 41 of the 458 ten-node pairs both networks are the same graph, measured between different terminals. [ten_nodes.txt](ten_nodes.txt) has the last row by number of wires.
+- If only the conductance and the list of single cuts are known, the first groups with different worst two cuts appear at eight nodes: 4, then 57 and 1,589.
+- Nine stays the smallest number of nodes if all connected graphs are allowed: from 3 to 8 nodes (12,111 graphs) there is no such group, with nine nodes there are 18.
+- From nine nodes on there are such pairs for every number of nodes: one can join the same extra path to the terminals of both boxes of the smallest pair (short proof in `programs/larger_pairs.py`).
+- The largest difference among the 16 + 458 pairs: after the worst two cuts the weaker network keeps 69% of what the stronger one keeps.
+
+So for equal wires and up to ten nodes these data settle the worst two cuts, except in 16 + 458 groups. With the conductance and the single cuts alone the exceptions are 4 + 57 + 1,589 groups. The usual shortcut (cut the worst wire, then the worst of what is left) misses the true worst
+two cuts in 4.8% of the ten-node placements that survive any two cuts.
+
+`pairs.json` holds all 474 pairs with the values after the worst two cuts.
+
+## Why it happens
+
+**Exchange lemma.** Let two parts X and Y of a network, without a common wire and without a terminal inside, each be joined to the rest at two nodes, and let both have the same conductance between
+their two end nodes. Suppose that in the intact network both places carry the same voltage, and that a unit current sent through the network from one end of a place to its
+other end raises the same voltage there for both places (terminals held at zero). Then exchanging X and Y changes neither the conductance between the terminals nor any single cut.
+
+*Proof.* Each place still holds a conductor of the same strength g, so nothing changes outside, neither intact nor when a wire outside the two parts is cut. Cutting a wire inside X
+turns X into a conductor of some other strength g + δ. The conductance between the terminals then changes by δv²/(1 + δT), where v is the voltage over the place
+with one volt between the terminals, and T the voltage that the unit current raises there, both in the intact network. These two numbers are the same at both places. The same holds for Y. (The denominator can only vanish if
+nothing else joins the ends of the place, not even through the terminals. Then v = 0, and the cut changes nothing.) ∎
+
+Two cuts inside the two parts also cost the same in both networks. When the two strengths change by δ₁ and δ₂, the conductance changes by wᵀ(D⁻¹ + M)⁻¹w, with w = (v, v), D = diag(δ₁, δ₂) and M = ((T, S), (S, T)),
+where S is the voltage that a unit current through one place raises at the other. This does not change when δ₁ and δ₂ change places. So with one or two cuts, only a cut inside one part
+together with a cut outside both can tell the two networks apart, because the two places have different neighbours. In the picture both places have v = 1/2 and T = 1/4.
+That the number of wires at the nodes, the spectrum and the answer to alternating voltage agree as well does not follow from the lemma. It is an extra condition, and the listed pairs meet it.
+
+Every one of the 474 pairs differs in one of two ways:
+
+| what differs between the two networks | 9 nodes | 10 nodes |
+|---|---|---|
+| two parts of equal strength have changed places, and different wires carry current | 12 | 259 |
+| the parts that carry current are the same; only idle wires sit elsewhere | 4 | 199 |
+
+An idle wire joins two points at the same voltage. It carries nothing while all is intact, but after a cut it may carry a lot. (In 39 of the 259 the wires that differ carry
+current only once the resistance changes with the load, and 40 of the 203 pairs of the second row are exchanges as well.) All 311 exchanges fulfil the two conditions of the lemma. For the other 163 pairs, idle wires that
+sit elsewhere without an exchange, we have no general reason why the lists of single cuts agree; it is checked, not explained.
+
+With more nodes these two ways are not everything. In a pair with 13 nodes and 22 wires (`programs/larger_pairs.py`) an exchange comes together with a part that is turned round between its two end nodes. For a steady current, turning a part round
+never changes anything outside it, whatever is cut: the order of parts in a row does not matter. (Graph theorists call it a Whitney 2-switch.)
+
+## More failures at a time
+
+**Theorem.** For every k ≥ 1 and every whole number N ≥ 2 there are two networks of equal wires, with at most one wire between any two points, and a one-to-one match between their wires, such that
+
+- (a) after any k or fewer cuts in the first network and the matching cuts in the second, the two conduct exactly equally well;
+- (b) some k + 1 cuts leave at most the share 1/N of the conductance of the first network, while any k + 1 cuts leave at least the share 1 − 1/N of that of the second.
+
+[THEOREM.md](THEOREM.md) has the proof and the sizes. For N = 10, that is 10% against 90%, 146 wires are enough when k = 1 and 16,229 when k = 2. No such pair can have fewer than (k + 2)² · k/(k + 1) · (N − 2)²/(N − 1) wires, here 32 and 76. If the two networks, the match included, are
+equal except for a part that hangs on two points and has neither terminal inside it (a terminal may be one of the two points), and one of the k + 1 cuts lies outside this part, as in the drawing, more than (N − 1)³ wires are needed, and more than 4(N − 2)⁴ if the two parts are in turn equal except for a smaller part that hangs on two points, with a cut between the two. The constructions reach these powers of N.
+
+So in general the complete results of all tests with up to k failures, names included, do not tell what fraction k + 1 failures can take. (With equal wires there is one simple limit: each lost wire costs at most the
+conductance of one wire. Take the voltages of the damaged network; putting the wire back adds at most (full voltage)² × 1 to the power. The limit says nothing here, because for large N these networks conduct far less than one wire.)
+
+![Two networks that agree after any one or two cuts](nested_bridges.svg)
+
+*The idea, drawn for k = 2.* Two strong rails, one from terminal A and one from terminal B (S and T in the proof), are joined by weak rungs. Two crossed rungs and the pieces of rail beside them form a balanced bridge: on the way from the upper to the lower rail the voltage divides in the proportion
+L : 1 at one of its two inner points and L·L : L at the other. These points have the same voltage, so no current goes further to the right, and nothing there can be noticed as long as this bridge is whole. The two bridges hide the last rung from any one or two cuts.
+After the loss of both red wires the last rung carries nearly all the current, and now it matters whether it is one wire or four paths.
+
+**Try it with twelve resistors.** With resistors of different sizes the same trick fits on a small board, for k = 2. A and B are the terminals.
+
+| resistor | box 1 | box 2 |
+|---|---|---|
+| A–m, B–m | 10 kΩ, 10 Ω | the same |
+| A–n, B–n | 100 kΩ, 100 Ω | the same |
+| m–x, n–x | 1 kΩ, 10 Ω | the same |
+| m–y, n–y | 100 kΩ, 1 kΩ | the same |
+| between x and y | one of 10 Ω (three more of 10 Ω hang loose at y, in a triangle) | four of 10 Ω, two paths of two |
+
+| taken out | box 1 reads | box 2 reads |
+|---|---|---|
+| nothing | 9.10 kΩ | 9.10 kΩ |
+| B–m | 10.01 kΩ | 10.01 kΩ |
+| B–m and n–x | 10.81 kΩ | 10.81 kΩ |
+| B–m, n–x and one resistor between x and y | **52.7 kΩ** | **10.8 kΩ** |
+
+All 12 single and all 66 double removals give equal readings. With resistors that are off by up to 5% the third removal still shows a factor between 4.4 and 5.4: a reading can only rise when a resistor does, so the extremes are one box with every resistor 5% high and the other with every resistor 5% low (200 simulated pairs of boxes give 4.6 to 5.2). Two separately built boxes then differ by up to about 10% after fewer removals; if the same eight
+outer resistors are used and only the middle is exchanged, by about 0.01% (200 simulated boxes, `programs/two_boxes.py`). Nobody has built it.
+
+What to make of it:
+
+- For the yes-or-no question whether anything still gets through, the statement is easy: a network can survive any k cuts and not k + 1. The point here is that exact numbers do not help either.
+- **In these networks one more place to measure replaces k further failures.** Between the inner points of the innermost bridge one cut is enough to see the difference. At the terminals it takes k + 1, however large k is.
+- The theorem is about a box whose wiring is not known. Whoever knows the wiring can compute everything.
+- Unlike the 474 pairs, these networks do not agree in the listed data of the intact network: the numbers of wires at the points of the last rung differ.
+- With equal wires and one wire in every arm the networks are very small, 4k + 4 wires, and (a) holds in the same way. But the difference after k + 1 cuts is then at most 12.5% of the larger reading for k = 1 and 0.95% for k = 2.
+- The smallest pair for k = 2 that stays in one piece after the loss of any point has nine points and 14 wires, once more a bridge inside a bridge. Two independent searches agree on that; they are not included here. The pair itself is checked in full by `programs/nested_bridges.py`.
+
+## Which extra measurement tells them apart
+
+The first four rows and the last were chosen on the 16 nine-node pairs and fixed in writing before the 458 ten-node pairs were measured. The two rows about single cuts were added after a review.
+
+| measurement | where | separates (of 458) |
+|---|---|---|
+| list of the voltages over all wires | inside, nothing cut | 0 |
+| voltage and own response of every wire | inside, nothing cut | 163 |
+| first sign of warming up under a stronger current (the U³ term; it follows from the first row) | terminals, nothing cut | 0 |
+| **second sign of warming up** (the U⁵ term of the current) | terminals, nothing cut | 230 |
+| currents in all other wires after each single cut | inside, single cuts | 453 |
+| answer to one alternating voltage after each single cut | terminals, single cuts | 337 |
+| the usual shortcut: the most important wire stays out while every other wire is cut in turn | terminals, double cuts | 449 |
+
+"Warming up" means that every wire follows the law i = v − εv³. The "own response" of a wire is the voltage over it when a unit current is pushed through it from end to end, with the terminals held at zero.
+
+- In 121 of the 458 pairs both terminals are wired to every other node. These pairs were known before the count, and neither the U⁵ term nor the alternating voltage separates any of them. Of the other 337 the U⁵ term
+  separates 230, the alternating voltage all, and the shortcut 328.
+- The U⁵ term separates 230 of the 259 pairs in which different wires carry current, and in 210 of the 230 it is larger in the weaker network. Under a strong current every wire weakens
+  a little according to its own load, and the loads move. How strongly one wire acts on another enters both the U⁵ term and the formula for a double cut. That is why the term often shows the difference; but it does not
+  decide it, for in 20 pairs it points the wrong way.
+- If the wires that differ stay idle, no steady current through the intact network can show the difference. That is so in all 203 pairs of the second row above, for every law that all wires share, that is the same in both
+  directions and in which the current always grows with the voltage (proof in `programs/explain_pairs.py`, function `still_idle`).
+- This is a principle, not a practical test: the U⁵ term is a correction to a correction, and real wires are never exactly equal. We have not tried it.
+
+Of seven predictions fixed in writing before the ten-node networks were counted and measured, six held. One missed: "outside those 121 pairs at least nine in ten are exchanges"
+(it is 295 of 337, 87.5%). Two of the six can be proved, so they were no risk. All seven are listed in [definitions.txt](definitions.txt).
+
+## How it was checked
+
+- The count was made with whole numbers only (numbers of spanning trees). A second program, written by another AI session from the definitions alone, solves the node equations in
+  fractions. Its values agree for every graph with up to nine nodes and for a random sample of 20,000 graphs from each number of wires with ten nodes (all graphs where there are fewer). For eight nodes it also made the whole count on its own.
+  This count can be repeated with `programs/second_census.py`; the graph-by-graph comparison is not included here.
+  Groups are found by comparing 64-bit fingerprints of the whole numbers. No collision was seen, and the listed pairs are checked without fingerprints.
+- A further session of Claude Opus 5.6 repeated the whole count for three to ten nodes from the definitions, with programs of its own, and found the same numbers. It confirmed all 474 pairs with every single and double cut,
+  found the 13-node pair, and asked for the corrections that are made here. (Its programs are not included here.)
+- A third program takes the definitions literally, really removes every pair of wires, and repeats the count up to eight nodes, also for connected graphs that are not two-connected. All its numbers are the same.
+- GPT-6 (OpenAI Codex) counted once more with a program of its own and other methods, up to nine nodes: nothing up to eight nodes, 16 pairs with nine, 18 if all connected graphs are allowed. They are the same 16 pairs, graph by graph, with the same values.
+  It had seen the number 16 in a summary, but neither the methods nor the pairs. (Its program is not included here.)
+- The lists of graphs are complete: the totals agree with OEIS [A002218](https://oeis.org/A002218) and [A001349](https://oeis.org/A001349), and for every number of wires with the number of labelled
+  two-connected graphs from their generating function (the comparison for each number of wires is not included here).
+- All 474 pairs were confirmed one by one by a short program without any shortcut (`programs/check_pairs.py`).
+- The theorem has a proof. `programs/nested_bridges.py` confirms it in fractions for k = 1, 2 and 3: for small networks by really making the cuts (every set of up to k + 1, for the ladder with 100 wires every set of up to two), for large ones by going through every kind of set. `programs/lower_bounds.py` tries the steps of the lower bounds on random networks, also in fractions. An earlier version of the theorem, with far larger networks,
+  was reviewed by a fresh session that first solved the problem on its own. Two more fresh sessions of Claude Opus 5.6 read the proofs as they stood then, line by line, and tested them with programs of their own, one the constructions, the other the lower bounds.
+  They found no wrong step, but sentences around the proofs that promised too much, because a condition was missing; and they found smaller networks and sharper bounds. The passages that came out of this (the pair with 12N + 26 wires, part (e),
+  "a single pair is enough", the bounds in (d)) were then read line by line and tested by one more session of the same model. It found no wrong step either, but three sentences of this page that dropped a condition and a case left out of a proof.
+  Each of the three sessions also had to judge five statements of which three were false on purpose, and found them. All of that is worked in ([credit](THEOREM.md#credit)).
+- All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
+
+## Check it yourself
+
+Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs also numba.
+
+    cd programs
+    python check_pairs.py         # all 474 pairs from the definitions, about half a minute
+    python explain_pairs.py       # in which way each pair differs, about a quarter of a minute
+    python measure_pairs.py       # the table of measurements, about half a minute
+    python larger_pairs.py        # the pair with 13 nodes, and pairs with every number of nodes, seconds
+    python census.py 9            # the complete count for five to nine nodes, under a minute
+    python second_census.py full  # the independent count for eight nodes, about two minutes
+    python literal_census.py 8    # the literal count for up to eight nodes, about a minute
+    python nested_bridges.py      # the theorem for up to three failures at a time, about half a minute
+    python lower_bounds.py        # the steps behind the smallest possible number of wires, on random networks, about half a minute
+    python two_boxes.py           # the two boxes with twelve resistors, a few seconds
+    python draw_nested_bridges.py # the second drawing
+
+`python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
+`draw_smallest_pair.py` computes every number in the first picture and draws it.
+
+## Known before, and credit
+
+- That double failures are not the sum of single ones, and formulas for double failures with a term for the mutual influence of the two wires:
+  Kaiser, Strake and Witthaut, *Collective effects of link failures in linear flow networks*, [arXiv:1909.00774](https://arxiv.org/abs/1909.00774); Turitsyn and Kaplunovich, *Fast algorithm for N-2 contingency problem*, [arXiv:1211.0728](https://arxiv.org/abs/1211.0728);
+  Güler, Gross and Liu, *Generalized line outage distribution factors*, IEEE Trans. Power Systems 22, 879 (2007).
+- Different graphs with equal spectra (cospectral graphs), and nodes that look alike to the spectrum (cospectral vertices), are an old subject; the pairs here agree in more than that and differ in what two cuts do. The nearest electrical relatives are the
+  [resistance-equivalent graphs](https://mathworld.wolfram.com/Resistance-EquivalentGraphs.html): different graphs with the same collection of resistances between all pairs of nodes. They too begin at nine nodes, with 11 pairs.
+  There nothing is cut, and one measures between all nodes, not between two terminals. A way to build many of them: Xu, Zhou and Pan, *A method for constructing graphs with the same resistance spectrum*,
+  [arXiv:2403.06096](https://arxiv.org/abs/2403.06096) (abstract read).
+- Finding the broken wire of a *known* network from a few resistance measurements between its nodes: Fiedorowicz and Basu, *Identifying faulty edges in resistive electrical networks*, [arXiv:2512.23527](https://arxiv.org/abs/2512.23527).
+- That one fault can hide another is well known in the testing of digital circuits, under the name *masking*: Dias, *Fault masking in combinational logic circuits*, IEEE Trans. Computers, 1975 ([abstract](https://doi.org/10.1109/T-C.1975.224249)
+  read). In flow networks a connection that keeps the effects of a failure on one side is called a *network isolator* ([Kaiser, Latora and Witthaut 2021](https://doi.org/10.1038/s41467-021-23292-9)); the balanced bridge, known since Christie (1833) and Wheatstone (1843), is a
+  small one. What is added here is that bridges inside each other hide a weakness of any size from all tests with up to k cuts, in exact numbers, and how many wires that takes. Which part came from which model is said in [THEOREM.md](THEOREM.md#credit).
+- That the first sign of warming up measures the fourth moment of the currents in a resistor network, and that it is related to breakdown, is known: Rammal, Tannous, Breton and Tremblay, Phys. Rev. Lett. 54, 1718 (1985), for noise; Dubson, Hui,
+  Weissman and Garland, Phys. Rev. B 39, 6807 (1989), for heating; Yagil, Deutscher and Bergman, Phys. Rev. Lett. 69, 1423 (1992), for the current at which thin metal films break down (abstracts read). We found no use of the second sign, the U⁵
+  term, to tell double failures apart, in a short search.
+- The [edge reconstruction conjecture](https://en.wikipedia.org/wiki/Reconstruction_conjecture) says that a graph with at least four edges is fixed by the list of its *graphs* with one edge removed. The pairs here do not touch it:
+  an inspector knows only one number, the conductance, of each network with one wire removed.
+- No earlier list or count of networks with equal single-failure data and different double failures was found. That means: not found in a limited number of searches of the web, OpenAlex, zbMATH and
+  Zenodo. The same holds for the theorem: eight web searches and short searches of OpenAlex, GitHub and Zenodo on 24 December 2026 found no earlier version, and it is simple enough that one may well exist. **Not searched:** Google Scholar, patents, work not in English.
+  A specialist will rightly say that the mutual term had to be missing somewhere; the point is the explicit pairs.
+
+## Open
+
+- Does every look-alike pair with different worst two cuts come from a chain of exchanges, parts turned round and moves of idle wires? (Parts that are joined to the rest at three or more nodes can be exchanged in the same way.)
+  Is there one with 11 or 12 nodes that needs more than one step?
+- How large can the difference be if the listed data of the intact network agree as well? In all pairs found here the weaker network keeps at least 69% of what the stronger one keeps. The theorem allows any difference, but its networks agree intact only in the conductance,
+  not in the numbers of wires at the points or in the spectrum.
+- How many places to measure are needed before the results of single failures fix, or usefully bound, those of double ones?
+- **How many wires does the theorem need for k = 2?** One question comes first. Are there two networks that conduct equally well after any two matched cuts, although some three cuts stop the first one completely and no three cuts stop the second? If there is a single such pair, a number of wires in
+  proportion to N is enough. If there is none, at least the order N² is needed; the best we have is N³, and what lies between would still be open. For one failure at a time such pairs exist.
+
+## Corrections
+
+Open an issue. A wrong number, a gap in the lemma or a missed reference is exactly what this repository asks for. Corrections are recorded with a date next to the claim they change;
+published text is not rewritten in silence.
+
+## Licence
+
+Text, data and pictures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Programs: MIT licence. See `LICENSE`.

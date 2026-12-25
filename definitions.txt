@@ -1,0 +1,53 @@
+DEFINITIONS for "Networks with the same conductance after every single cut that still fail differently when two wires go"
+
+1. NETWORK.  A connected graph with n numbered nodes and m edges, at most one edge between two nodes.  Every edge is a wire of conductance 1.
+   Two different nodes are the terminals (also called ports); which of the two is which does not matter.  A graph with its two terminals is called a
+   PLACEMENT.  All n(n-1)/2 pairs of nodes count as placements, also if a symmetry of the graph maps one onto another.
+   Graphs that differ only in the names of their nodes are one graph.  TWO-CONNECTED: still in one piece after any one node is taken out.
+
+2. CONDUCTANCE C.  The current that flows in at one terminal and out at the other when the voltage between them is 1.  Every other node takes the voltage at which
+   the currents of its wires add up to zero.  Parts that have come loose from both terminals are left out.  If the terminals are no longer joined, C = 0.
+
+3. SINGLE CUTS.  C after taking out one wire, for every wire; the LIST OF SINGLE CUTS is the sorted list of these m numbers, without saying which number belongs to
+   which wire.  DOUBLE CUTS: the same for every pair of wires.  WORST TWO CUTS: the smallest of the double-cut values.
+   A placement SURVIVES ANY TWO CUTS if this smallest value is not zero.
+
+4. DATA OF THE INTACT NETWORK.  L is the Laplacian matrix (on the diagonal the number of wires at a node, -1 for each wire).  The data are
+     - the sorted list of the numbers of wires at the nodes,
+     - the traces of L, L^2, ..., L^n   (they fix the eigenvalues of L),
+     - for k = 1, ..., n the entries (L^k)ss, (L^k)tt, (L^k)st that belong to the terminals s and t; the terminals may change places, in the same way for all k.
+       Together with the traces they fix the answer at the terminals to a voltage of any frequency when every node has the same capacitance to earth.
+
+5. LOOK-ALIKE.  Two placements with the same n that agree in C, in the list of single cuts and in all data of point 4.
+   ("What an inspector sees" in the output of the counting programs means: only C and the list of single cuts agree.)
+   A GROUP holds all placements that look alike.  Groups are counted when they have at least two members; "on two or more graphs" when the members do not all
+   sit on the same graph.
+
+6. PAIR.  From every group of two-connected networks that survive any two cuts and do not all have the same value after the worst two cuts: the member with
+   the smallest value (WEAKER) and the one with the largest value (STRONGER).  16 groups for n = 9 and 458 for n = 10 give the 474 pairs of pairs.json.
+
+7. THE USUAL SHORTCUT.  Take out a wire whose loss alone hurts most, then the wire whose loss now hurts most.  If several wires tie in the first step, each
+   is tried and the best result counts.  It "misses" if its result is larger than the value after the worst two cuts.
+
+8. IDLE WIRE.  A wire that carries no current in the intact network.  Judged for ordinary wires, i = v, and numerically for two laws in which the resistance changes
+   with the load, i = v + v^3 and i = v + v^5.
+   EXCHANGE.  A BLOCK is a set of wires that is joined to the rest at two nodes only and has no terminal inside.  An exchange takes two blocks without a common wire that
+   have the same conductance between their two end nodes, and puts each in the place of the other, either way round.  The two conditions of the exchange lemma
+   (equal voltage and equal own response at the two places) are not part of this definition; programs/explain_pairs.py tests them for every exchange it finds.
+   Two networks are THE SAME if renaming the inner nodes, and perhaps changing the places of the terminals, makes them equal.
+
+9. MEASUREMENTS that might tell the members of a pair apart: see the head of programs/measure_pairs.py.  N and AC were added after a review.
+
+10. THE THEOREM FOR MORE FAILURES AT A TIME uses points 1 to 3, with any set of wires taken out in place of one, and a one-to-one match between the wires of the two networks:
+   the result of a test is the conductance together with the names of the wires that were cut.  It does not use point 4.  Added on 24 December 2026, after the counts.
+
+11. FIXED IN WRITING BEFORE THE TEN-NODE NETWORKS WERE COUNTED, on 23 December 2026:
+     P1  All 121 pairs in which both terminals are wired to each of the other eight nodes are found.                               held
+     P2  At least 90 of 100 other pairs are exchanges.                                                                             MISSED: 295 of 337
+     P3  The usual shortcut misses in 3 to 6 of 100 placements with ten nodes.                                                     held: 4.2 of all, 4.8 of those that survive any two cuts
+    and before the ten-node pairs were measured, on 24 December 2026:
+     Q1  Exchanges that fulfil the two conditions of the lemma change neither the voltages, nor the own responses of the wires, nor the U^3 term.                              held (it has a proof)
+     Q2  For the 121 pairs of P1 the U^5 term is zero in both networks.                                                            held (it has a proof)
+     Q3  Of the other 337 pairs the U^5 term separates at least 60 of 100, and it is larger in the weaker network at least         held: 68 and 91
+         90 times out of 100.
+     Q4  Taking out the most important wire and then the worst of the rest separates at least 95 of 100 pairs.                      held: 98
