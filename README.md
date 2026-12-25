@@ -1,7 +1,7 @@
 # Networks with the same conductance after every single cut that still fail differently when two wires go
 
-**AI-generated (models: Claude Opus 5.6, by Anthropic, and for two ideas in [THEOREM.md](THEOREM.md) GPT-6, by OpenAI) and not peer reviewed.** The question was worked out, computed, checked and
-written up by sessions of the first model on 23 and 24 December 2026. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
+**AI-generated (models: Claude Opus 5.6 and Claude Opus 5.5, by Anthropic, and for two ideas in [THEOREM.md](THEOREM.md) GPT-6, by OpenAI) and not peer reviewed.** The question was worked out, computed, checked and
+written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the evening of the 24th. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository.
 
 ## The question
 
@@ -188,11 +188,14 @@ Of seven predictions fixed in writing before the ten-node networks were counted 
   They found no wrong step, but sentences around the proofs that promised too much, because a condition was missing; and they found smaller networks and sharper bounds. The passages that came out of this (the pair with 12N + 26 wires, part (e),
   "a single pair is enough", the bounds in (d)) were then read line by line and tested by one more session of the same model. It found no wrong step either, but three sentences of this page that dropped a condition and a case left out of a proof.
   Each of the three sessions also had to judge five statements of which three were false on purpose, and found them. All of that is worked in ([credit](THEOREM.md#credit)).
+- The addition on stopping pairs, in the open questions, was read by a fresh session of Claude Opus 5.5 that got the question, the definitions and the program. It repeated both searches up to 10 wires
+  with programs of its own, and its numbers of groups agree with ours. It found the pair with at most one wire between two points that is shown now, and asked for the list of runs, for the counting of points
+  and for the remark on hanging parts, which `programs/hanging_parts.py` then checked. Of five statements it had to judge, three false on purpose, it found two; the third needed a longer run than it was allowed.
 - All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
 
 ## Check it yourself
 
-Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs also numba.
+Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`, `lower_bounds.py`, `two_boxes.py` and the two drawing programs need nothing else, the others numpy, the first two counting programs, `stopping_pairs.py` and `hanging_parts.py` also numba.
 
     cd programs
     python check_pairs.py         # all 474 pairs from the definitions, about half a minute
@@ -205,6 +208,9 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
     python nested_bridges.py      # the theorem for up to three failures at a time, about half a minute
     python lower_bounds.py        # the steps behind the smallest possible number of wires, on random networks, about half a minute
     python two_boxes.py           # the two boxes with twelve resistors, a few seconds
+    python stopping_pairs.py example   # two smallest stopping pairs for one failure, about a second
+    python stopping_pairs.py 2 10 9    # no stopping pair for two failures with 10 wires, about four minutes
+    python hanging_parts.py 2 10 9     # parts that hang on a single point do not help there, about four minutes
     python draw_nested_bridges.py # the second drawing
 
 `python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
@@ -241,6 +247,16 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
 - How many places to measure are needed before the results of single failures fix, or usefully bound, those of double ones?
 - **How many wires does the theorem need for k = 2?** One question comes first. Are there two networks that conduct equally well after any two matched cuts, although some three cuts stop the first one completely and no three cuts stop the second? If there is a single such pair, a number of wires in
   proportion to N is enough. If there is none, at least the order N² is needed; the best we have is N³, and what lies between would still be open. For one failure at a time such pairs exist.
+  *Added later on 24 December 2026:* for one failure at a time the smallest such pairs have 10 wires. In one of them each network has 8 points and at most one wire between two points:
+  the first is two rows side by side, each a square of four wires, entered and left at opposite corners, and then one wire; the second is a row of two such squares beside a row of two wires.
+  Both conduct 1, and every single cut leaves 1/2 (two of the wires) or 5/6 (the other eight) in both. Cutting the last wire of both rows stops the first, while no two cuts stop the second
+  (`python stopping_pairs.py example`, which also checks a pair with double wires). For two failures at a time there is none with at most 10 wires, none with 11 or 12 wires on at most 8 points
+  and none with 13 or 14 wires on at most 7 points, the terminals counted, also when several wires may join two points (`programs/stopping_pairs.py`; [stopping_pairs.txt](stopping_pairs.txt) lists every run with its time and result).
+  The search leaves out wires between the terminals and parts that hang on a single point. The first costs nothing: only a wire between the terminals lowers the conductance by exactly 1,
+  so it has to be matched with another such wire; take both out, and every reading drops by exactly 1 in both, so the other cuts that stop the first network would, together with that wire, stop the second. The second costs nothing where the search is complete,
+  up to 9 wires for one failure and 10 for two: a wire in such a part carries no current, so in a smallest pair its partner carries none either, intact and, for two failures,
+  after any single cut; `programs/hanging_parts.py` finds that this never helps there. From 11 wires on the argument fails, because the middle wire of a balanced bridge that itself sits across a larger balanced bridge
+  carries no current after any single cut; so the results for 11 to 14 wires hold only for networks without such parts.
 
 ## Corrections
 
