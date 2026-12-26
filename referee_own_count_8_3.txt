@@ -1,0 +1,9 @@
+1 {'shapes': 1, 'sp_shapes': 1, 'active': 3, 'sp': 3, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 3, 'netrev': 0, 'classes': 1} 0.0s
+2 {'shapes': 1, 'sp_shapes': 1, 'active': 9, 'sp': 9, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 6, 'netrev': 0, 'classes': 1} 0.0s
+3 {'shapes': 2, 'sp_shapes': 2, 'active': 54, 'sp': 54, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 28, 'netrev': 0, 'classes': 2} 0.0s
+4 {'shapes': 4, 'sp_shapes': 4, 'active': 324, 'sp': 324, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 120, 'netrev': 0, 'classes': 4} 0.0s
+5 {'shapes': 11, 'sp_shapes': 10, 'active': 2628, 'sp': 2430, 'other': 198, 'idle': 45, 'rev': 198, 'small': 158, 'eq': 0, 'nets': 666, 'netrev': 54, 'classes': 9} 0.0s
+6 {'shapes': 30, 'sp_shapes': 26, 'active': 21429, 'sp': 18954, 'other': 2475, 'idle': 441, 'rev': 2475, 'small': 990, 'eq': 2, 'nets': 4114, 'netrev': 888, 'classes': 22} 0.2s
+7 {'shapes': 93, 'sp_shapes': 73, 'active': 199125, 'sp': 159651, 'other': 39474, 'idle': 4266, 'rev': 37944, 'small': 4551, 'eq': 18, 'nets': 30306, 'netrev': 11865, 'classes': 58} 1.8s
+8 {'shapes': 307, 'sp_shapes': 213, 'active': 1969608, 'sp': 1397493, 'other': 572115, 'idle': 44619, 'rev': 550230, 'small': 12278, 'eq': 102, 'nets': 253004, 'netrev': 143795, 'classes': 167} 22.7s
+TOTAL 8 3 {'shapes': 449, 'sp_shapes': 330, 'active': 2193180, 'sp': 1578918, 'other': 614262, 'idle': 49371, 'rev': 590847, 'small': 17977, 'eq': 122, 'nets': 288247, 'netrev': 156602, 'classes': 264} | kinds differ between drawings 0 | sp rows not calm 0 | cpu 22.7s

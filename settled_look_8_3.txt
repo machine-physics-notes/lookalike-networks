@@ -1,0 +1,17 @@
+family (8, 3): the rows with a single cut that reverses a current, in floating point, with an exact second look at unclear rows
+1 core wires: series-parallel core shapes 1 with 3 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 4 s
+2 core wires: series-parallel core shapes 1 with 9 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 4 s
+3 core wires: series-parallel core shapes 2 with 54 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 4 s
+4 core wires: series-parallel core shapes 4 with 324 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 4 s
+5 core wires: series-parallel core shapes 10 with 2430 rows | other core shapes 1: 45 rows with an idle wire, 198 with a single cut that reverses a current, 0 without one | 5 s
+6 core wires: series-parallel core shapes 26 with 18954 rows | other core shapes 4: 441 rows with an idle wire, 2475 with a single cut that reverses a current, 0 without one | 8 s
+7 core wires: series-parallel core shapes 73 with 159651 rows | other core shapes 20: 4266 rows with an idle wire, 37944 with a single cut that reverses a current, 1530 without one | 11 s
+8 core wires: series-parallel core shapes 213 with 1397493 rows | other core shapes 94: 44619 rows with an idle wire, 550230 with a single cut that reverses a current, 21885 without one | 76 s
+together: rows with current in every wire 2193180, with an idle wire 49371 | with a single cut that reverses a current 590847
+of the rows with a reversing cut: at most 11 wires in all 17977 | all resistances equal and more than 11 wires in all 122 (on core shapes with current in every wire when all resistances are 1: 122)
+different networks (rows up to redrawing): 288247 with current in every wire, 156602 of them with a reversing cut, 131645 without
+networks with rows of two kinds: 0 | rows on series-parallel core shapes that are not calm: 0 | rows solved again exactly: 0
+no stored settled_before_8_3.txt found to hold against
+stored same_ways_8_3.txt: (288247,) | here (288247,) | equal True
+stored outputs found and held against: 1 | run time 80 s
+AGREES WITH ITSELF AND WITH THE STORED OUTPUTS FOUND: True

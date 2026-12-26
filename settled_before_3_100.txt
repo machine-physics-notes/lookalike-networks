@@ -1,0 +1,10 @@
+family (3, 100): core shapes without twins with at most 3 wires, every row of resistances from 1 to 100
+control, the bridge with all resistances 1 has an idle wire: True | control, the network with 9 wires as a core with 7 has a cut that reverses a current and neither of the two is series-parallel: True
+1 core wires: series-parallel core shapes 1 with 100 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+2 core wires: series-parallel core shapes 1 with 10000 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 5 s
+3 core wires: series-parallel core shapes 2 with 2000000 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 874 s
+together: rows 2010100, with an idle wire 0, with current in every wire 2010100 | on series-parallel core shapes 2010100 | on other core shapes with current in every wire 0: with a single cut that reverses a current 0, without one 0
+not settled before the search by Statement 3: 0 of 2010100 rows with current in every wire
+solver held against net.py: 0 of 0 rows equal | rows sampled on series-parallel core shapes: 50253, without an idle wire and without a reversal 50253
+run time 874 s
+CONTROLS HOLD: True

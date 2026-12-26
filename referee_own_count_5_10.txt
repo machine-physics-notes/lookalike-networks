@@ -1,0 +1,6 @@
+1 {'shapes': 1, 'sp_shapes': 1, 'active': 10, 'sp': 10, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 10, 'netrev': 0, 'classes': 1} 0.0s
+2 {'shapes': 1, 'sp_shapes': 1, 'active': 100, 'sp': 100, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 55, 'netrev': 0, 'classes': 1} 0.0s
+3 {'shapes': 2, 'sp_shapes': 2, 'active': 2000, 'sp': 2000, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 770, 'netrev': 0, 'classes': 2} 0.0s
+4 {'shapes': 4, 'sp_shapes': 4, 'active': 40000, 'sp': 40000, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 9955, 'netrev': 0, 'classes': 4} 0.0s
+5 {'shapes': 11, 'sp_shapes': 10, 'active': 1097220, 'sp': 1000000, 'other': 97220, 'idle': 2780, 'rev': 97220, 'small': 404, 'eq': 0, 'nets': 183832, 'netrev': 24530, 'classes': 9} 1.5s
+TOTAL 5 10 {'shapes': 19, 'sp_shapes': 18, 'active': 1139330, 'sp': 1042110, 'other': 97220, 'idle': 2780, 'rev': 97220, 'small': 404, 'eq': 0, 'nets': 194622, 'netrev': 24530, 'classes': 17} | kinds differ between drawings 0 | sp rows not calm 0 | cpu 1.5s

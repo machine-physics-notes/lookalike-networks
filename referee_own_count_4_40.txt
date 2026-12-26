@@ -1,0 +1,5 @@
+1 {'shapes': 1, 'sp_shapes': 1, 'active': 40, 'sp': 40, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 40, 'netrev': 0, 'classes': 1} 0.0s
+2 {'shapes': 1, 'sp_shapes': 1, 'active': 1600, 'sp': 1600, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 820, 'netrev': 0, 'classes': 1} 0.0s
+3 {'shapes': 2, 'sp_shapes': 2, 'active': 128000, 'sp': 128000, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 44280, 'netrev': 0, 'classes': 2} 0.0s
+4 {'shapes': 4, 'sp_shapes': 4, 'active': 10240000, 'sp': 10240000, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 2231220, 'netrev': 0, 'classes': 4} 8.5s
+TOTAL 4 40 {'shapes': 8, 'sp_shapes': 8, 'active': 10369640, 'sp': 10369640, 'other': 0, 'idle': 0, 'rev': 0, 'small': 0, 'eq': 0, 'nets': 2276360, 'netrev': 0, 'classes': 8} | kinds differ between drawings 0 | sp rows not calm 0 | cpu 8.5s

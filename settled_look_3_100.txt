@@ -1,12 +1,12 @@
 family (3, 100): the rows with a single cut that reverses a current, in floating point, with an exact second look at unclear rows
-1 core wires: series-parallel core shapes 1 with 100 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
-2 core wires: series-parallel core shapes 1 with 10000 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
-3 core wires: series-parallel core shapes 2 with 2000000 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 2 s
+1 core wires: series-parallel core shapes 1 with 100 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+2 core wires: series-parallel core shapes 1 with 10000 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+3 core wires: series-parallel core shapes 2 with 2000000 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 8 s
 together: rows with current in every wire 2010100, with an idle wire 0 | with a single cut that reverses a current 0
 of the rows with a reversing cut: at most 11 wires in all 0 | all resistances equal and more than 11 wires in all 0 (on core shapes with current in every wire when all resistances are 1: 0)
 different networks (rows up to redrawing): 681850 with current in every wire, 0 of them with a reversing cut, 681850 without
 networks with rows of two kinds: 0 | rows on series-parallel core shapes that are not calm: 0 | rows solved again exactly: 0
-no stored settled_before_3_100.txt found to hold against
+stored settled_before_3_100.txt: (0, 2010100, 0) | here (0, 2010100, 0) | equal True
 stored same_ways_3_100.txt: (681850,) | here (681850,) | equal True
-stored outputs found and held against: 1 | run time 6 s
+stored outputs found and held against: 2 | run time 26 s
 AGREES WITH ITSELF AND WITH THE STORED OUTPUTS FOUND: True
