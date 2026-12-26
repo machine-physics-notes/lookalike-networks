@@ -1,0 +1,25 @@
+the network conducts 9/8; the costs of the single cuts from the table and from the node equations are the same: True
+equation (4) holds for the h of the table and the costs of the node equations, every two wires: True
+wires 41 and 51: K = 49/136 and 121/200; the cut of both costs 9/8 (C is 9/8); the entries of the Gram matrix are 832/441 and 832/1089 on the diagonal and -832/693 beside it, and its 2x2 minor is 0; so the list q of 51 is -7/11 times that of 41
+41, the wire across and 51: K = 49/136, 1/8, 121/200; the cuts of two cost 3/8 (41 with it), 9/8 (41 with 51), 7/8 (it with 51); roots of (4): 40/21 or 24/7, -24/77 or 1448/693, -8/11 or 232/77
+   h = 40/21 (41 with it), -24/77 (41 with 51), -8/11 (it with 51): determinant -851968/480249, 2x2 minors 16384/1323, 0, 1024/363: not possible
+   h = 40/21 (41 with it), -24/77 (41 with 51), 232/77 (it with 51): determinant -340787200/23532201, 2x2 minors 16384/1323, 0, 16384/17787: not possible
+   h = 40/21 (41 with it), 1448/693 (41 with 51), -8/11 (it with 51): determinant -851968/88209, 2x2 minors 16384/1323, 0, 1024/363: not possible
+   h = 40/21 (41 with it), 1448/693 (41 with 51), 232/77 (it with 51): determinant -872415232/211789809, 2x2 minors 16384/1323, 0, 16384/17787: not possible
+   h = 24/7 (41 with it), -24/77 (41 with 51), -8/11 (it with 51): determinant 0, 2x2 minors 1024/147, 0, 1024/363: possible
+   h = 24/7 (41 with it), -24/77 (41 with 51), 232/77 (it with 51): determinant -7667712/290521, 2x2 minors 1024/147, 0, 16384/17787: not possible
+   h = 24/7 (41 with it), 1448/693 (41 with 51), -8/11 (it with 51): determinant -85196800/4322241, 2x2 minors 1024/147, 0, 1024/363: not possible
+   h = 24/7 (41 with it), 1448/693 (41 with 51), 232/77 (it with 51): determinant -851968/1750329, 2x2 minors 1024/147, 0, 16384/17787: not possible
+   possible: 1 of 8; it is the combination of the tables: True; h for 41 and the wire across: 24/7
+41, a wire of the chain and 51: K = 49/136, 1/8, 121/200; the cuts of two cost 3/8 (41 with it), 9/8 (41 with 51), 39/56 (it with 51); roots of (4): 40/21 or 24/7, -24/77 or 1448/693, 8/33 or 376/143
+   h = 40/21 (41 with it), -24/77 (41 with 51), 8/33 (it with 51): determinant 0, 2x2 minors 16384/1323, 0, 16384/3267: possible
+   h = 40/21 (41 with it), -24/77 (41 with 51), 376/143 (it with 51): determinant -67108864/6243237, 2x2 minors 16384/1323, 0, 49152/20449: not possible
+   h = 40/21 (41 with it), 1448/693 (41 with 51), 8/33 (it with 51): determinant -13631488/4322241, 2x2 minors 16384/1323, 0, 16384/3267: not possible
+   h = 40/21 (41 with it), 1448/693 (41 with 51), 376/143 (it with 51): determinant -1048576/464373, 2x2 minors 16384/1323, 0, 49152/20449: not possible
+   h = 24/7 (41 with it), -24/77 (41 with 51), 8/33 (it with 51): determinant -851968/480249, 2x2 minors 1024/147, 0, 16384/3267: not possible
+   h = 24/7 (41 with it), -24/77 (41 with 51), 376/143 (it with 51): determinant -1638400/77077, 2x2 minors 1024/147, 0, 49152/20449: not possible
+   h = 24/7 (41 with it), 1448/693 (41 with 51), 8/33 (it with 51): determinant -851968/88209, 2x2 minors 1024/147, 0, 16384/3267: not possible
+   h = 24/7 (41 with it), 1448/693 (41 with 51), 376/143 (it with 51): determinant -1638400/56189133, 2x2 minors 1024/147, 0, 49152/20449: not possible
+   possible: 1 of 8; it is the combination of the tables: True; h for 41 and a wire of the chain: 40/21
+every two wires of the network (36 pairs): equation (4) has one root only for 3; of the others, some third wire alone rules out the other root for 30, none does for 3; the true root was never ruled out: True
+ALL CHECKS HOLD: True

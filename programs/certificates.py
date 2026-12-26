@@ -513,7 +513,10 @@ def compact(edges):
 def low_priority():
     try:
         import ctypes
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)
+        k32 = ctypes.windll.kernel32
+        k32.GetCurrentProcess.restype = ctypes.c_void_p          # without the types the call fails without a word on 64-bit Windows
+        k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+        k32.SetPriorityClass(k32.GetCurrentProcess(), 0x40)
     except Exception:
         pass
 

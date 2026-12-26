@@ -1,0 +1,4 @@
+the network with 9 wires: C | squared distance from the origin to the points of the wires 41, 45 and a wire of the chain | to the lines 41-45 and 41-chain | h for these two pairs: 9/8 136/49 8 8 8/3 8/3 24/7 40/21 (as worked out by hand)
+the network with 9 wires, every set of 1 to 4 wires: {'sets': 255, 'pairs': 33, 'larger root': 1, 'reversals': 1}
+random networks with current in every wire: 300 | sets of wires for (b), pairs of wires with two different points, of these with the larger root, cuts that reverse another current: {'sets': 38790, 'pairs': 10087, 'larger root': 277, 'reversals': 277}
+ALL CHECKS HOLD: True

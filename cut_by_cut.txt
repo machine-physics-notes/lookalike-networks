@@ -1,0 +1,72 @@
+control: the bridge with arms 1/3, 3, 1, 1 conducts 9/8, the cuts cost ['1/8', '1/8', '1/8', '49/136', '1/8', '121/200', '1/8', '1/8', '1/8'] (as worked out by hand)
+control: wires 3 and 8 against wires 3 and 2: cost of both cuts 3/8 and 3/8, h 24/7 and 40/21, the cut of 3 reverses 8: True, reverses 2: False (as worked out by hand)
+control: a path of two wires without the first conducts 0 (as asked)
+control: two wires side by side and one after them: 2/3, currents ['1/3', '1/3', '2/3'] (as asked)
+control: matchings that carry one given pair into another, classes of 7, 1, 1: 720 (as asked)
+2 wires: shapes with current in every wire 2, groups 2 | pairs of wires with the larger root 0 in 0 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 0 s
+3 wires: shapes with current in every wire 4, groups 4 | pairs of wires with the larger root 0 in 0 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 0 s
+4 wires: shapes with current in every wire 11, groups 10 | pairs of wires with the larger root 0 in 0 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 0 s
+5 wires: shapes with current in every wire 30, groups 24 | pairs of wires with the larger root 0 in 0 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 0 s
+6 wires: shapes with current in every wire 100, groups 68 | pairs of wires with the larger root 3 in 2 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 0 s
+7 wires: shapes with current in every wire 349, groups 198 | pairs of wires with the larger root 38 in 20 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 3 s
+8 wires: shapes with current in every wire 1353, groups 643 | pairs of wires with the larger root 342 in 151 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 0, (R1) 0, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 0 | 20 s
+9 wires: shapes with current in every wire 5543, groups 2252 | pairs of wires with the larger root 2775 in 1025 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 1, (R1) 1, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 4320 | 130 s
+   (G) C = 9/8, K list ['1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '49/136', '121/200']
+       costs ['49/136', '1/8', '3/8']
+       h = 40/21 at 3 pair(s) of wires, e.g. wires 3 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 5), (0, 5), (4, 5)]: reversal False
+       h = 24/7 at 1 pair(s) of wires, e.g. wires 8 and 3 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 5), (0, 5), (4, 5)]: reversal True
+   (R1) C = 9/8, K list ['1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '49/136', '121/200']
+       costs ['49/136', '1/8', '3/8']
+       h = 40/21 at 3 pair(s) of wires, e.g. wires 3 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 5), (0, 5), (4, 5)]: reversal False
+       h = 24/7 at 1 pair(s) of wires, e.g. wires 3 and 8 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 5), (0, 5), (4, 5)]: reversal True
+10 wires: shapes with current in every wire 24030, groups 8529 | pairs of wires with the larger root 20412 in 6382 shapes | h not symmetric 0, equation (4) fails 0, larger root without a reversal or the reverse 0 | clashes (lists of costs with more than one h): (G) 8, (R1) 8, (R) 0 | entries that differ with the same cost, over all matchings, foretold: 29856 | 3092 s
+   (G) C = 17/8, K list ['1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '49/136', '121/200', '1']
+       costs ['49/136', '1/8', '3/8']
+       h = 40/21 at 3 pair(s) of wires, e.g. wires 3 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 1), (0, 5), (0, 5), (4, 5)]: reversal False
+       h = 24/7 at 1 pair(s) of wires, e.g. wires 9 and 3 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 1), (0, 5), (0, 5), (4, 5)]: reversal True
+   (G) C = 9/13, K list ['5/364', '20/611', '20/611', '20/611', '5/26', '5/26', '5/26', '5/26', '125/481', '60/143']
+       costs ['5/26', '5/364', '24/91']
+       h = -91/15 at 6 pair(s) of wires, e.g. wires 9 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 6), (6, 1), (0, 5), (0, 5), (4, 6)]: reversal False
+       h = 273/20 at 2 pair(s) of wires, e.g. wires 9 and 3 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 6), (6, 1), (0, 5), (0, 5), (4, 6)]: reversal True
+   (G) C = 9/17, K list ['1/34', '1/34', '1/34', '1/34', '1/34', '1/34', '1/34', '49/510', '121/646', '9/17']
+       costs ['49/510', '1/34', '12/119']
+       h = 136/21 at 6 pair(s) of wires, e.g. wires 9 and 0 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 5), (0, 5), (0, 5), (4, 6)]: reversal False
+       h = 187/14 at 2 pair(s) of wires, e.g. wires 9 and 3 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 5), (0, 5), (0, 5), (4, 6)]: reversal True
+   (G) C = 5/4, K list ['1/132', '9/164', '9/164', '1/4', '1/4', '1/4', '1/4', '1/4', '1/4', '81/196']
+       costs ['1/4', '1/132', '15/44']
+       h = -44/5 at 4 pair(s) of wires, e.g. wires 2 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 4), (1, 4), (0, 4), (0, 5), (1, 3)]: reversal False
+       h = 44/3 at 2 pair(s) of wires, e.g. wires 9 and 2 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 4), (1, 4), (0, 4), (0, 5), (1, 3)]: reversal True
+   (G) C = 21/20, K list ['1/20', '1/20', '1/20', '1/20', '1/20', '121/820', '49/180', '289/980', '361/820', '529/980']
+       costs ['121/820', '1/20', '3/20']
+       h = 60/11 at 4 pair(s) of wires, e.g. wires 9 and 2 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 2), (1, 3), (0, 6), (0, 5)]: reversal False
+       h = 260/33 at 2 pair(s) of wires, e.g. wires 9 and 4 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 2), (1, 3), (0, 6), (0, 5)]: reversal True
+   (G) C = 19/18, K list ['1/18', '1/18', '1/18', '1/18', '1/18', '25/126', '25/126', '49/234', '16/45', '121/234']
+       costs ['16/45', '1/18', '7/18']
+       h = 9/14 at 4 pair(s) of wires, e.g. wires 5 and 0 of [(0, 2), (2, 3), (3, 1), (0, 4), (4, 5), (5, 1), (0, 2), (2, 3), (3, 5), (0, 3)]: reversal False
+       h = 9/2 at 1 pair(s) of wires, e.g. wires 8 and 5 of [(0, 2), (2, 3), (3, 1), (0, 4), (4, 5), (5, 1), (0, 2), (2, 3), (3, 5), (0, 3)]: reversal True
+   (R1) C = 17/8, K list ['1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '49/136', '121/200', '1']
+       costs ['49/136', '1/8', '3/8']
+       h = 40/21 at 3 pair(s) of wires, e.g. wires 3 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 1), (0, 5), (0, 5), (4, 5)]: reversal False
+       h = 24/7 at 1 pair(s) of wires, e.g. wires 3 and 9 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 1), (0, 1), (0, 5), (0, 5), (4, 5)]: reversal True
+   (R1) C = 9/13, K list ['5/364', '20/611', '20/611', '20/611', '5/26', '5/26', '5/26', '5/26', '125/481', '60/143']
+       costs ['5/364', '5/26', '24/91']
+       h = -91/15 at 6 pair(s) of wires, e.g. wires 9 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 6), (6, 1), (0, 5), (0, 5), (4, 6)]: reversal False
+       h = 273/20 at 2 pair(s) of wires, e.g. wires 9 and 3 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 6), (6, 1), (0, 5), (0, 5), (4, 6)]: reversal True
+   (R1) C = 9/17, K list ['1/34', '1/34', '1/34', '1/34', '1/34', '1/34', '1/34', '49/510', '121/646', '9/17']
+       costs ['49/510', '1/34', '12/119']
+       h = 136/21 at 6 pair(s) of wires, e.g. wires 9 and 0 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 5), (0, 5), (0, 5), (4, 6)]: reversal False
+       h = 187/14 at 2 pair(s) of wires, e.g. wires 9 and 3 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 5), (0, 5), (0, 5), (4, 6)]: reversal True
+   (R1) C = 5/4, K list ['1/132', '9/164', '9/164', '1/4', '1/4', '1/4', '1/4', '1/4', '1/4', '81/196']
+       costs ['1/132', '1/4', '15/44']
+       h = -44/5 at 4 pair(s) of wires, e.g. wires 2 and 0 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 4), (1, 4), (0, 4), (0, 5), (1, 3)]: reversal False
+       h = 44/3 at 2 pair(s) of wires, e.g. wires 2 and 9 of [(0, 2), (2, 3), (3, 4), (4, 1), (0, 5), (5, 4), (1, 4), (0, 4), (0, 5), (1, 3)]: reversal True
+   (R1) C = 21/20, K list ['1/20', '1/20', '1/20', '1/20', '1/20', '121/820', '49/180', '289/980', '361/820', '529/980']
+       costs ['121/820', '1/20', '3/20']
+       h = 60/11 at 4 pair(s) of wires, e.g. wires 9 and 2 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 2), (1, 3), (0, 6), (0, 5)]: reversal False
+       h = 260/33 at 2 pair(s) of wires, e.g. wires 9 and 4 of [(0, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 1), (0, 2), (1, 3), (0, 6), (0, 5)]: reversal True
+   (R1) C = 19/18, K list ['1/18', '1/18', '1/18', '1/18', '1/18', '25/126', '25/126', '49/234', '16/45', '121/234']
+       costs ['16/45', '1/18', '7/18']
+       h = 9/14 at 4 pair(s) of wires, e.g. wires 5 and 0 of [(0, 2), (2, 3), (3, 1), (0, 4), (4, 5), (5, 1), (0, 2), (2, 3), (3, 5), (0, 3)]: reversal False
+       h = 9/2 at 1 pair(s) of wires, e.g. wires 5 and 8 of [(0, 2), (2, 3), (3, 1), (0, 4), (4, 5), (5, 1), (0, 2), (2, 3), (3, 5), (0, 3)]: reversal True
+clashes by number of wires, (G), (R1), (R), and the entries foretold: 2: (0, 0, 0, 0), 3: (0, 0, 0, 0), 4: (0, 0, 0, 0), 5: (0, 0, 0, 0), 6: (0, 0, 0, 0), 7: (0, 0, 0, 0), 8: (0, 0, 0, 0), 9: (1, 1, 0, 4320), 10: (8, 8, 0, 29856)
+ALL CHECKS HOLD: True
