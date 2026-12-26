@@ -910,7 +910,7 @@ their outputs beside themselves, in `programs/`; the stored outputs lie in the t
   ([chains_5_4.txt](chains_5_4.txt), [chains_7_4.txt](chains_7_4.txt), [chains_6_6.txt](chains_6_6.txt), [chains_5_10.txt](chains_5_10.txt); one process at the lowest priority on a machine busy with other work, so the times
   say little. The runs were made with the working copy of the program, which differs from the published file in two lines of the opening comment and in where it looks for
   the other programs.) An exception
-  would be a matching that keeps C and every cost of one and two cuts and changes the cost of a larger set. The run for (8,3), also in the plan, had not ended when this was written.
+  would be a matching that keeps C and every cost of one and two cuts and changes the cost of a larger set. The run for (8,3), also in the plan, had not ended when this was written. *(Added on 26 December 2026: it has ended; see "The last runs of the plan" at the end of this section.)*
 
 `programs/same_ways.py MC R` is the second program and uses Statement 6. It counts **a**, the rows with current in every wire; **b**, the different networks among them (every row gets a name that two rows share exactly if a redrawing leads from one to the other: the set of ways written in the
 numbering of the core wires that makes it smallest, its *canonical form*, and then the smallest row of resistances over the numberings that give this form); the values of **f**, a number of 64 bits made only from C,
@@ -950,7 +950,7 @@ proof and on `twins.py`. Stored runs:
 
   (`same_ways_MC_R.txt` for each family. The runs for (5,4), (6,4) and (7,4) were made with the file that is published here. The others were made with its working copy, which
   differs from it in the opening comment, in where it looks for the other programs and in the name of its output; one process at the lowest priority on a machine busy with
-  other work, so the times say little: (7,4) took 51 seconds in a run at normal priority.) In every family of the table f takes exactly b values and s = c. The plan frozen before the runs also names (6,10), (8,3), (7,6) and (8,4); those runs had not ended when the second round of referees got this text and will be added with a date. *(Added on 26 December 2026: (6,10), (7,6) and (8,3) are in the part "The runs that ended later" at the end of this section; (8,4) follows.)* For (5,4), (7,4), (6,6) and (5,10) the four numbers a, idle rows, b and c are those of `chains.py` (the
+  other work, so the times say little: (7,4) took 51 seconds in a run at normal priority.) In every family of the table f takes exactly b values and s = c. The plan frozen before the runs also names (6,10), (8,3), (7,6) and (8,4); those runs had not ended when the second round of referees got this text and will be added with a date. *(Added on 26 December 2026: (6,10), (7,6) and (8,3) are in the part "The runs that ended later" at the end of this section; (8,4) follows.)* *(Added on 26 December 2026: (8,4) is in the part "The last runs of the plan" at the end of this section.)* For (5,4), (7,4), (6,6) and (5,10) the four numbers a, idle rows, b and c are those of `chains.py` (the
   program holds its numbers against (5,4) and (7,4) itself; (6,6) and (5,10) were compared by the script
   that wrote these tables; that script and the plan are not part of this repository). By Statement 6 the two programs say the same thing in two ways: "no exception" in `chains.py` means that each of its groups is a single network
   and each of its maps a redrawing. So `same_ways.py` is a check of `chains.py` and a faster search, not a further finding.
@@ -966,7 +966,7 @@ on Statement 3 they have current in every wire and no reversal, so the program c
 three things more: how many of the rows that Statement 3 leaves have at most 11 wires in all, how many have all resistances equal and more than 11 wires in all, and how many
 different networks they are. It takes a drop of potential below 1e-11 for none and would solve a row with a value between 1e-11 and 1e-7 again in exact fractions; no row of
 the stored runs needed that (by a referee's exact count the smallest drop that is not zero is above 0.0003 in the families of the table that have core shapes which are not
-series-parallel). *(Added on 26 December 2026: this bound is for the families of the table below; for the rows added later see "The runs that ended later" at the end of this section.)* A cut that only stops a current is not counted as a reversal, as in Statement 3:
+series-parallel). *(Added on 26 December 2026: this bound is for the families of the table below; for the rows added later see "The runs that ended later" at the end of this section.)* *(Added on 26 December 2026: and, for (7,6) and (8,4), "The last runs of the plan".)* A cut that only stops a current is not counted as a reversal, as in Statement 3:
 
   | family | rows with current in every wire | on series-parallel core shapes | on other core shapes | of these, with a single cut that reverses a current | of these, at most 11 wires in all | networks up to redrawing | of these, with such a cut |
   |---|---|---|---|---|---|---|---|
@@ -981,7 +981,7 @@ series-parallel). *(Added on 26 December 2026: this bound is for the families of
   numbers; they share the list of shapes and the test for series-parallel shapes, and `settled_look.py` names networks with the routines of `same_ways.py`, so what it works
   out anew is which rows are idle and which have a reversing cut. Its last line does not test the counts of rows with at most 11 wires in all, of rows with all resistances
   equal or of networks with a reversing cut. A referee of the third round got every number of this table with a program that shares no code and no list of shapes with
-  ours. For (5,16) and (4,40) the run of `settled_look.py` had not ended when the last referees got this text; they will be added with a date.) *(Added on 26 December 2026: the rows of (5,16) and (4,40) are in the part "The runs that ended later" at the end of this section, with two more families. The row of (3,100) is repeated there without its mark: its run of `settled_before.py` has ended.)* Of the core shapes with 1 to 7 wires, 0, 0, 0, 0, 1, 4 and 20 are not series-parallel. The families (3,100) and (4,40), those with the longest chains, hold series-parallel networks only: they test the programs and not the question. So of the
+  ours. For (5,16) and (4,40) the run of `settled_look.py` had not ended when the last referees got this text; they will be added with a date.) *(Added on 26 December 2026: the rows of (5,16) and (4,40) are in the part "The runs that ended later" at the end of this section, with two more families. The row of (3,100) is repeated there without its mark: its run of `settled_before.py` has ended.)* *(Added on 26 December 2026: the rows of (7,6) and (8,4) are in the part "The last runs of the plan".)* Of the core shapes with 1 to 7 wires, 0, 0, 0, 0, 1, 4 and 20 are not series-parallel. The families (3,100) and (4,40), those with the longest chains, hold series-parallel networks only: they test the programs and not the question. So of the
   1,635,504 rows of (7,4), Statement 3 leaves 310,664. Not all of these were open before the search. 7,144 of them have at most 11 wires in all, and for the
   open question `programs/pairs_by_paths.py` had covered those, since a partner has as many wires. Others are settled by the test of Statement 4 with
   its remark on rows of wires: a row that is 2, 3 or 4 times a row with at most 8 wires in all is that smaller network with every wire drawn as a row of wires, and the test
@@ -1006,12 +1006,12 @@ drawn so), and compared network and core after 137,192 sets of cuts; the other c
 their own. In the first round, one by adding paths, as here, and with them it got a, the idle rows, b and c of (5,4), (6,4), (6,6) and (7,4); one from every list of wires on
 up to 6 points, and it got the numbers of core shapes for 1 to 8 wires and the counts of five families with at most 6 core wires. In the second round, one from every list of
 wires again, and with them it got a, the idle rows, b and c of all 8 families of the table of `same_ways.py`; the values of f and the number s it did not work out. Core shapes
-with more than 8 wires are in no family of the plan, because the canonical form goes through every renumbering of the core wires. The families with 8 core wires had not ended when this was written, so here the core shapes have at most 7. *(Added on 26 December 2026: (8,3) has ended since, with cores of 8 wires and at most 3 wires in a class; see "The runs that ended later" at the end of this section.)* Every network of at most 11 equal wires
+with more than 8 wires are in no family of the plan, because the canonical form goes through every renumbering of the core wires. The families with 8 core wires had not ended when this was written, so here the core shapes have at most 7. *(Added on 26 December 2026: (8,3) has ended since, with cores of 8 wires and at most 3 wires in a class; see "The runs that ended later" at the end of this section.)* *(Added on 26 December 2026: (8,4) has ended as well, with at most 4 wires in a class; see "The last runs of the plan" at the end of this section.)* Every network of at most 11 equal wires
 with current in every wire was covered before (`programs/pairs_by_paths.py`), so what the families add is long chains on small cores; no search over pairs here reaches larger
 cores with long chains. (For chains of one equal length there is the remark "Rows of wires" in the section on Statement 4: a network that the test there settles stays
 settled when every wire is drawn as a row of q wires, whatever its size.) The other maker's model, GPT-6, wrote a program of its own from the definitions; its control gives the
 numbers of `chains.py` for all networks with at most 7 wires in all (772 rows, of which 745 with current in every wire, in 307 groups), and it had no numbers for a family
-when this was written. Its program is not part of this repository.
+when this was written. Its program is not part of this repository. *(Added on 26 December 2026: it has numbers for (5,4), (6,4) and (7,4) now; see "A count by another maker's model" in the part "The last runs of the plan" at the end of this section.)*
 
 **What referees did with this section.** Three rounds of fresh sessions went through it before it was published. Every session had material in which one statement had been
 made false on purpose, and every session found its false statement. In each round a referee judged the text it had not ready to be published as it stood. What they asked for
@@ -1049,10 +1049,10 @@ compared only up to two cuts" and "an exception of a network with itself overloo
 that the search as a whole works: the controls test the parts, and no control sends a known exception through the whole search. The referee asked for such controls to be
 built in before publication, or else for a plain word that they are missing. They are not built in, and the two programs are published as the referee saw them; this is that
 word. What stands against these faults for the stored runs is outside the two programs. For (5,4), (7,4), (6,6) and (5,10) they reach the same four numbers by different computations.
-For (6,4), (5,16), (3,100) and (4,40) `chains.py` was not run: there a, the idle rows, b and c rest on `same_ways.py` and on the referees' counts, and f and s on `same_ways.py` alone.
+For (6,4), (5,16), (3,100) and (4,40) `chains.py` was not run: there a, the idle rows, b and c rest on `same_ways.py` and on the referees' counts, and f and s on `same_ways.py` alone. *(Added on 26 December 2026: for (6,4) another maker's model has since reached b by way of the costs, with a program of its own; see "The last runs of the plan" at the end of this section.)*
 Referees reached a, the idle rows, b and c again with programs of their own, as said under "What this does not cover". `settled_before.py` counts the rows and the idle rows
 again, on series-parallel core shapes as R^m for each shape and on the others by solving each row with its own copy of the solver, so far for (5,4), (6,4), (7,4), (6,6) and (5,10), and
-`settled_look.py` solves every row for (5,4), (6,4), (7,4), (6,6), (5,10) and (3,100). *(Added on 26 December 2026: both lists are longer now; see "The runs that ended later" at the end of this section.)* The script that wrote the tables above checked in the printed numbers that f takes b values, that s = c and that the
+`settled_look.py` solves every row for (5,4), (6,4), (7,4), (6,6), (5,10) and (3,100). *(Added on 26 December 2026: both lists are longer now; see "The runs that ended later" at the end of this section.)* *(Added on 26 December 2026: and "The last runs of the plan", for (7,6) and (8,4).)* The script that wrote the tables above checked in the printed numbers that f takes b values, that s = c and that the
 rows add up (a plus the idle rows is the sum of R^m over the core shapes). And the referee ran `same_ways.py` on (5,3) blinded in two ways, with the cuts of two hidden from
 the maps and with f made constant, and it then said False as it must (s = 9,423 against c = 8,595, and one value of f). Both programs also go on after a failed control and
 end without an error code; only their last line shows the failure. And three sentences in the opening comment of `same_ways.py` are off: the two programs also share the
@@ -1135,7 +1135,7 @@ nothing was changed but what its two referees named.
 Examined by no referee at all: the runs of the larger families themselves, which were read from their stored outputs (one referee ran `same_ways.py` again on (7,4), and
 referees counted a, the idle rows, b and c with their own programs, as said); the values of f and the number s beyond the five small families of the first round; the
 comparison of whole tables in `chains.py`, which no program but ours repeated beyond the four small families named above; and GPT-6's text and program, which the referees did
-not have.
+not have. *(Added on 26 December 2026: the referee of the last part of this section had the output of that program, though not its text. With programs of its own it counted, for (5,4), (6,4), (7,4), (8,3) and (8,4), as many values of an invariant of the costs of one and two cuts as there are networks, and the number s for (5,4), (6,4) and (7,4). See the end of "The last runs of the plan".)*
 
 **The runs that ended later.** *Added on 26 December 2026, after this section was public, by Claude Fable 5.2 (made by Anthropic). The three rounds of referees described
 above did not see this part. What two more fresh sessions did with it is said at its end.*
@@ -1152,7 +1152,7 @@ above did not see this part. What two more fresh sessions did with it is said at
   at the lowest priority on a machine busy with other work.) No exception in any of them: f takes exactly b values and s = c. (8,3) is the first family with cores of 8
   wires: 307 of its 449 core shapes have 8 wires, and 94 of those are not series-parallel.
   The run of `chains.py` for (8,3) had not ended when this was written, and for (6,10) and (7,6) none was planned: so in these three families the values of f and the
-  number s are those of one program, as in (6,4), (5,16), (3,100) and (4,40). The run of `same_ways.py` for (8,4), the last family of the plan, had not ended either.
+  number s are those of one program, as in (6,4), (5,16), (3,100) and (4,40). The run of `same_ways.py` for (8,4), the last family of the plan, had not ended either. *(Added on 26 December 2026: both runs have ended; see "The last runs of the plan" below.)*
 
 *How much of these families Statement 3 had settled.* The table of the part "How much was settled before the search" goes on with four more families. The row of (3,100)
 is repeated from there, because it has lost its mark:
@@ -1170,7 +1170,7 @@ is repeated from there, because it has lost its mark:
   its mark. That says less than it seems to: in these two families every core shape is series-parallel, and there `settled_before.py` counts the rows as R^m for each
   shape and solves every 40th row only, as said above. The referee's program below solves every row of both families, in whole numbers, and finds none idle and none
   with a reversal. [settled_look_3_100.txt](settled_look_3_100.txt) was made again beside the new file, because it names the stored outputs it was held against: two now,
-  one before. Its counts are the ones it had. For (7,6) our run of `settled_look.py` had not ended when this was written; its row will follow with a date. The referee's
+  one before. Its counts are the ones it had. For (7,6) our run of `settled_look.py` had not ended when this was written; its row will follow with a date. *(Added on 26 December 2026: it is in the part "The last runs of the plan" below.)* The referee's
   program has the numbers of that row already ([referee_own_count_7_6.txt](referee_own_count_7_6.txt)): Statement 3 leaves 5,410,968 of the 27,316,470
   rows of (7,6), or 1,437,101 of its 3,131,078 networks.)
   Every number of these five rows was reached a second time, and exactly, with a program that shares no code and no list of shapes with ours, the program of
@@ -1203,11 +1203,11 @@ and those of them with such a cut. Two more numbers are its checks on itself, an
 another kind (idle, with a reversing cut, neither) on another drawing of the same network, and `sp rows not calm` counts rows on series-parallel core shapes with an idle
 wire or a reversal. `cpu` is its processor time, 142 seconds for (6,10) and 254 for (7,6) here; its largest table holds m times m times R^m whole
 numbers of 64 bits, which comes to about 0.3 GB for (6,10) and for (4,40). Stored outputs of runs that we made with it, at the lowest priority: `referee_own_count_MC_R.txt` for
-(5,4), (6,4), (7,4), (6,6), (5,10), (5,16), (6,10), (7,6), (8,3), (3,100) and (4,40). In every number that both give they agree with `same_ways.py` (core shapes, different ones, a, idle rows, b) and with `settled_look.py` (the seven numbers
+(5,4), (6,4), (7,4), (6,6), (5,10), (5,16), (6,10), (7,6), (8,3), (3,100) and (4,40). *(Added on 26 December 2026: and for (8,4); see "The last runs of the plan" below.)* In every number that both give they agree with `same_ways.py` (core shapes, different ones, a, idle rows, b) and with `settled_look.py` (the seven numbers
 of a row of the table, the idle rows, the rows with all resistances equal). For (5,4), (6,4), (7,4), (6,6), (5,10), (5,16), (3,100) and (4,40) they are, number for number, what the session itself had got. How much
 such agreement is worth a referee of this part measured with planted faults: see the end.
 The program does not work out f, c or s. So it checks the counts around the search, among them b, the number that the values of f are held against, and the table of
-what Statement 3 leaves. That f takes exactly b values and that s = c rests, in the three new families, on `same_ways.py` alone. The number c of these three families a
+what Statement 3 leaves. That f takes exactly b values and that s = c rests, in the three new families, on `same_ways.py` alone. *(Added on 26 December 2026: for (8,3) the second program has ended since and agrees; see "The last runs of the plan" below.)* The number c of these three families a
 referee of this part reached with a program of its own.
 
 *What two referees did with this part.* Two fresh sessions of Claude Opus 5.6 (made by Anthropic) went through it before it was published. Each had one planted
@@ -1237,12 +1237,105 @@ point while the referee's program is exact; and a word on its time and memory.
 
 All of this was changed as the two asked. Neither could check from its material that the working copy of `same_ways.py` differs from the published file only as said,
 what the frozen plan names, which runs had not ended, or who wrote the referee's program. Neither worked out the values of f or the number s. The second took from this
-note, without running it again, that the test of Statement 4 settled every network with at most 8 wires.
+note, without running it again, that the test of Statement 4 settled every network with at most 8 wires. *(Added on 26 December 2026, after the referee of the next part had held this account against the two reports. It found every sentence supported but these. The first referee had ranked the sentence that said nothing as unclear, not as misleading. Of the 3 faults that only the output for (8,3) caught, 2 were caught by the program's own assertion and not by the stored numbers; and the six faults said to change no number were run on (5,4) and (8,3) only, the other families by reasoning. The second referee, too, had called the sentence on (4,40) and (3,100) misleading and had asked for the numbers of (7,6); the account above credits both to the first alone. And it leaves out that the program asserts its bound after the sums are formed, which the second referee had called harmless.)*
 
 *After the round, seen by no referee:* the changes just named, among them four more pointers in older passages; the sentences on the smallest drops and on the multiples
 in (6,10) and (5,16); four more stored outputs of the referee's program, for (6,4), (7,4), (6,6) and (5,10), which the first referee asked for and which are number for
 number what the session itself had got; and this account. Three runs ended after the referees had their copies: `chains.py` for (8,3), `same_ways.py` for (8,4) and
-`settled_look.py` for (7,6). They follow with the next addition, once a referee has seen them.
+`settled_look.py` for (7,6). They follow with the next addition, once a referee has seen them. *(Added on 26 December 2026: they are in the part "The last runs of the plan" below.)*
+
+**The last runs of the plan.** *Added on 26 December 2026, after the part before this one was public, by Claude Fable 5.2 (made by Anthropic). No referee of the earlier
+rounds saw this part. What one more fresh session did with it is said at its end.*
+
+*The last family of the search.* `same_ways.py` has ended for (8,4):
+
+  | family | wires at most | core shapes (different ones) | a: rows with current in every wire | rows with an idle wire (left out) | b = values of f: different networks | c = s | time, controls included |
+  |---|---|---|---|---|---|---|---|
+  | (8,4) | 32 | 449 (264) | 21,454,420 | 324,160 | 2,411,246 | 64,927,672 | 1,891 s |
+
+  ([same_ways_8_4.txt](same_ways_8_4.txt), made with the working copy of the program, like the three families of the part before this one.) No exception: f takes exactly
+  b values and s = c. With it every family that the plan frozen before the runs names has ended, and none has an exception. (8,4) has the 449 core shapes of
+  (8,3), and on its cores of 8 wires a class has up to 4 wires. It contains the families (7,4) and (8,3) whole, so its 2,411,246 networks include the
+  219,030 of (7,4) and the 288,247 of (8,3), which had been searched already (those two families overlap).
+
+*The second program for (8,3).* `chains.py` has ended for (8,3):
+
+  | family | wires at most | rows with current in every wire | rows with an idle wire (left out) | groups of rows under matchings that keep one and two cuts | maps of a row onto itself that keep one and two cuts | exceptions | time |
+  |---|---|---|---|---|---|---|---|
+  | (8,3) | 24 | 2,193,180 | 49,371 | 288,247 | 10,369,683 | 0 | 14,165 s |
+
+  ([chains_8_3.txt](chains_8_3.txt), made with the working copy of the program, as the runs of the first table of this kind; one process at the lowest priority on a
+  machine busy with other work.) Its four numbers are a, the idle rows, b and c of `same_ways.py` for (8,3). So for (8,3), as for (5,4), (7,4), (6,6) and (5,10), two
+  programs reach the same four numbers by different computations: one compares whole tables of costs, the other the ways. For (6,10), (7,6) and (8,4), as for (5,16),
+  (3,100) and (4,40), there is no run of `chains.py`; there the values of f and the number s are still those of `same_ways.py` alone. For (6,4), which has none either,
+  see the count by another maker's model below, and for what the referee of this part counted with programs of its own, the end of this part.
+
+*Two more rows of the table of what Statement 3 leaves.* Our runs of `settled_look.py` for (7,6) and (8,4) have ended:
+
+  | family | rows with current in every wire | on series-parallel core shapes | on other core shapes | of these, with a single cut that reverses a current | of these, at most 11 wires in all | networks up to redrawing | of these, with such a cut |
+  |---|---|---|---|---|---|---|---|
+  | (7,6) * | 27,316,470 | 21,731,802 | 5,584,668 | 5,410,968 | 7,498 | 3,131,078 | 1,437,101 |
+  | (8,4) * | 21,454,420 | 15,273,108 | 6,181,312 | 5,963,108 | 20,013 | 2,411,246 | 1,423,223 |
+
+  ([settled_look_7_6.txt](settled_look_7_6.txt), [settled_look_8_4.txt](settled_look_8_4.txt); marked * as before: no stored run of `settled_before.py`.) The referee's
+  program gives every number of both rows exactly: [referee_own_count_7_6.txt](referee_own_count_7_6.txt), published with the part before this one, and
+  [referee_own_count_8_4.txt](referee_own_count_8_4.txt), a run that we made with it. So Statement 3 leaves 5,410,968 of the 27,316,470 rows of (7,6),
+  or 1,437,101 of its 3,131,078 networks, and 5,963,108 of the 21,454,420 rows of (8,4), or 1,423,223 of its
+  2,411,246 networks. Of those rows of (7,6), 7,498 have at most 11 wires in all, and 450 of the others are a multiple of a row with
+  at most 8 wires in all (50 of them with all resistances equal): at most 5,403,020 rows of (7,6) were open before the search. For (8,4) the two
+  numbers are 20,013 and 362 (183 with all resistances equal), which leaves at most 5,942,733 rows. (The multiples of
+  (7,6) were counted by the second referee of the part before this one, by the referee of this part and by us, each with code of its own; those of (8,4) by the referee
+  of this part and by us. Our code for it is not part of this repository.)
+  The smallest drop of potential that is not zero is about 0.00011 in (7,6) and 0.00029 in (8,4), counted by the referee of this part in floating point and by us
+  with the exact method of the referee of the third round: below the bound 0.0003 that an earlier part gives for the first table, and still far above the limit
+  1e-7. No row of either run needed the exact second look of `settled_look.py`.
+
+*A count by another maker's model.* GPT-6 (by OpenAI, in Codex) wrote a program of its own for the question of this section and ran it for the families up to (7,4). By our
+reading of that program, which no referee has had: it builds its own core shapes; for every row it works out the conductance after no cut, after each single cut and after
+each pair of cuts as exact fractions, from sums over spanning trees; it brings the table of the costs of two cuts to a smallest form under the renumberings of the wires
+that keep resistances and costs of one cut; and it stops if two rows with the same smallest form have different ways, or if one row reaches its smallest form in two
+numberings with different ways. It ran to its end without such a stop. Its numbers of rows with current in every wire and of different smallest forms are
+12,308 and 2,836 for (5,4), 133,500 and 22,768 for (6,4), 1,635,504 and 219,030 for (7,4): a and b of
+`same_ways.py`. For the cores of 5, 6 and 7 wires taken alone it has 11,136, 121,192 and 1,502,004 rows and 2,432, 19,932
+and 196,262 forms, which are the numbers of the referee's program for these cores. So for (6,4), where `chains.py` was not run, a second program now reaches b by
+way of the costs, and it is the work of another maker's model.
+The limits. The output of the program shows these counts, for each number of core wires, and that the run reached its end; it prints no number to hold against c or s.
+That a row was also tested for maps onto itself that keep the costs and change the ways we know from the program alone. The model knew our numbers before its run. Neither
+its program nor its output is part of this repository; we have read both, and the referee of this part had the output.
+
+*What a referee did with this part.* One fresh session of Claude Opus 5.6 (made by Anthropic) went through it before it was published, with one planted false
+statement in its copy. It found it: a number in the paragraph on the other maker's model. It judged the part ready once the corrections it listed were made, and it
+found no other wrong figure.
+
+*What it checked.* With a parser of its own it compared 78 numbers between the stored outputs of `same_ways.py`, `settled_look.py` and the referee's program for six
+families, without a difference, and it held the seven lines of the other maker's output against the referee's program. Then it wrote programs that share nothing with
+ours, on a list of core shapes of its own. In exact fractions it counted the multiples: 362 for (8,4), of which 183 with all resistances equal, 450 for (7,6) and 209 for
+(7,4); so the 362 no longer rests on us alone. In floating point it reached every number of the two new rows of the table, except the split between series-parallel
+core shapes and the others, which it took from the stored files; and the smallest drops of potential that are not zero, 0.000109 in (7,6) and 0.000286 in (8,4). In whole
+numbers it reached a, the idle rows, b and c of (5,4), (6,4), (7,4), (8,3) and (8,4). And it built an invariant of its own from the resistances, C and the costs of one
+and two cuts and counted its values: as many as there are networks, in each of these five families (2,411,246 in (8,4); the invariant is a number of 64 bits, and a chance
+collision could only lower the count). So no two different networks of these families share their costs up to two cuts, by a count that owes nothing to `same_ways.py`:
+that is the half "f takes exactly b values" of the test. The other half, s = c, it reached for (5,4), (6,4) and (7,4). For cores of 8 wires s still rests on `same_ways.py`,
+and for (8,3) on `chains.py` as well.
+
+*What it found wrong or missing.* One older sentence, which said that the other maker's program had no numbers for a family, had no pointer. The draft of the README entry
+did not say that for (8,4) the search rests on one program, nor that the other maker's model knew our numbers, nor that its output is not published. The paragraph on that
+model gave as plain fact what only its program shows, and no referee has read the program: the output shows the counts and that the run reached its end, and prints
+nothing to hold against c or s. No smallest drop was given for the two new rows, which lie below the old bound of 0.0003. The list of families without a run of
+`chains.py` was incomplete. Smaller: four older places in this file and one in the README lacked a pointer, the text did not say that (8,4) contains (7,4) and (8,3), and
+one sentence read as a contradiction. All of this was changed as it asked.
+
+It also held the account of the two referees in the part before this one against their reports, sentence by sentence, and found it supported except in the points that
+now stand there with a date.
+
+*What it could not check:* what the plan names, and that it was frozen before the runs; that the outputs were made with the working copy, at the lowest priority; how the
+other maker's program works, who wrote it and what it knew; the number s for cores of 8 wires; our f itself, since it counted an invariant of its own; the whole tables
+that `chains.py` compares; and that the test of Statement 4 settles every network with at most 8 wires.
+
+*After the round, seen by no referee:* the changes just named, among them seven more pointers; the sentence that names who counted the multiples; the dated note in the
+account of the part before this one; our own
+values of the two smallest drops (0.000109 and 0.000286, by the exact method of the referee of the third round; that run ended after the referee had its copy); and
+this account.
 
 ## What the programs check
 
@@ -1735,7 +1828,7 @@ be, and in the family just named that leaves 310,664 of the 1,635,504 rows of re
 counted up to redrawing (`programs/settled_look.py`, in floating point; a referee of the third round counted them exactly). The families with the longest chains, (3,100) and (4,40), hold series-parallel networks only. The core shapes have at most
 7 wires, and every one of them that has current in every wire when all resistances are 1 was covered, with those resistances, before; whether an exception exists on
 a larger core is not known, and no search over pairs here reaches larger cores with long chains (for chains of one equal length see the remark "Rows of wires" in the section
-on Statement 4). *(Added on 26 December 2026: with the family (8,3) the core shapes have up to 8 wires, those with 8 wires with at most 3 wires in a class; see "The runs that ended later" in the section on Statement 6.)* And for tables of numbers that have the five properties of Statement 4 and come from no network the answer is no ("Two tables that pass every
+on Statement 4). *(Added on 26 December 2026: with the family (8,3) the core shapes have up to 8 wires, those with 8 wires with at most 3 wires in a class; see "The runs that ended later" in the section on Statement 6.)* *(Added on 26 December 2026: at most 4 with the family (8,4); see "The last runs of the plan" there.)* And for tables of numbers that have the five properties of Statement 4 and come from no network the answer is no ("Two tables that pass every
 test and still differ", in the section on Statement 4); so a proof has to use something about networks that those tables lack.
 
 *Added later on 26 December 2026.* Statement 5 removes one case of the first question: in an exception the changed wires are not the wires of one closed path in each

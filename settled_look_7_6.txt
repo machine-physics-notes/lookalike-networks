@@ -1,0 +1,16 @@
+family (7, 6): the rows with a single cut that reverses a current, in floating point, with an exact second look at unclear rows
+1 core wires: series-parallel core shapes 1 with 6 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+2 core wires: series-parallel core shapes 1 with 36 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+3 core wires: series-parallel core shapes 2 with 432 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+4 core wires: series-parallel core shapes 4 with 5184 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+5 core wires: series-parallel core shapes 10 with 77760 rows | other core shapes 1: 516 rows with an idle wire, 7260 with a single cut that reverses a current, 0 without one | 2 s
+6 core wires: series-parallel core shapes 26 with 1213056 rows | other core shapes 4: 10260 rows with an idle wire, 176364 with a single cut that reverses a current, 0 without one | 13 s
+7 core wires: series-parallel core shapes 73 with 20435328 rows | other core shapes 20: 197676 rows with an idle wire, 5227344 with a single cut that reverses a current, 173700 without one | 698 s
+together: rows with current in every wire 27316470, with an idle wire 208452 | with a single cut that reverses a current 5410968
+of the rows with a reversing cut: at most 11 wires in all 7498 | all resistances equal and more than 11 wires in all 50 (on core shapes with current in every wire when all resistances are 1: 50)
+different networks (rows up to redrawing): 3131078 with current in every wire, 1437101 of them with a reversing cut, 1693977 without
+networks with rows of two kinds: 0 | rows on series-parallel core shapes that are not calm: 0 | rows solved again exactly: 0
+no stored settled_before_7_6.txt found to hold against
+stored same_ways_7_6.txt: (3131078,) | here (3131078,) | equal True
+stored outputs found and held against: 1 | run time 763 s
+AGREES WITH ITSELF AND WITH THE STORED OUTPUTS FOUND: True
