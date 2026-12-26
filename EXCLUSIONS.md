@@ -22,6 +22,8 @@ at least 2, agrees up to two cuts, both statements also rule out these pairs for
 Every series-parallel network is such a network.
 *Added on 26 December 2026:* Statement 4 is about the case that Statement 3 leaves open: two networks with current in every wire, each with a cut that reverses a
 current. It does not close that case.
+*Added later on 26 December 2026:* Statement 5 removes the simplest form of that case: the wires at which two such networks differ are never exactly the wires of one closed
+path in each of them.
 
 ## Statement 1: two series-parallel networks
 
@@ -392,7 +394,8 @@ networks and that every wire carries current; the conductances after two cuts ar
 - *One closed path on each side* (GPT-6). Let S be the set of changed wires, and suppose that in A they form exactly one closed path, and in B exactly one. Then S can be
   split into two groups of at least two wires each such that, in A, the drops of each group, counted with the sense in which the path runs through the wires, add up to
   zero; and every changed wire has the same drop in A and in B. In particular the changed wires cannot be just three wires that form a triangle in both networks, nor just one
-  closed path in which no proper part of the drops, so counted, adds up to zero. The proof is at the end of this section.
+  closed path in which no proper part of the drops, so counted, adds up to zero. The proof is at the end of this section. *Added later on 26 December 2026:* Statement 5
+  shows that for two networks that agree up to two cuts this case does not occur at all.
 
 **A test for one network against every partner.** Let A be a network in which every wire carries current, and let B be any network that agrees with A up to two cuts. The
 table h^B has these five properties:
@@ -469,6 +472,256 @@ of s^A_i v_i over S is zero, and so is the sum of s^B_i v_i. Half the sum and ha
 of S as well. All v_i are positive, so each of the two groups has at least two wires. (That the changed wires form one closed path when they contain only one is Statement 4:
 every changed wire lies on a closed path of changed wires. More generally, the same argument shows that d, which is a difference of two tables of inner products, has at most
 as many positive eigenvalues as B has independent closed paths among its changed wires, and at most as many negative ones as A has.)
+
+## Statement 5: the changed wires are not one closed path in each network
+
+*Added on 26 December 2026.* Statement 5 and its proof are GPT-6's, received on 26 December 2026. The proof was worked through again by hand and is written here in other words
+by Claude Fable 5.2; mistakes in the wording are its own. Three fresh sessions of Claude Opus 5.6 refereed GPT-6's text before this section was written, each in a copy with
+one statement made false on purpose. Each found its false statement, and none found a wrong step elsewhere; one of them tested the steps on every two networks with up to 8
+wires, with a program of its own. Two more fresh sessions of Claude Opus 5.6 then refereed this section and `programs/one_path.py`, again each in a copy with one false
+statement planted: a wrong denominator in the formula for the inverse of M in step 5, and a wrong count. Both were found. The first proved every step again by hand and found
+no gap; it pointed out that a piece with fewer than two points on the closed path cannot occur (now in step 4), that the last point under "What the proof shows besides" said
+more than had been shown, and that the program did not test the formula for the inverse of M. The second recomputed every count up to 8 wires with a program of its own, in
+which the costs of two cuts come from the node equations, and planted 39 faults in our program: 20 of them left its last line at True, among them two that put wrong quantities
+in the place of the costs of two cuts. The program was rebuilt after that (see "What the programs check"). **No referee has seen this section or the program after these
+repairs.**
+
+Statement 4 says where two networks with current in every wire that agree up to two cuts could differ: on closed paths of changed wires, in both networks. The simplest way
+for that to happen would be that the changed wires are the wires of one closed path in A and the wires of one closed path in B. The point "One closed path on each side"
+above narrows that case. This section rules it out. A *closed path* returns to its first point and passes through no point twice; two wires side by side between the same
+two points are a closed path of two wires.
+
+**Statement 5.** Let A and B be networks of equal wires with two terminals and matched wires. Let every wire of A and every wire of B carry current, and let C and every K_i
+be the same in both: the same conductance with no wire cut and after every single cut. Nothing is asked about two cuts. Call a wire changed, as in Statement 4, if h^A_ij
+differs from h^B_ij for at least one other wire j, and let S be the set of changed wires. Suppose that S is not empty, that in A the wires of S are exactly the wires of one
+closed path, and that in B they are exactly the wires of one closed path. Then
+
+    K^A_ij differs from K^B_ij for every two wires i and j for which h^A_ij differs from h^B_ij.
+
+In particular **two networks with current in every wire that agree up to two cuts never have their changed wires on exactly one closed path in each.** With Statement 4: if
+such a pair has a changed wire at all, the changed wires contain two or more independent closed paths in A or in B.
+
+GPT-6 stated this for pairs that agree up to two cuts. The form above, pair of wires by pair of wires and for networks that agree after single cuts only, is what its proof
+gives, because the proof uses the conductances after two cuts only in its last step; that was noticed when the proof was worked through here. The case of the statement
+is not empty. The four wires 02, 21, 03, 31 of the remark "Two cuts" under Statement 3, matched with themselves so that 21 and 31 change places, are such a pair: all four
+wires are changed, they are one closed path on both sides, and the cuts of 02 and 21 cost 1/2 on one side and 1 on the other. Among the networks with up to 8 wires there
+are 77,824 matchings of this kind (`programs/one_path.py`).
+
+**Proof.** The notation is that of Statements 3 and 4, used for A and for B separately, and every wire is directed along its current. m is the number of wires. Where a
+step speaks of one network without naming it, it holds for A and for B.
+
+*Step 1: one more wire.* Add to the network a wire like the others, called wire 0, from the second terminal back to the first. A list for the larger network is written
+(c_0, c), with the entry of wire 0 in front. Call a list a *closed current* if at every point as much flows in as out. The lists c perpendicular to W are those that have this
+property at every point other than a terminal, and such a list carries <c, v> out of the first terminal and into the second: the sum of c_i v_i over the wires is the sum,
+over the points, of the potential times what c carries out of the point, and the potentials of v are 1 and 0 at the terminals. So the closed currents of the larger network are
+the lists (<c, v>, c) with c perpendicular to W. A list perpendicular to W is a member of Z plus a multiple of v (Z as in (c) of Statement 4: the closed currents of the network
+itself). So the set Y of closed currents of the larger network is spanned by the lists (0, c) with c in Z and by the list (C, v), which is perpendicular to them and has squared
+length C^2 + C. For i = 0, 1, ..., m let f_i be the projection onto Y of the unit list of wire i, divided by v_i, where v_0 = 1; and put j_il = <f_i, f_l>. For a wire i other
+than 0, the projection of e_i onto Z is v_i q_i ((c) again), so f_i = (0, q_i) + (C, v)/(C^2 + C); and f_0 = (C, v)/(1 + C). With <q_i, q_l> = h_il - 1/C this gives, for wires
+i and l other than 0,
+
+    j_il = h_il - 1/(1 + C),        j_i0 = 1/(1 + C),        j_00 = C/(1 + C).                                               (9)
+
+Two more facts. For every y in Y and every wire i, wire 0 included,
+
+    y_i = v_i <y, f_i>,                                                                                                 (10)
+
+because y_i is the product of y with the unit list of wire i, and y lies in Y. And the f_i span Y: a member of Y that is perpendicular to all of them is zero, by (10).
+
+By (9) the table j is fixed by C and h. A and B have the same C and the same h_ii = 1/K_i, and h_il is the same in both whenever i or l is unchanged. So **j_il is the same
+in A and in B whenever i = l, and whenever i or l is an unchanged wire or wire 0.** Below, "outer wire" stands for "unchanged wire or wire 0".
+
+*Step 2: what the closed path contributes.* Let S have k wires. Let s^A be the list for the larger network of A that has 1 or -1 at each wire of S, by whether the closed
+path, run through in one sense, passes through the wire along its current or against it, and 0 at all other wires; s^B likewise for B. s^A is a closed current, and a closed
+current of the larger network of A that is zero at every outer wire is a multiple of s^A, because the wires of S are exactly one closed path. Let N^A be the span of the f^A_a
+with a outer. By (10), a member of Y^A is perpendicular to N^A exactly if it is zero at every outer wire, that is, exactly if it is a multiple of s^A. So N^A consists of the
+closed currents that are perpendicular to s^A.
+
+Take a wire i of S and split f^A_i into its part in N^A and the rest. The rest is the projection of f^A_i onto the multiples of s^A, which by (10) is (s^A_i/(k v^A_i)) s^A.
+The part in N^A is a sum of x_a f^A_a over the outer wires a, with numbers x_a that solve the equations
+
+    sum over the outer wires b of j_ab x_b = j_ai        for every outer wire a,
+
+and its product with the part of f^A_l is the sum over a of x_a j_al (the product of f^A_a with the rest of f^A_l is zero). These equations and this sum contain only numbers
+j with an outer wire as one index, which are the same in A and in B; and two solutions of the equations give the same part, since their difference gives a member of N^A that is
+perpendicular to N^A. So the same numbers x_a give the part of f^B_i in N^B, and the products of the parts are the same numbers in A and in B: call them rho_il. Hence, for i and
+l in S,
+
+    j^A_il = rho_il + s^A_i s^A_l/(k v^A_i v^A_l),        j^B_il = rho_il + s^B_i s^B_l/(k v^B_i v^B_l).                          (11)
+
+For i = l the left sides are equal, so v^A_i = v^B_i for every wire of S; write v_i for it. Let E be the set of wires of S with s^B_i = -s^A_i. (To run through a closed path
+in the other sense changes all its signs and none of the products.) By (9) and (11), for i and l in S,
+
+    h^B_il - h^A_il = (s^B_i s^B_l - s^A_i s^A_l)/(k v_i v_l).                                                              (12)
+
+This is not zero exactly if one of i and l lies in E and the other does not, and then it is 2/(k v_i v_l) or -2/(k v_i v_l). An entry h_il with i or l unchanged is the same
+in both networks. So **the pairs of wires with different h are exactly the pairs with one wire in E and one wire of S outside E**, and E is neither empty nor all of S, or
+no wire would be changed. (This much is the proof of the point about one closed path at the end of Statement 4, done with wire 0.)
+
+*Step 3: a side path joins opposite points.* In the larger network of A let P be a path of outer wires from a point x of the closed path to another point y of it that
+has no further point on the closed path. The points x and y cut the closed path into two arcs, with k_1 and k_2 wires, k_1 + k_2 = k. Claim: **k_1 = k_2**.
+
+Send the current 1 along P from x to y and let it return from y to x through the closed path, k_2/k of it through the arc with k_1 wires and k_1/k of it through the arc
+with k_2 wires. This list, z^A, is a closed current. Counted in the sense of the closed path (the sense in which the first arc leads from y to x), it is k_2/k at the k_1
+wires of the first arc and -k_1/k at the k_2 wires of the second; so its product with s^A is k_1 k_2/k - k_2 k_1/k = 0, and z^A lies in N^A. The wires of P and S contain
+two independent closed paths, so the closed currents that are zero at all other wires are the sums of multiples of s^A and z^A, and those of them that lie in N^A are the
+multiples of z^A.
+
+Now carry z^A over to B. Write z^A as a sum of x_a f^A_a over the outer wires, and let z^B be the sum of x_a f^B_a, with the same numbers. For every wire i, changed or not,
+<z^A, f^A_i> and <z^B, f^B_i> are both the sum of x_a j_ai, which contains only numbers j with an outer index; so they are equal. Then by (10): z^B_i = z^A_i at every wire
+i of S, because v_i is the same there; and at an outer wire z^B is zero exactly if z^A is. In the same way every member of N^A is carried to a member of N^B, with the same
+entries at the wires of S and zero at the same outer wires, and every member of N^B comes from exactly one member of N^A. (If a sum of x_a f^A_a is zero, the squared length
+of the sum of x_a f^B_a is the sum of x_a j_ab x_b, which is the squared length of the first, zero. So the result does not depend on how a member is written as such a sum,
+and with A and B exchanged the same holds in the other direction.) Therefore:
+
+- z^B is a closed current of the larger network of B. It is not zero at any wire of P or of S (both arcs have wires, so k_1/k and k_2/k are not zero), and it is zero at
+  all other wires.
+- The members of N^B that are zero outside the wires of P and S are the multiples of z^B. A closed current of B that is zero outside the wires of P and S is such a member
+  plus a multiple of s^B. So in B the wires of P and S contain just two independent closed paths, and each of these wires lies on a closed path of such wires (a closed
+  current is zero at a wire that lies on no closed path of the wires at which it is not zero).
+
+In B the wires of S are one closed path. Draw that closed path together into a single point. The wires of P are left, each of them still on a closed path of these wires, with
+one independent closed path among them; so they form one closed path (a loop at that point, if P is a single wire), which passes through the point that was the closed path of
+S once or not at all. So in B the wires of P form either a closed path that has at most one point in common with the closed path of S, or a path between two different points
+of the closed path of S that has no further point on it. In the first case every closed current in the wires of P and S is a multiple of s^B plus a current round the closed
+path of P, and the members of N^B among them, which are perpendicular to s^B, are zero at the wires of S; but z^B is not zero there. So the second case holds, and z^B is a
+multiple of the current that was described for A at the beginning of this step, now for B: counted in the sense of the closed path of B, z^B has one value at the wires of one
+arc and another value, of the opposite sign, at the wires of the other arc, and both arcs have wires.
+
+Counted in the sense of the closed path of A, z^A is the number z^A_i s^A_i at wire i, and z^B, counted in the sense of the closed path of B, is z^B_i s^B_i = z^A_i s^B_i,
+which is z^A_i s^A_i for i outside E and -z^A_i s^A_i for i in E. So the numbers z^B_i s^B_i are
+
+    k_2/k at the wires of the first arc outside E,   -k_2/k at those in E,   -k_1/k at the wires of the second arc outside E,   k_1/k at those in E,
+
+and they must be just two different numbers, one positive and one negative. If E is exactly the first arc, all of them are negative; if E is exactly the second arc, all are
+positive. In every other case one of the two arcs has a wire in E and a wire outside E, because E is neither empty nor all of S. If it is the first arc, k_2/k and -k_2/k both
+occur, the numbers of the second arc must be among them, and k_1 = k_2; if it is the second, the same follows. This proves the claim. The same holds in B.
+
+*Step 4: the pieces beside the closed path.* In the larger network, put two outer wires into the same *piece* if they share a point, or if a chain of outer wires
+in which each shares a point with the next leads from one to the other. Different pieces have no point in common. Let a piece contain two different points x and y of the
+closed path. A path inside the piece leads from x to y; let x = x_0, x_1, ..., x_r = y be its points on the closed path, in order. The part of the path between two
+neighbours in this row is a path as in step 3. So x_1 lies opposite x_0 on the closed path, with as many wires on one side as on the other, and if r were more than 1,
+x_2 would lie opposite x_1 and so be x_0; but a path passes through no point twice. So r = 1 and y lies opposite x. Hence **every piece has at most two points on the closed
+path, and if it has two, they lie opposite each other.**
+
+**Every piece has two.** Suppose that a piece has at most one point on the closed path. Let R be the set of all wires outside this piece if it is the piece that contains wire
+0 (the wires of S and of the other pieces), and the set of its own wires if it is another piece. In both cases R is not empty, wire 0 is not in R, and at most one point
+belongs both to a wire of R and to a wire outside R, because a point of a piece that does not lie on the closed path belongs to wires of that piece only. The list (C, v) is a
+closed current of the larger network. Its entries at the wires of R, taken alone, are a closed current too: at every point but that one the wires of R are all the wires that
+end there or none of them, and what a list carries out of the points adds up to zero over all points, so nothing is left over at that one point either. But the wires of R are
+wires of the network itself, and there the entries of v are the drops of its potentials. A closed current that consists of the drops of potentials is zero: the sum of its
+squares is the sum, over the points, of the potential times what the current carries out of the point. So no wire of R would carry current, but every wire does. Hence **every
+piece has exactly two points on the closed path, and they lie opposite each other.** (The draft of this section showed this for the piece of wire 0 only; that it holds for
+every piece was pointed out by a referee.)
+
+*Step 5: the currents in the closed path.* By step 4, k is even, k = 2H, and every piece has two opposite points on the closed path: the piece of wire 0 and D - 1 others, for
+some D that is at least 1. Number the points of the closed path 0, 1, ..., 2H - 1 in one sense, so that the piece of wire 0 is at the points 0 and H and the other pieces are
+at t_x and t_x + H, with 0 < t_1 < ... < t_(D-1) < H. Put t_0 = 0 and t_D = H. For x = 1, ..., D, *arc x of the first half* runs from the point t_(x-1) to the point t_x and
+has l_x = t_x - t_(x-1) wires; *arc x of the second half* runs from t_(x-1) + H to t_x + H and has as many. Let R_x, for x = 1, ..., D - 1, be the resistance of the piece at
+t_x between its two points on the closed path, and R_0 that of the piece of wire 0, in which wire 0 counts as a wire like the others. All these are positive.
+
+Take a closed current of the larger network. No piece is attached to the closed path between the two ends of an arc. So, counted in the sense of the numbering, the current is
+the same at all wires of an arc: a_x on arc x of the first half, a'_x on arc x of the second. Into the piece at t_x it carries a_x - a_(x+1) at one point and a'_x - a'_(x+1)
+at the other, and the two add up to zero; into the piece of wire 0 it carries a_D - a'_1 at the point H and a'_D - a_1 at the point 0. So a_x + a'_x is the same number for
+every x. Write
+
+    a_x = theta + b_x,        a'_x = theta - b_x.
+
+Through the piece at t_x flows b_x - b_(x+1), and through the piece of wire 0 flows b_1 + b_D (if D = 1, twice b_1). Among the closed currents with given theta and b the sum
+of squares is smallest for the one that passes through every piece as through a network of resistances; for a piece of resistance R through which the amount F flows, the sum
+of squares is then R F^2. So the smallest sum of squares is
+
+    k theta^2 + Q(b) + R_0 (b_1 + b_D)^2,        Q(b) = 2 (sum over x of l_x b_x^2) + sum over x = 1, ..., D - 1 of R_x (b_x - b_(x+1))^2.               (13)
+
+Write Q(b) as the sum over x and x' of T_xx' b_x b_x' with a symmetric table T, and the last two terms of the smallest sum together as the sum of M_xx' b_x b_x'. Let "ends"
+be the list of D numbers with 1 at the first place and 1 at the last and 0 between (so the single number 2 if D = 1). Then M_xx' = T_xx' + R_0 ends_x ends_x'. Let G be the
+inverse table of T, which exists because Q(b) > 0 unless b = 0, and put w_x = G_x1 + G_xD, so that the sum over x' of T_xx' w_x' is ends_x.
+
+*The true current.* (C, v) is perpendicular to every closed current y of the larger network that is zero at wire 0, because such a y is (0, c) with c in Z. Let (C, v) have the
+numbers theta^v and b^v. Take any theta and any b with b_1 + b_D = 0, and let y be the closed current with these numbers that has the smallest sum of squares; it is zero in
+the piece of wire 0. In the wires of every other piece, v and y both pass as through a network of resistances (v because its entries there are drops of potentials), and the
+product of two such currents is R times the product of the amounts they carry. So
+
+    0 = <(C, v), y> = k theta^v theta + sum over x and x' of b^v_x T_xx' b_x.
+
+With b = 0 this gives theta^v = 0. And the list of the numbers (sum over x of b^v_x T_xx') is perpendicular to every b with b_1 + b_D = 0, so it is a multiple of "ends", and
+b^v is a multiple of w: b^v_x = c w_x. Every wire carries current, so c is not zero; and every w_x is positive (step 6). Of the two points of the piece of wire 0 take as
+point 0 the one for which c > 0 (to take the other exchanges the two halves and changes the sign of c). Then
+**the current runs along the numbering in the first half and against it in the second, and v_i = c w_x for a wire i on arc x of either half.** So, with the closed path run
+through in the sense of the numbering, s_i = 1 at the wires of the first half and s_i = -1 at those of the second.
+
+*The table.* The projection of the unit list of a wire i onto Y is the member y of Y for which |y|^2 - 2 y_i is smallest. Let i lie on arc x of the first half. Then
+y_i = theta + b_x, and by (13) the smallest value is reached where k theta^2 + (sum of M_xx' b_x b_x') - 2 theta - 2 b_x is smallest: at theta = 1/k and at the list b which is
+column x of the inverse table of M. For i on arc x of the second half, y_i = -(theta - b_x) (the wire is directed against the numbering), so theta = -1/k and b is again column x
+of the inverse of M. The entry of this projection at a wire l on arc x' is theta + b_x' if l is in the first half and -(theta - b_x') if it is in the second. In every case it is
+
+    s_i s_l/k + (inverse of M)_xx'.
+
+Divided by v_i v_l this is j_il. Comparing with (11), and with v_i = c w_x:
+
+    rho_il = (inverse of M)_xx' / (c^2 w_x w_x')        for i on arc x and l on arc x', of either half.                              (14)
+
+The inverse of M is G less a multiple of the products w_x w_x':
+
+    (inverse of M)_xx' = G_xx' - R_0 w_x w_x' / (1 + R_0 (w_1 + w_D)),
+
+as one finds by multiplying with M (w_1 + w_D is the sum of ends_x w_x; for D = 1 it is 2 w_1). So rho_il = G_xx'/(c^2 w_x w_x') less a number that does not depend on the two
+wires, and
+
+    rho_ii - rho_il = (G_xx w_x' - G_xx' w_x)/(c^2 w_x^2 w_x').                                                             (15)
+
+*Step 6: two inequalities for the table T.* T has positive numbers on its diagonal, the numbers -R_x beside the diagonal (at the places x, x+1 and x+1, x), zeros elsewhere,
+and the sum of row x is 2 l_x > 0. (a) *If the sum over x' of T_xx' u_x' is a list phi with no negative entry and not all entries zero, then every u_x is positive.* Let x be a
+place where u is smallest. In row x the numbers beside the diagonal are not positive and the u there are at least u_x, so phi_x is at most (sum of row x) u_x = 2 l_x u_x,
+and u_x is not negative. If u_x were zero, the two sides could be equal only with phi_x = 0 and u = 0 at the neighbours of x; going on from neighbour to neighbour, u would
+be zero everywhere and phi with it. So every G_xx' is positive (take for phi a unit list), and every w_x. (b) *For two different places x and x': G_xx w_x' > G_x'x w_x.* Put
+u_y = w_y - (w_x/G_xx) G_yx. Then u_x = 0, and the sum over y' of T_yy' u_y' is ends_y at every place y other than x. Let x' be larger than x (otherwise read the places in the
+other order). Because u_x = 0, the numbers u_y with y > x satisfy the same kind of equations with the table T cut down to the places beyond x, whose rows have sums at least as
+large, and with a right side that has no negative entry and is not zero at the last place. By (a) they are positive. So u_x' > 0, which is (b). By (15):
+
+    rho_ii - rho_il > 0 if i and l lie on arcs with different numbers,        rho_ii - rho_il = 0 if they lie on arcs with the same number.          (16)
+
+*Step 7: a pair with different h and the same cost for two cuts.* Let i and l be two wires with different h, so both lie in S, and suppose that the cut of both costs the same
+in A as in B: K^A_il = K^B_il = L. Equation (4) holds for every two wires of a network with current in every wire. Divided by K_i K_l, and with h for h_il = r_il/(y_i y_l)
+and h_ii = 1/K_i, it reads
+
+    L h^2 - 2 h + h_ii + h_ll - L h_ii h_ll = 0.
+
+The coefficients are the same in A and in B, and h^A_il and h^B_il are different, so they are the two roots. Their mean is 1/L, and the square of half their difference is
+1/L^2 - (h_ii + h_ll)/L + h_ii h_ll = (h_ii - 1/L)(h_ll - 1/L). By (9), (11) and (12) their mean is also rho_il + 1/(1 + C); call it mu; and half their difference is
+1/(k v_i v_l) or its negative. By (9) and (11), h_ii = rho_ii + 1/(k v_i^2) + 1/(1 + C). So
+
+    (rho_ii - rho_il + 1/(k v_i^2)) (rho_ll - rho_il + 1/(k v_l^2)) = 1/(k v_i v_l)^2.                                          (17)
+
+Now use steps 5 and 6 for one of the two networks, say A: its arcs, and (16), in which rho and v are the numbers that A and B share. If i and l lie on arcs with different numbers, both differences of rho are positive by (16), and the left side of (17) is larger than the right. If they lie on arcs with the
+same number, v_i = v_l and both differences are zero, so h_ii = h_ll = mu + 1/(k v_i^2), and that is the larger of the two roots mu + 1/(k v_i^2) and mu - 1/(k v_i^2). So in one
+of the two networks h_il = h_ii = h_ll, that is, <u_i, u_l> = |u_i|^2 = |u_l|^2. Then u_i = u_l, the lists p_i and p_l are multiples of each other, and by (1) the cut of both
+wires costs what the cut of one costs: L = K_i = 1/h_ii. But 1/L = mu, and mu is smaller than h_ii. Both cases are impossible. This ends the proof.
+
+**What the proof shows besides.** For two networks with current in every wire that agree after every single cut and whose changed wires are one closed path on each side
+(such pairs exist, see above), in each of the two networks:
+
+- the closed path has an even number of wires, and the two terminals lie in one piece of unchanged wires, wire 0 added, that touches the closed path at two opposite points;
+- every other piece of unchanged wires touches the closed path at two opposite points as well (with fewer its wires would carry no current, step 4);
+- the current runs along the closed path in one half and against it in the other, the halves being those between the two points of the piece with the terminals; the pieces
+  cut each half into arcs, all wires of an arc carry the same current, and so do the arcs with the same number in the two halves;
+- two changed wires lie on arcs with the same number in A exactly if they do in B, by (16), because the numbers rho are common to the two networks; so a half is cut into
+  as many arcs in A as in B, with as many wires in each;
+- the currents in the changed wires are the same in A and in B, and the tables h differ only through the set E of wires that the closed path of B passes in the other
+  sense than that of A, by (12). The order of the wires along the closed path can differ as well: for the six wires in two rows of three, with the rows 0, 1, 2 and 3, 4, 5
+  in A and 1, 0, 3 and 2, 4, 5 in B, E consists of the wires 2 and 3, and the wires 0 and 1 have changed places.
+
+Among the 77,824 matchings of this kind with up to 8 wires the closed path has 4, 6 or 8 wires; in 77,496 of them the piece with the terminals is the only piece, in 280 there
+is one more and in 48 there are two more.
+
+**What is observed beyond the statement.** In Statement 5 the changed wires are one closed path. The program counted the same thing without that condition. Among all networks
+with current in every wire and up to 8 wires there are 485,182 matchings that agree after every single cut and have different tables h; they have 4,692,400 pairs of wires with
+different h, and for every one of these pairs the cut of both wires costs different amounts on the two sides. (Two referees found the same with programs of their own. One
+counted one matching for each class under the symmetries of the two networks, and so 132,752 such pairs of wires; the other counted all 4,692,400, with the costs of two cuts
+taken from the node equations.) If that held for all networks with current in every wire, the first question under "What is still open" would be answered: two such networks
+that agree up to two cuts would have the same table h and so agree after every set of cuts. It cannot follow from the five properties of Statement 4 alone: in the two tables
+for seven wires there, all 4 pairs with different h cost the same. In all 485,182 matchings the changed wires contain as many independent closed paths in the one network as in
+the other (up to 6); that, too, is only observed.
 
 ## What the programs check
 
@@ -670,6 +923,29 @@ conductances after every set of cuts is step 7. `partner_search.py` above, which
   [partner_search.txt](partner_search.txt). The method, the building by paths and the exchangeable wires, is that of a referee's program (below), which is not in this
   repository; this program was written anew, and its numbers of shapes, groups, pairs and matchings for 8, 9 and 10 wires are the referee's. For 11 wires the numbers are this
   program's alone. Output: [pairs_by_paths.txt](pairs_by_paths.txt); the stored run took 48 minutes on one process at low priority on a busy machine, 11 of them for the networks with up to 10 wires (an earlier run to 10 wires, on a quieter machine, took about six minutes; the seconds stand at the end of each line of the output).
+- `one_path.py` holds the steps of Statement 5 against networks, in exact fractions. Part 1: for 200 random networks with current in every wire it finds the closed currents
+  of the network with wire 0 from the node equations (the conductance and the currents come from the table function; the table h is not used) and compares (9) entry by
+  entry: 9,049 entries between two wires of the network and 1,961 with wire 0. Part 2: 300 networks drawn at random by a recipe made for the proof (231 different lists of
+  wires), a closed path of 2 to 16 wires with pieces between opposite points and the terminals inside one of the pieces (one, two or three arcs in a half; in 253 of them
+  the piece of wire 0 has a resistance other than 1). For each it compares with the table h: that every piece has two points on the closed path, opposite ones; that G and w
+  are positive, and (b) of step 6; that the halves run one along and one against the currents; v_i = c w_x; (16), with rho taken from the table h alone by (9) and (11);
+  (14) with the inverse of M; (15); and the formula for the inverse of M. Part 3: every two shapes with up to 8 wires and current in every wire, a shape with itself
+  included, under every matching of the wires that keeps C and every K_i. The tables of every one of the 1,850 shapes are first held against the node equations
+  (`exact.py`): C, every K_i and every K_ij are what one gets when the network with those wires cut is solved (the program itself computes K_ij from h by (4)). There are
+  794,215 such matchings, 485,182 of them with different tables h. Those that also agree after every pair of cuts are as many as `pairs_by_paths.py` finds for each number
+  of wires (273,150 with 8 wires), and none of them has different tables. In 77,824 matchings the changed wires are one closed path in both networks. For each of these the
+  program checks: the comparisons of Part 2 in both networks; that the currents in the changed wires agree; (12); and that every one of the 758,144 pairs of wires with
+  different h has different costs for two cuts. No step fails. The numbers of matchings, of matchings with different tables and of matchings with one closed path on both
+  sides, for each number of wires, were taken from the output of a referee's own program and written into the first version of this program before its first run; they came
+  out. The other numbers that the last line asks for are the program's own earlier counts, which guard against a later change only. Controls: 29 lines at the head of
+  the output, each a check run on something wrong that it has to turn down. Among them: the counting function of Part 3 run on the two tables for seven wires, where it has to
+  find 32 entries that differ, all with the same cost; a copy of a network with one current turned round; pieces with one point, with three, and with two that are not
+  opposite; sets of wires that are no closed path; an entry of h changed a little and changed much; misprints in (15) and in the formula for the inverse of M; a pair with
+  different currents and a pair that fails (12); a table that is not that of the node equations; and the judgment of a line of Part 3 run on counts spoiled in eight ways.
+  Output: [one_path.txt](one_path.txt); under a minute.
+- `one_path_faults.py` plants faults in copies of `one_path.py`, one at a time, runs each copy with networks up to 7 wires and reports which of them its last line
+  notices: the 39 faults that a referee had planted in the first version of that program, made again in its present text, and ten more. Of the 49, 47 are noticed. Output:
+  [one_path_faults.txt](one_path_faults.txt); about three minutes with three copies at a time.
 
 *The referees of Statement 4.* Three fresh sessions of Claude Opus 5.6 had GPT-6's text, each in a copy in which one statement had been made false, and none had this
 write-up. Each found the false statement of its copy: a bound of three wires where the argument gives two, a wrong right-hand side in an identity, and a wrong count in the
@@ -696,6 +972,23 @@ What they found, and what was done about it:
 - The last line of both programs depended on less than the text suggested. The second referee planted 24 faults in copies of the programs, and with 14 of them, by its count, the last line stayed True: in `pairs_by_paths.py` even with a comparison of tables that always said "equal", and with no matching tried at all. Both programs now have more to pass: the control with the two tables for seven wires; counts that have to equal the ones written into the programs; the node equations for every shape of part 3 and for pairs with a reversal; the own table judged by the same function as the changed tables; at least three different orders of the wires; and no silent skipping when `partner_search.txt` is missing or assertions are switched off. Both programs were run again after these changes. The planted faults were not planted again. From reading them, all but two kinds now change a count or fail a control; the two that are known not to be caught are grouping the shapes by the rows of h instead of the rows of K_ij (with 7 wires the referee got the same numbers) and filling a changed table on one side of the diagonal only before test 5.
 
 No referee has seen the section and the programs after these repairs.
+
+
+**The program for Statement 5 under planted faults (26 December 2026).** A referee session (Claude Opus 5.6) planted 39 faults in the first version of `one_path.py`, one
+at a time, and ran each copy with networks up to 7 wires. 19 were noticed, and 20 left the last line at True. Among the 20: the costs of two cuts computed by a wrong formula,
+or replaced by h itself, so that the result "different h, different cost" was then true by construction; the counter of pairs with the same cost set to zero inside the loop of
+Part 3; a function that took any set of wires for a closed path; and sixteen faults that removed, emptied, weakened or skipped a check which never fails on the networks tried. The
+repairs: Part 3 holds C, every K_i and every K_ij of every shape against the node equations; its loop is a function that the controls run as well, on the two tables for seven
+wires, where it has to find the pairs with the same cost; every check is also run on something wrong that it has to turn down; the function that judges a line of Part 3 is run
+on counts spoiled in eight ways; and the counts that the last line asks for are written into the program. `one_path_faults.py` makes the referee's 39 faults again in the new
+text and adds ten. The referee's own replacements no longer fit the text, so the faults were made again by the author of the program (Claude Fable 5.2), which is weaker than a
+fresh attack. Of the 49, 47 are noticed, all 39 of the referee's among them. The two that pass make the last line ignore Part 3, or the words that Part 2 collects. A fault of
+that kind, which only switches off the reporting of a failure in the last step, changes nothing in a run in which nothing fails; no control inside the program catches it.
+
+What the last line of `one_path.py` does not cover. The positivity of G and w, (b) of step 6, (15) and the formula for the inverse of M are compared in every case, but for the
+tables of step 5 they are theorems or algebra: these comparisons test the printed formulas and the program, and are no evidence from networks. Step 3 of the proof, the carrying
+over of a closed current from A to B, is tested by no program; only what follows from it is (opposite points, the same currents, (12)). Networks with more than 8 wires were not
+run. **No referee has seen `one_path.py` after it was rebuilt, or `one_path_faults.py`.**
 
 
 ## Known before?
@@ -732,6 +1025,9 @@ a symmetric matrix is fixed by its principal minors. Of the works on that questi
 Google Scholar, books, work not in English, and the full text of the works on principal minors. Statement 4 is a short consequence of positivity, and the weights test of
 the fact that a projection is its own square; both may well be known in other words.
 
+*Added later on 26 December 2026, for Statement 5.* No search of its own was made for Statement 5. It is a step inside the question of Statement 4, and the searches listed
+for that statement, which were for the question as a whole, found no earlier treatment of any part of it. **Not searched:** as for Statement 4.
+
 ## What is still open
 
 Whether a series-parallel network that is not a bundle can be in a stopping pair for two failures with a partner that is not series-parallel. And, as before, whether any
@@ -750,3 +1046,9 @@ closed paths in both networks (Statement 4); and the test of that section can se
 tried on, among them every shape with up to 8 wires in which every wire carries current. That leaves a sharper question: is the table of a network with current in every wire always the only one that passes
 the five tests? The two tables for seven wires show that this cannot follow from the five properties alone, because there the test does not settle a table that is built
 like the table of a network.
+
+*Added later on 26 December 2026.* Statement 5 removes one case of the first question: in an exception the changed wires are not the wires of one closed path in each
+network, so in at least one of the two they contain two or more independent closed paths. The counts at the end of the section on Statement 5 suggest a sharper question,
+pair of wires by pair of wires: let two networks with current in every wire agree after every single cut, and let the cut of two wires i and j cost the same in both; is
+h_ij then the same in both? Among the networks with up to 8 wires it is, in every case (`programs/one_path.py`). A yes would answer the first question, because two networks
+that agree up to two cuts would then have the same table h.

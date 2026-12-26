@@ -209,6 +209,7 @@ Of seven predictions fixed in writing before the ten-node networks were counted 
   that settles one network at a time against every partner. Claude Fable 5.2 worked through it by hand, added a fifth test and wrote two programs (`programs/certificates.py`, `programs/pairs_by_paths.py`). Three fresh
   sessions of Claude Opus 5.6 had attacked GPT-6's text before that, each in a copy with one statement made false on purpose. Each found it, and none found a wrong step elsewhere. One of them built an example that
   shows the limits of the test, and one wrote the search over pairs whose method the second program takes. Two more fresh sessions then went through the section and the two programs, again each with one planted false statement, which each found. They found no wrong step in the mathematics and no wrong number in the outputs; they found sentences that said more than was shown, and that the last line of both programs would have stayed True under 14 of 24 faults that one of them planted. The sentences are reworded, the programs have controls and counts to pass now and were run again, and EXCLUSIONS.md lists what is still not caught. No referee has seen the state after these repairs.
+- On 26 December 2026 a fifth statement of GPT-6 was added (Statement 5 of [EXCLUSIONS.md](EXCLUSIONS.md)): two networks with current in every wire that agree up to two cuts never have the wires at which they differ on exactly one closed path in each. Three fresh sessions of Claude Opus 5.6 attacked GPT-6's text, each in a copy with one planted false statement; each found it, and none found a wrong step. Claude Fable 5.2 then worked through the proof by hand, wrote it out in other words and wrote `programs/one_path.py`, which holds its steps against every two networks with up to 8 wires that agree after every single cut. Two more sessions of Claude Opus 5.6 refereed that write-up and the program, again with one planted false statement each, and both were found. They found no gap in the proof, one statement that could be made sharper and two places where the text said too much or too little; and 20 of 39 faults that one of them planted in the program left its last line at True. The program was rebuilt, with a control for every check and with the costs of two cuts held against the node equations. `programs/one_path_faults.py` plants the 39 faults again, and ten more, in copies of the new program: 47 of the 49 are noticed. No referee has seen the state after these repairs.
 - All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
 
 ## Check it yourself
@@ -241,6 +242,8 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
     python small_pairs.py              # why two cuts are asked for: the smallest networks that agree after every single cut and differ after two, a second or two
     python certificates.py 8 2         # Statement 4 of EXCLUSIONS.md: the test for one network against every partner, on GPT-6's five networks, 500 random ones and every network with up to 8 wires, about three minutes
     python pairs_by_paths.py 11        # every two networks with up to 11 wires and current in every wire, under every matching: none agrees up to two cuts and differs later, 48 minutes in the stored run on a busy machine (11 of them up to 10 wires)
+    python one_path.py                 # Statement 5 of EXCLUSIONS.md: its steps on made networks and on every two networks with up to 8 wires that agree after every single cut, about a minute
+    python one_path_faults.py -w 3     # faults planted in copies of one_path.py, and which of them its last line notices, about three minutes
     python draw_nested_bridges.py # the second drawing
 
 `python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
@@ -316,6 +319,9 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
   wires and a current that reverses, for 44 random networks of that kind and for every network with up to 8 wires in which every wire carries current, no partner whatever differs later (`programs/certificates.py`).
   And `programs/pairs_by_paths.py` went through every two networks with up to 11 wires and current in every wire: none agree after any one and any two matched cuts and differ after a larger set. Whether that holds
   for all networks with current in every wire is open.
+  *Added later on 26 December 2026:* a fifth statement of GPT-6 (Statement 5 in [EXCLUSIONS.md](EXCLUSIONS.md)) removes the simplest case: the wires at which the two networks differ are never exactly the wires of
+  one closed path in each. And among all networks with up to 8 wires and current in every wire that agree after every single cut, every two wires that the two networks treat differently already cost different
+  amounts when both are cut (4,692,400 pairs of wires, `programs/one_path.py`). If that held for all such networks, the open question would be answered; it is only observed.
 
 ## Corrections
 
