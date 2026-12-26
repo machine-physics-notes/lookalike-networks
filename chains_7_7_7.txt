@@ -1,0 +1,20 @@
+networks with at most 7 classes of wires in a row and at most 7 wires in a class, at most 7 wires in all (control run)
+control 1, the network with 9 wires as a core with 7 (C, five single cuts, five cuts of two): True
+control 2, costs from spanning trees against the node equations of the network with its chains written out: 147 of 147 equal
+control 3, a made-up exception (the same costs up to two cuts, another whole table) is noticed: True
+control 4, twins (two in a row, two side by side, a bridge, a wire before two side by side and one after): (True, False, False, True)
+1 core wires: 1 shapes, 1 of them without twins
+2 core wires: 2 shapes, 1 of them without twins
+3 core wires: 4 shapes, 2 of them without twins
+4 core wires: 11 shapes, 4 of them without twins
+5 core wires: 31 shapes, 11 of them without twins
+6 core wires: 104 shapes, 30 of them without twins
+7 core wires: 369 shapes, 93 of them without twins
+cores: 142 | networks: 745 | with an idle wire: 27 | networks with wires alike up to two cuts: 596 | most orders tried for one network: 5040 | maps of a network onto itself that keep one and two cuts: 12205 | EXCEPTIONS: a network with itself: 0
+classes of networks with the same costs up to two cuts (under a matching): 307
+EXCEPTIONS (a matching that keeps one and two cuts and not every set of cuts): 0
+control run, the shapes of the public note wire by wire, by number of wires (shapes with current in every wire, groups with the same lists of costs up to two cuts, ordered pairs of shapes with a matching, exceptions): {1: (1, 1, 1, 0), 2: (2, 2, 2, 0), 3: (4, 4, 4, 0), 4: (11, 10, 13, 0), 5: (30, 24, 42, 0), 6: (100, 68, 180, 0), 7: (349, 198, 817, 0)}
+   asked for, from pairs_by_paths.txt: {1: (1, 1, 1, 0), 2: (2, 2, 2, 0), 3: (4, 4, 4, 0), 4: (11, 10, 13, 0), 5: (30, 24, 42, 0), 6: (100, 68, 180, 0), 7: (349, 198, 817, 0)}: True
+   the family of this program up to 7 wires: 745 networks; their tables wire by wire are those of the shapes of the note: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True}; as many classes by cores as wire by wire: {1: True, 2: True, 3: True, 4: True, 5: True, 6: True, 7: True}; exceptions 0
+run time 18 s (not at the lowest priority)
+CONTROLS HOLD: True | NO EXCEPTION: True

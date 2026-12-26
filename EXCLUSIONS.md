@@ -7,6 +7,10 @@ No person has checked them. Please report mistakes in the issue tracker of this 
 says less than the file does; it is left as it was. Since then the line above names one more model and says "the proofs" where it said "both proofs".
 *Added on 26 December 2026:* a fourth statement by GPT-6, Statement 4 below, with a test that takes one network at a time. It rules out no further kind of pair. It says
 where two networks with current in every wire would have to differ, and for single networks the test shows that no partner differs later.
+*Added later on 26 December 2026:* a sixth statement, Statement 6 below, written and proved by Claude Fable 5.2 (made by Anthropic); one step of its proof and the idea of
+its part on twins are GPT-6's (made by OpenAI), as said there. It rules out no kind of pair. It says when two matched networks agree after every set of cuts, and with it the
+open question can be said in other words. (A fifth statement by GPT-6, Statement 5, was added earlier that day and is not named in the lines above.) For Statement 6 one more
+model than the line at the top names was used: Claude Haiku 5.5 (by Anthropic) read four of the cited pages.
 
 ## What is asked
 
@@ -24,6 +28,10 @@ Every series-parallel network is such a network.
 current. It does not close that case.
 *Added later on 26 December 2026:* Statement 5 removes the simplest form of that case: the wires at which two such networks differ are never exactly the wires of one closed
 path in each of them.
+*Added later still on 26 December 2026, after Statement 5 and the entry on the network with 9 wires, by Claude Fable 5.2 (made by Anthropic):* Statement 6 says when two
+matched networks agree after every set of cuts at all: exactly when the same sets of cuts stop both, and exactly when they have the same ways from terminal to terminal. It
+closes none of the open questions. It lets the first of them be said in other words. Two new programs, one of them with its help, looked for an exception among networks with long
+chains and found none in the families they went through.
 
 ## Statement 1: two series-parallel networks
 
@@ -733,9 +741,412 @@ rest of the closed path, because the sense in which a closed path is run through
 with 8 wires. With 9 wires there are pairs of wires with different h for which the cut of both costs the same on the two sides; the network is in the last entry under "What is
 still open".
 
+## Statement 6: two matched networks agree after every set of cuts exactly if they have the same ways
+
+*Added later on 26 December 2026 by Claude Fable 5.2 (made by Anthropic). The argument for the last step of the proof (3 gives 1) is GPT-6's (made by OpenAI, working in
+Codex), from its answer of 26 December 2026 to a request for a second program, and so is the idea of the part on twins; the rest and all the wording are Claude Fable 5.2's.
+What referees did with this section is said at its end.*
+
+Statements 1 to 4 are about pairs of networks that agree up to two cuts, and Statement 5 asks for agreement after single cuts only. This section says what it means to agree
+after *every* set of cuts. It needs no assumption about idle wires, and it holds for wires of any positive resistances r_e, not only for equal wires.
+
+Some words first. A *way* is a path from terminal to terminal that passes no point twice, taken as the set of its wires (the proof of Statement 2 calls it a route). A set of
+cuts *stops* a network if the terminals are apart without it, so that nothing is conducted. Give every wire a direction once and for all; a current that runs against it counts as negative. A *flow* is a pattern of currents in the wires, of any strength, with as much
+coming in as going out at every point but the terminals; its *strength* is what leaves the first terminal, and a *circulation* is a flow of strength 0. For two flows write
+<f, g> for the sum of r_e f_e g_e over the wires; <f, f> is the *heat* of f. As in the section on Statement 3, K_S = C - C_S is what the set S of cuts costs.
+
+**Least heat.** If the network conducts, the current I of one unit is the flow of strength 1 with the least heat; only one flow has the least heat; and that heat is the
+resistance between the terminals. For r_e I_e is the drop of potential along wire e. So for a circulation z the sum <I, z> is the sum, over the points, of the potential
+times what z carries away from the point, and z carries nothing away from any point: <I, z> = 0. Hence the heat of I + z is the heat of I plus the heat of z. And <I, I> is
+the sum over the wires of drop times current, which is the drop between the terminals times one unit. This is Thomson's principle; a proof also stands in Doyle and Snell,
+*Random walks and electric networks*, section 1.3.5 (arXiv:math/0001057).
+
+**Statement 6.** Let A and B be networks with two terminals in which every wire has a positive resistance, and let their wires be matched one to one so that matched wires have
+the same resistance. Then the following three say the same:
+
+1. A and B have the same conductance after every set of matched cuts;
+2. the same sets of cuts stop A and B;
+3. the ways of A are matched with the ways of B: a set of wires is a way of A exactly if the matched set is a way of B.
+
+*Proof.* **1 gives 2.** A set of cuts stops a network exactly if the conductance after it is 0.
+
+**2 gives 3.** A set of cuts stops a network exactly if it meets every way: if the terminals are still joined after the cuts, a path between them is left, and a path can be
+shortened until it passes no point twice. Call a set of wires *safe* if it meets every set that stops the network. A set that contains a way is safe: a stopping set that
+missed it would leave that way whole. And a safe set contains a way. For suppose a set X of wires contains none. Let P be the set of points that can be reached from the first
+terminal along wires of X; the second terminal is not in P. The wires with exactly one end in P stop the network, because every way leaves P. None of them is in X, because a
+wire of X at a point of P leads to a point of P. So X misses a stopping set and is not safe. (If the network has no way at all, the empty set stops it and no set is safe.) So
+the safe sets are the sets that contain a way, and the safe sets that contain no other safe set are exactly the ways, since no way contains another way: a path that passes
+no point twice falls apart when any one of its wires is taken out. The safe sets are named by the stopping sets alone, and by 2 these are matched.
+
+**3 gives 1.** Take first the case that nothing is cut. If A has no way, B has none, and neither conducts. Otherwise let I be the current of one unit through A. It runs from
+higher to lower potential, so it runs in no circle, and it can be split into ways: shares l_W > 0 that add up to 1, one for each way W of a list, such that every listed way
+follows the current in each of its wires, and the current in a wire is the sum of the shares of the listed ways through it. (Start at the first terminal and follow wires that
+still carry current, always downhill in potential. The walk cannot end before the second terminal, because as much runs out of every other point as into it, and it passes no
+point twice, because it goes downhill. Take off the smallest current met along it as the share of that way; at least one more wire is then empty. Repeat with what is left
+until nothing leaves the first terminal. What is left then runs downhill and is conserved at every point, so it is nothing.) Now send the share l_W along the matched way of
+B, from the first terminal of B to the second, for every listed W. Together the shares are a flow of strength 1 in B. In a wire of B shares may run against each other, so the
+wire carries at most the sum of the shares through it, which is what its matched wire carries in A. Matched wires have the same resistance, so this flow has no more heat than
+I. By the paragraph on least heat the resistance of B is at most that heat, and the heat of I is the resistance of A; by the same argument with A and B exchanged the two
+resistances are equal. After a set S of cuts the ways of A that are left are the ways of A that avoid S, and they are matched with the ways of B that avoid the matched cuts.
+So the argument applies to the two cut networks. ∎
+
+**What follows.**
+
+- *Pairs that differ are stopped differently.* If two matched networks conduct differently after some set S of cuts, there is a set of cuts that stops one and not the other,
+  and it can be chosen to contain S (Statement 6 for the two networks after the cuts S). It may have to be larger than S. In the pair with 8 wires (section on Statement 3,
+  "Current in every wire of A"; see also "What is still open") the two sides conduct differently after 16 sets of three cuts and after 8 sets of four, and the sets that stop one side only are those 8 sets of four. (In the pair with 14
+  wires 64 sets stop one side only.)
+- *Which matchings keep everything.* Call a matching between two networks a *redrawing* if matched wires have the same resistance and the ways are matched. Drawing a network
+  again with other names for its points, each wire matched with itself, is one; so is turning a part round between its two end points, with no terminal inside it (README, end
+  of "Why it happens"). By Statement 6, among the matchings in which matched wires have the same resistance, the redrawings are exactly those that keep the conductance
+  after every set of cuts. Between networks of equal wires the condition on the resistances holds for every matching, so there the
+  redrawings are exactly the matchings that keep the conductance after every set of cuts. (With unequal wires a matching can keep every conductance and still change resistances:
+  two wires in a row with resistances 1 and 2, matched crosswise.)
+- *The first open question in other words.* "Do two networks with current in every wire that agree up to two cuts agree after every set of cuts?" asks whether, between
+  networks of equal wires with current in every wire, every matching that keeps C and the costs of one and two cuts is a redrawing. Said for one network at a time: among such
+  networks, do C and the costs of every one and every two cuts, wire by wire, fix which sets of wires are the ways? This is the same question, not a stronger one. What it
+  changes is the search: a program that looks for an exception no longer needs the cost of every set of cuts, only the ways.
+- *What `programs/pairs_by_paths.py` found, read again.* Up to 11 wires no two networks with current in every wire agree up to two cuts and differ later, under any matching.
+  By Statement 6 every matching under which two such networks agree up to two cuts is a redrawing: up to 11 equal wires, two networks with current in every wire that agree up to two cuts have the same ways, and
+  are in that sense one network drawn twice.
+- *Two older theorems.* Add a wire between the terminals; a way together with that wire is then a closed path through it, and every closed path through it arises so. A
+  theorem of Lehman (1964) says that in a connected matroid the circuits through one element tell it from every other matroid on the same elements. For a network in which every wire lies on a way that reads: the ways fix which sets of
+  wires are closed paths of the network with the added wire. And Whitney's theorem on 2-isomorphic graphs (1933) says when two graphs without lone points have the same closed
+  paths under some matching of their wires: exactly when one arises from the other by turning parts round between two points, by joining two separate pieces at a point, and by
+  taking a graph apart at the points that alone hold two of its parts together. We read both in later papers and not in the originals: Lehman's as it is cited in the
+  introduction of Knauer, Montejano and Ramírez Alfonsín, *How many circuits determine an oriented matroid?* (arXiv:1407.7388), Whitney's as Theorem 1.1 of Chen, DeVos, Funk
+  and Pivotto, *Graphical representations of graphic frame matroids* (arXiv:1403.7733). Together they suggest that a redrawing between two networks in which every wire lies on
+  a way is always a chain of parts turned round. We have not worked that out (Whitney's theorem as we read it speaks of some matching, not of a given one), and nothing on
+  this page rests on it. A referee of the second round tried it on every network with up to 5 named wires in which every wire lies on a way (3,069 networks, 565 different sets
+  of ways): networks with the same ways were always joined by a chain of turned parts.
+
+**Twins.** The search below goes through networks with long chains, and for that it needs one more fact. Call two wires with current *twins* if the cut of both costs what
+the cut of either costs alone: K_ij = K_i = K_j. Wires that follow each other in a chain are twins; so are a wire before two wires side by side and a wire after them. For two
+wires i and j with current, in a network of any positive resistances, the following four say the same:
+
+- (a) i and j are twins;
+- (b) every flow has the same size in both: f_j = f_i for every flow f, or f_j = -f_i for every flow f;
+- (c) i and j lie on exactly the same ways;
+- (d) with the two terminals joined into one point, the network is in more pieces without the two than with them.
+
+*Proof.* **a gives b.** If the cut of i stops the network, then K_i = C, so K_j = C and the cut of j stops it too; a wire whose cut parts the terminals carries the whole
+strength of every flow, so (b) holds. Otherwise the network without i has a current of one unit; write it I + a. Then a is a circulation with a_i = -I_i, which is not 0. By
+the paragraph on least heat, used for the network without i, <I + a, z> = 0 for every circulation z with z_i = 0; and <I, z> = 0; so <a, z> = 0 for those z. Because
+K_ij = K_i, cutting j as well does not raise the least heat; since only one flow has the least heat, I + a has nothing in j, so a_j = -I_j. In the same way the network without
+j has the current I + a', with a'_j = -I_j, a'_i = -I_i, and <a', z> = 0 for every circulation z with z_j = 0. The circulation a - a' is 0 in i and in j. So
+<a, a - a'> = 0 and <a', a - a'> = 0, hence <a - a', a - a'> = 0 and a' = a. Now take any circulation z. The circulation z - (z_i/a_i) a is 0 in i, so
+<a, z> = (z_i/a_i) <a, a>; in the same way <a, z> = (z_j/a_j) <a, a>. Hence z_j = t z_i with t = a_j/a_i = I_j/I_i. Every flow is a multiple of I plus a circulation, so
+f_j = t f_i for every flow f. One unit sent along a way through i is a flow of size 1 in i and of size 0 or 1 in j (there is such a way: i has current, and the current splits
+into ways, as in the proof of Statement 6). So t is 1 or -1.
+
+**b gives d.** Join the terminals into one point and call the result G'. One unit sent round a closed path of G' is a flow, because such a path is a closed path of the network
+or a way. If the two ends of j were still joined in G' without i and j, that connection and j would make a closed path of G' through j and not through i: a flow of size 1 in j
+and 0 in i. So without i and j the two ends of j are apart, and G' is in more pieces than before.
+
+**d gives c.** Each of i and j lies on a way, so on a closed path of G', and G' does not fall apart without one of them alone. So in G' without i the wire j joins two parts
+that nothing else joins. Let P be the points that can be reached from one end of j in G' without i and j. The wires of G' with exactly one end in P are then j and, at most, i;
+and i is one of them, because otherwise j would be the only wire between P and the rest and could lie on no closed path. A closed path of G' that leaves P comes back, and it
+has only i and j for that. So every closed path of G', and so every way, contains both or neither.
+
+**c gives a.** The ways that avoid i are the ways that avoid j. So in the network without i the wire j lies on no way and carries no current, and cutting it as well changes
+nothing: C_ij = C_i. In the same way C_ij = C_j. ∎
+
+**Classes and the core.** From here on let every wire have current. By (c) the wires fall into *classes* of twins. Three things follow.
+
+- By (a) the classes can be read from the costs of one and two cuts. So a matching that keeps those costs carries every class onto a class with as many wires.
+  (Single cuts are not enough. In the network 02, 21, 03, 31 of the remark "Two cuts" in the section on Statement 3 each of the four wires costs 1/2, and the classes are 02 with 21 and 03 with 31.)
+- By (c) a way that avoids one wire of a class avoids the whole class. So after a set of cuts the ways that are left are the ways left after cutting every class that the set
+  meets; the wires left over from those classes lie on none of them and carry nothing. *What a set of cuts costs depends only on the classes it meets.*
+- For every set of classes cut, the network costs what its *core* costs: one wire for each class, with the resistances of the class added up, and the other wires of the
+  class shrunk to points. For shrinking a wire to a point (its two end points become one point; if neither is a terminal, their two conditions become one condition, the sum
+  of both; if one is a terminal, the new point is that terminal) turns the flows of a network into the flows of the smaller one, each with its value in that wire left out,
+  and keeps the strength; and every flow of the smaller network comes from exactly one flow of the larger, because the condition at an end of the wire that is no terminal
+  says what the wire carries. By (b) a flow is fixed by its value in one wire of each class,
+  and its heat is the sum over the classes of that value squared times the added resistances of the class. And the resistance after a set of classes is cut is the least heat of
+  a flow of strength 1 that is 0 in those classes, in the network and in its core alike. (Nothing goes wrong while the wires are shrunk: no wire comes to join a point to
+  itself, and the terminals stay apart. By (b) a closed path through a wire passes through all its twins, so a closed path with at most one kept wire on it would lie inside
+  one class, and then inside a way; and a way contains the kept wire of every class it meets.) The core has current in every wire, and by (b) it has no twins.
+
+So for networks of equal wires the first open question is the same question for networks with current in every wire and without twins whose wires have whole-number
+resistances, under matchings that keep the resistances. One way round, shrink the classes to single wires: a matching that keeps C and the costs of one and two cuts carries
+classes onto classes with as many wires, so it gives a matching of the cores that keeps the resistances, C and the costs of one and two cuts, and if it changes the cost of
+some larger set, so does the matching of the cores. The other way round, draw a wire of resistance r as r equal wires in a row and match the rows wire by wire, in any order.
+
+The idea of this part (flows; twins as wires in which every flow has the same size; one wire kept for each class) is GPT-6's, from its answer of 26 December 2026, in which
+every wire was taken to have current; its text is not part of this repository. The proof as it stands here was written by Claude Fable 5.2.
+
+**The search in chains: what the programs do.** *(Added with this section by Claude Fable 5.2, which wrote the five programs named here.)* A *family* (MC, R) is every
+network of equal wires with current in every wire that has at most MC classes of twins and at most R wires in a class. By the part on classes it is searched as every *core
+shape*, a shape in which every wire lies on a way and no two wires lie on exactly the same ways, with at most MC wires, and on it every *row* of whole-number resistances from
+1 to R, one for each wire. (`chains.py`, `same_ways.py` and their stored outputs use other words: "lengths" are these resistances, "cores" are core shapes, "networks" are rows, except that
+"different networks" are networks up to redrawing, "classes of wires in a row" are classes of twins, and "classes of networks" in the outputs of `chains.py` are the groups of
+rows of its table below.) A row that leaves a wire without current is counted as idle and left out; in a row that is kept no two
+wires are twins, by (c). The core shapes are taken from the list of shapes built by adding paths that `programs/pairs_by_paths.py` uses (see "What the programs check"):
+1, 1, 2, 4, 11, 30 and 93 of them with 1 to 7 wires. One network of equal wires appears as several rows: a redrawing of a core shape onto itself can turn a row of resistances
+into another row, and some core shapes are redrawings of others (the 142 core shapes with up to 7 wires are 97 up to redrawing). So the programs count rows and,
+apart from them, different networks: two rows are *the same network* if a redrawing leads from one to the other. The numbers of different families cannot be added, because
+families overlap.
+
+`programs/chains.py MC R` is the first program. It takes costs as sums over spanning trees in whole numbers. For every row it sorts the core wires by resistance, by the cost
+of their single cut and by the sorted list of their costs of two cuts (each taken with the resistance and the single cost of the other wire). It tries every order that this
+leaves open, which is every exchange among wires alike in all three, and keeps the orders that make the table of costs of two cuts smallest. A matching that keeps the
+resistances and the costs of one and two cuts carries the kept orders of one row onto the kept orders of the other, so no such matching is lost. Under every kept order the
+program takes the whole table of costs, all 2^m sets of core wires, and an exception shows as two different whole tables under one table up to two cuts; tables are stored as
+digests of 128 bits.
+Four controls run first: the network with 9 wires (terminals 0 and 1, wires 02, 23, 34, 05, 05, 05, 41, 51 and 45; see "What is still open") as a core with 7 wires; the costs
+from spanning trees against the node equations of the network with its chains written out, for that network and three other small ones and every set of up to three core wires (147 comparisons); a made-up exception, which the record must notice (that tests
+the record and not the search); twins on four small networks. A control run over all networks with at most 7 wires in all (`python chains.py 7 7 7`, output [chains_7_7_7.txt](chains_7_7_7.txt)) gives the numbers of
+`pairs_by_paths.txt` for 1 to 7 wires (with 7 wires: 349 shapes, 198 groups and 817 ordered pairs of shapes with a matching; there a group is a set of shapes with the same lists of costs, in
+the table below it is a set of rows that such matchings join). The five programs of this section write
+their outputs beside themselves, in `programs/`; the stored outputs lie in the top folder. Stored runs:
+
+  | family | wires at most | rows with current in every wire | rows with an idle wire (left out) | groups of rows under matchings that keep one and two cuts | maps of a row onto itself that keep one and two cuts | exceptions | time |
+  |---|---|---|---|---|---|---|---|
+  | (5,4) | 20 | 12,308 | 128 | 2,836 | 27,088 | 0 | 21 s |
+  | (7,4) | 28 | 1,635,504 | 23,524 | 219,030 | 4,535,176 | 0 | 11,244 s |
+  | (6,6) | 36 | 1,480,098 | 10,776 | 214,335 | 2,718,648 | 0 | 1,710 s |
+  | (5,10) | 50 | 1,139,330 | 2,780 | 194,622 | 1,553,980 | 0 | 2,352 s |
+
+  ([chains_5_4.txt](chains_5_4.txt), [chains_7_4.txt](chains_7_4.txt), [chains_6_6.txt](chains_6_6.txt), [chains_5_10.txt](chains_5_10.txt); one process at the lowest priority on a machine busy with other work, so the times
+  say little. The runs were made with the working copy of the program, which differs from the published file in two lines of the opening comment and in where it looks for
+  the other programs.) An exception
+  would be a matching that keeps C and every cost of one and two cuts and changes the cost of a larger set. The run for (8,3), also in the plan, had not ended when this was written.
+
+`programs/same_ways.py MC R` is the second program and uses Statement 6. It counts **a**, the rows with current in every wire; **b**, the different networks among them (every row gets a name that two rows share exactly if a redrawing leads from one to the other: the set of ways written in the
+numbering of the core wires that makes it smallest, its *canonical form*, and then the smallest row of resistances over the numberings that give this form); the values of **f**, a number of 64 bits made only from C,
+the resistances and the costs of one and two cuts, so that no numbering of the wires changes it; **c**, the redrawings of a row onto itself, summed over the rows; and **s**,
+the maps of a row onto itself that keep the resistances and the costs of one and two cuts, summed. A matching that keeps the resistances, C and the costs of one and two cuts
+keeps f, and so does every redrawing; so f is one number for each network. If f takes b values, different networks have different f, and two rows with the same f are
+the same network. If moreover s = c, every map of a row onto itself that keeps one and
+two cuts is a redrawing. Both together: every matching between two rows of the family that keeps the resistances, C and the costs of one and two cuts is a redrawing, and by
+Statement 6 it keeps every cost. (A matching from X to Y gives f(X) = f(Y), so there is a redrawing from Y back to X; the matching followed by it is a map of X onto itself
+that keeps one and two cuts, hence a redrawing; so the matching is one.) For the networks of equal wires behind the rows, a matching that keeps one and two cuts keeps the
+resistances of the core wires by itself, because classes go onto classes with as many wires. Two different networks that got the same f by an accident of the 64 bits would
+lower the number of values, which shows as a failure and never as a pass. For s the program tries every renumbering p of the core wires, but only on the rows of resistances
+that p keeps, those that are constant on the cycles of p: R(R+1)...(R+m-1) rows for a core shape with m wires, all renumberings together. The costs come from spanning trees
+by deletion and contraction, a different computation from the one in `chains.py`; the two programs share the list of shapes and, for their controls only, the solver of the
+node equations (`programs/exact.py`), and nothing else.
+
+Seven controls run before every family: C and the costs of one and two cuts against the node equations on 513 rows (every core shape with up to 4 wires with every row of resistances up to 3, and
+three rows on each core shape with 5 and with 6 wires); the network with 9 wires by hand; a bridge (4 ways, 4
+redrawings onto itself); the 8 wires with idle wires of `programs/known_pair.py`, where 96 maps keep one and two cuts and 64 of them are no redrawings, all of which must be
+found; the network with 9 wires, where 24 maps keep the resistances and every single cut, 18 of them no redrawings, and the cuts of two leave 6 and 0, with the fast count of such maps held
+against a count that tries every renumbering, in 6 rows of resistances; the two networks with 14 wires of `programs/known_pair.py`, which agree up to two cuts and differ later and so must get the same
+f, also after a renumbering, and be reported; and one changed cost, which must change f. In every run two things are worked out a second time for every core shape, without resistances, from its spanning trees with the terminals
+apart and with the terminals joined, in place of its ways, and must come out the same: which core shapes are redrawings of each other, and the redrawings of each core shape
+onto itself. And twins in the sense of (d) are compared with twins in the sense of (c) on every shape of the list; the costs of (a) are not worked out for that, so (a) rests on the
+proof and on `twins.py`. Stored runs:
+
+  | family | wires at most | core shapes (different ones) | a: rows with current in every wire | rows with an idle wire (left out) | b = values of f: different networks | c = s | time, controls included |
+  |---|---|---|---|---|---|---|---|
+  | (5,4) | 20 | 19 (17) | 12,308 | 128 | 2,836 | 27,088 | 185 s |
+  | (6,4) | 24 | 49 (39) | 133,500 | 1,816 | 22,768 | 339,352 | 257 s |
+  | (7,4) | 28 | 142 (97) | 1,635,504 | 23,524 | 219,030 | 4,535,176 | 744 s |
+  | (6,6) | 36 | 49 (39) | 1,480,098 | 10,776 | 214,335 | 2,718,648 | 1,021 s |
+  | (5,10) | 50 | 19 (17) | 1,139,330 | 2,780 | 194,622 | 1,553,980 | 378 s |
+  | (5,16) | 80 | 19 (17) | 11,791,632 | 13,312 | 1,872,480 | 14,287,424 | 583 s |
+  | (3,100) | 300 | 4 (4) | 2,010,100 | 0 | 681,850 | 2,050,400 | 102 s |
+  | (4,40) | 160 | 8 (8) | 10,369,640 | 0 | 2,276,360 | 11,170,080 | 813 s |
+
+  (`same_ways_MC_R.txt` for each family. The runs for (5,4), (6,4) and (7,4) were made with the file that is published here. The others were made with its working copy, which
+  differs from it in the opening comment, in where it looks for the other programs and in the name of its output; one process at the lowest priority on a machine busy with
+  other work, so the times say little: (7,4) took 51 seconds in a run at normal priority.) In every family of the table f takes exactly b values and s = c. The plan frozen before the runs also names (6,10), (8,3), (7,6) and (8,4); those runs had not ended when the second round of referees got this text and will be added with a date. For (5,4), (7,4), (6,6) and (5,10) the four numbers a, idle rows, b and c are those of `chains.py` (the
+  program holds its numbers against (5,4) and (7,4) itself; (6,6) and (5,10) were compared by the script
+  that wrote these tables; that script and the plan are not part of this repository). By Statement 6 the two programs say the same thing in two ways: "no exception" in `chains.py` means that each of its groups is a single network
+  and each of its maps a redrawing. So `same_ways.py` is a check of `chains.py` and a faster search, not a further finding.
+
+**How much was settled before the search.** By Statement 3 only a network in which some single cut reverses a current can be in an exception, and no series-parallel network has
+such a cut. `programs/settled_before.py MC R` counts the rows accordingly, with currents from the node equations in exact fractions, on the core with its resistances. The core
+is enough. By (b) and the last point on classes, the flows of a network with current in every wire and the flows of its core answer to each other one to one, with the same
+heat, and that stays so when a class is cut. So before and after a cut every wire carries what the core wire of its class carries, up to a sign that belongs to the wire and
+does not change: the cut of a wire reverses the current in a wire of another class exactly if the cut of the one core wire reverses the current in the other, and in the
+other wires of its own class it stops the current. Rows on series-parallel core shapes are not solved one by one: by the paragraph on series-parallel networks in the section
+on Statement 3 they have current in every wire and no reversal, so the program counts them as R^m for each shape and solves every 40th as a test.
+`programs/settled_look.py MC R`, written after the second round of referees, solves every row, those on series-parallel core shapes too, but in floating point, and counts
+three things more: how many of the rows that Statement 3 leaves have at most 11 wires in all, how many have all resistances equal and more than 11 wires in all, and how many
+different networks they are. It takes a drop of potential below 1e-11 for none and would solve a row with a value between 1e-11 and 1e-7 again in exact fractions; no row of
+the stored runs needed that (by a referee's exact count the smallest drop that is not zero is above 0.0003 in the families of the table that have core shapes which are not
+series-parallel). A cut that only stops a current is not counted as a reversal, as in Statement 3:
+
+  | family | rows with current in every wire | on series-parallel core shapes | on other core shapes | of these, with a single cut that reverses a current | of these, at most 11 wires in all | networks up to redrawing | of these, with such a cut |
+  |---|---|---|---|---|---|---|---|
+  | (5,4) | 12,308 | 11,412 | 896 | 896 | 306 | 2,836 | 236 |
+  | (6,4) | 133,500 | 117,908 | 15,592 | 15,592 | 1,740 | 22,768 | 5,150 |
+  | (7,4) | 1,635,504 | 1,313,940 | 321,564 | 310,664 | 7,144 | 219,030 | 89,716 |
+  | (6,6) | 1,480,098 | 1,296,474 | 183,624 | 183,624 | 1,983 | 214,335 | 57,228 |
+  | (5,10) | 1,139,330 | 1,042,110 | 97,220 | 97,220 | 404 | 194,622 | 24,530 |
+  | (3,100) * | 2,010,100 | 2,010,100 | 0 | 0 | 0 | 681,850 | 0 |
+
+  (`settled_before_MC_R.txt` for the first four columns of numbers and `settled_look_MC_R.txt` for all seven, the second and third by adding up its lines; the family marked * has no stored run of `settled_before.py`, whose run for it had not ended when the last referees got this text, and all its numbers are from `settled_look.py`. Where both programs have run, they give the same
+  numbers; they share the list of shapes and the test for series-parallel shapes, and `settled_look.py` names networks with the routines of `same_ways.py`, so what it works
+  out anew is which rows are idle and which have a reversing cut. Its last line does not test the counts of rows with at most 11 wires in all, of rows with all resistances
+  equal or of networks with a reversing cut. A referee of the third round got every number of this table with a program that shares no code and no list of shapes with
+  ours. For (5,16) and (4,40) the run of `settled_look.py` had not ended when the last referees got this text; they will be added with a date.) Of the core shapes with 1 to 7 wires, 0, 0, 0, 0, 1, 4 and 20 are not series-parallel. The families (3,100) and (4,40), those with the longest chains, hold series-parallel networks only: they test the programs and not the question. So of the
+  1,635,504 rows of (7,4), Statement 3 leaves 310,664. Not all of these were open before the search. 7,144 of them have at most 11 wires in all, and for the
+  open question `programs/pairs_by_paths.py` had covered those, since a partner has as many wires. Others are settled by the test of Statement 4 with
+  its remark on rows of wires: a row that is 2, 3 or 4 times a row with at most 8 wires in all is that smaller network with every wire drawn as a row of wires, and the test
+  settled every network with at most 8 wires and current in every wire. Of the rows with more than 11 wires, 30 are of this kind with all resistances equal
+  (`settled_look.py` counts those) and 179 more with resistances that are not all equal (counted by a referee of the third round and then by us, with a few lines that
+  are not part of this repository). That leaves at most 303,311 rows. Counted as networks up to redrawing, Statement 3 leaves 89,716 of the 219,030, a larger share than among the rows: what it settles has
+  about 10 rows to a network, what it leaves about 3.5.
+
+`programs/twins.py` works out (a) to (d) of the part on twins separately, each from its own definition, and the three conductances of the last point on classes from the node
+equations in exact fractions. In the stored run with up to 8 wires (`python twins.py 8 2`, output [twins_8_2.txt](twins_8_2.txt)): 1,961 shapes in which every wire lies on a way, each once
+with all resistances 1 and twice with resistances drawn from 1, 2 and 3, 5,883 networks, 152 of them with an idle wire; 148,229
+pairs of wires with current, 12,083 of them twins, and (a), (b), (c) and (d) say the same on every pair; 4,455 networks with current in every wire
+and twins, each with a core without twins and without a wire from a point to itself; and 127,526 sets of classes with the three conductances equal in every one
+(for networks with more than 5 classes only the sets of one and two classes and 8 drawn larger sets). The run with up to 7 wires is in [twins.txt](twins.txt).
+Two things this program does not test, as a referee of the second round found by planting faults in it: in the drawings used twins always point the same way, so the case
+f_j = -f_i of (b) never comes up; and only sets of at least one class are compared, so the conductance of the uncut core is never held against that of the network. Both were
+tested by the referees of that round with programs of their own, on other networks, and no difference was found: one tested (a) to (d) on 120,895 pairs of wires in networks
+of its own, most of them with every wire drawn in a random direction (the other found the two twins of a pair pointing opposite ways in 1,179 of 2,332 pairs on networks
+drawn so), and compared network and core after 137,192 sets of cuts; the other compared the uncut core on 823 networks.
+
+**What this does not cover.** The five programs are by one author, and all of them take the shapes from one list. Referees built the shapes anew with programs of
+their own. In the first round, one by adding paths, as here, and with them it got a, the idle rows, b and c of (5,4), (6,4), (6,6) and (7,4); one from every list of wires on
+up to 6 points, and it got the numbers of core shapes for 1 to 8 wires and the counts of five families with at most 6 core wires. In the second round, one from every list of
+wires again, and with them it got a, the idle rows, b and c of all 8 families of the table of `same_ways.py`; the values of f and the number s it did not work out. Core shapes
+with more than 8 wires are in no family of the plan, because the canonical form goes through every renumbering of the core wires. The families with 8 core wires had not ended when this was written, so here the core shapes have at most 7. Every network of at most 11 equal wires
+with current in every wire was covered before (`programs/pairs_by_paths.py`), so what the families add is long chains on small cores; no search over pairs here reaches larger
+cores with long chains. (For chains of one equal length there is the remark "Rows of wires" in the section on Statement 4: a network that the test there settles stays
+settled when every wire is drawn as a row of q wires, whatever its size.) The other maker's model, GPT-6, wrote a program of its own from the definitions; its control gives the
+numbers of `chains.py` for all networks with at most 7 wires in all (772 rows, of which 745 with current in every wire, in 307 groups), and it had no numbers for a family
+when this was written. Its program is not part of this repository.
+
+**What referees did with this section.** Three rounds of fresh sessions went through it before it was published. Every session had material in which one statement had been
+made false on purpose, and every session found its false statement. In each round a referee judged the text it had not ready to be published as it stood. What they asked for
+is said below, round by round; what was changed after the third round has been seen by no referee and is listed at the end.
+
+**First round, on a first draft.** Three sessions of Claude Opus 5.6 (made by Anthropic) went through the draft. A fourth, of Claude Sonnet 5.6 (made by Anthropic), did not
+have the draft: it checked the sources from a list of claims.
+
+*The mathematics.* The first had the statement, its proof and what follows from it. It found no wrong step in the proof of Statement 6, and it tested the statement with a
+program of its own in exact fractions on every matching between two lists of wires: about 231 million matched pairs with equal wires on four and on five named points and
+about 185 million with unequal resistances on four, and in every pair 1, 2 and 3 hold together or fail together. It found the draft wrong in what it made of the statement. The draft
+called "do the costs of one and two cuts fix a network up to redrawing?" a sharper question than the first open question and said that the programs had found more than was
+asked. By Statement 6 it is the same question, and what the programs found is "no exception" in other words; the text above now says so. That the set of cuts which stops one
+side only can be chosen to contain the given set, and may have to be larger, is this referee's remark; the statement made false in its copy said "with no more wires". The
+referee also asked for the condition "current in every wire" and for C wherever the question is said in other words, for the step that joins "f takes b values" and "s = c",
+and for a proof of the part on twins, which the draft only asserted and tested. All of that was added. It also sent a short proof of its own on twins along, by projections
+as in the proof of Statement 3; the proof that is printed above goes another way, through flows, and was written after that round, and the referee's proof is not printed.
+
+*The wording and the numbers.* The second held every number against the stored outputs and counted a, the idle rows, b and c anew for (5,4), (6,4), (6,6) and (7,4) with a
+program of its own, which builds the shapes itself by adding paths; it got our numbers. It found the same wrong claim and more: the large numbers of the draft counted rows of
+resistances and were called networks; the draft called networks different that differ only in how they are drawn; it said that the searches answer the question with yes,
+where they only found no exception; it did not say that Statement 3 had already settled most of the rows, nor that the families with the longest chains hold series-parallel
+networks only; conditions and the names of the authors were missing in places; and pointers of the page to "the last entry" would have gone wrong, which is why the new entry
+under "What is still open" does not stand last. The table "How much was settled before the search" and the program `settled_before.py` were added because of this referee. Its
+own count of the rows with a single cut that reverses a current, made in floating point, agrees with the exact count of that program for (5,4), (6,4), (7,4) and (6,6).
+
+*The programs.* The third read both search programs and counted five small families with a program that shares no code and no list of shapes with ours: (4,3), (5,2), (5,3)
+and (6,2) with every set of cuts, (5,4) with one and two cuts. It got our numbers, and its own generator gives our numbers of core shapes, 142 with up to 7 wires and 307 with 8.
+Then it planted faults, one at a time. In `same_ways.py`, 65: 27 were noticed by the controls, 7 more by the run itself, 7 more only because the numbers of `chains.py` for
+(5,4) are written into the program, and 24 passed. Of the 24, 8 are harmless (no effect, or the test only becomes harder to pass), and 16 matter: among them the last
+comparisons themselves (c made equal to s, the values of f counted from the networks, "or" for "and" in the verdict), fractions left unreduced, a test for idle wires that
+looks at one wire only, and six faults inside the controls. In `chains.py`, 19: 4 were noticed in a small family, 5 more only by a control run over all networks with at most
+5 wires in all (whether the stored control run with 7 would notice more was not tried), and 10 passed, among them "only one order of the wires tried", "the whole table
+compared only up to two cuts" and "an exception of a network with itself overlooked"; two of the ten can only raise false alarms. So the last line of neither program shows
+that the search as a whole works: the controls test the parts, and no control sends a known exception through the whole search. The referee asked for such controls to be
+built in before publication, or else for a plain word that they are missing. They are not built in, and the two programs are published as the referee saw them; this is that
+word. What stands against these faults for the stored runs is outside the two programs. For (5,4), (7,4), (6,6) and (5,10) they reach the same four numbers by different computations.
+For (6,4), (5,16), (3,100) and (4,40) `chains.py` was not run: there a, the idle rows, b and c rest on `same_ways.py` and on the referees' counts, and f and s on `same_ways.py` alone.
+Referees reached a, the idle rows, b and c again with programs of their own, as said under "What this does not cover". `settled_before.py` counts the rows and the idle rows
+again, on series-parallel core shapes as R^m for each shape and on the others by solving each row with its own copy of the solver, so far for (5,4), (6,4), (7,4), (6,6) and (5,10), and
+`settled_look.py` solves every row for (5,4), (6,4), (7,4), (6,6), (5,10) and (3,100). The script that wrote the tables above checked in the printed numbers that f takes b values, that s = c and that the
+rows add up (a plus the idle rows is the sum of R^m over the core shapes). And the referee ran `same_ways.py` on (5,3) blinded in two ways, with the cuts of two hidden from
+the maps and with f made constant, and it then said False as it must (s = 9,423 against c = 8,595, and one value of f). Both programs also go on after a failed control and
+end without an error code; only their last line shows the failure. And three sentences in the opening comment of `same_ways.py` are off: the two programs also share the
+solver of their controls; "(7,4) takes under a minute" holds at normal priority only; and in fact (B) "smallest" has to be read as "containing no other such set".
+
+*The sources.* The fourth looked for the two older theorems and for earlier work; "Known before?" says what it searched and what was read. It named Kirchhoff's formula, as
+it read it in Wagner's paper, as the nearest thing it found to the statement itself.
+
+*The other maker's model.* GPT-6 (made by OpenAI, working in Codex) was asked to attack an earlier wording of the steps "2 gives 3" and "3 gives 1". On 26 December 2026 it
+reported no mistake in either, and it asked for one change of words: the safe sets "that contain no other safe set", where the earlier wording said the smallest ones. The
+first referee of the first round asked for the same change. The proof above reads that way. It has not seen the part on twins as it is written here, the rest of this section or the sources.
+
+**Second round, on the corrected text.** Three more fresh sessions of Claude Opus 5.6 (made by Anthropic) had the section as it stood after those repairs, the four programs
+it then named and the stored outputs; two of them also had the reports of the first round.
+
+*The mathematics.* The first found no wrong step in Statement 6 and its proof, in the part on twins, in the points on classes and the core, in the inference drawn from the
+numbers of `same_ways.py` or in the use of Statement 3. With programs of its own in exact fractions it tested (a) to (d) and the core on 11,805 networks, among them networks
+with wires side by side, loose parts, idle wires and wires on no way (120,895 pairs of wires with current, 14,364 of them twins, no disagreement); it tested Statement 6 on
+every network with 3 and with 4 named wires on four points for five lists of resistances; and it counted the families (4,3), (5,2), (5,3) and (6,2) again. It also tried what the two older theorems suggest, as reported where they are named. It asked for six
+changes, and all were made: that every wire is given a direction; the wording of (d); the reason why the count on the core holds for every network with that core; two
+sentences whose reference was unclear; and one sentence under "What is still open" that said slightly too much.
+
+*The programs.* The second read the four programs and counted with programs of its own: the rows with a single cut that reverses a current for (5,3), (5,4), (6,4), (6,6)
+and (7,4), exactly, in whole numbers, by sums over spanning trees; a, the idle rows, b and c of every family of the table of `same_ways.py`, from its own list of shapes; and
+twins by (a) against twins by (c) on 6,736 networks of its own. It found no wrong number. It planted faults as well: 36 in `twins.py`, of which 18 passed its last line in a
+small run, and 26 in `settled_before.py`, of which 15 passed. Most of those switch a comparison off or shorten a list, which only the printed counts would show. Three gaps it
+called real: `twins.py` never meets twins that point opposite ways and never compares the uncut core (both are said where that program is described, with who tested them
+instead); and `settled_before.py` has no control with a network that is not series-parallel and has no reversal, although this page has one, the bridge with two doubled arms
+in the section on Statement 3 (the referee put it through the routine of the program, which calls it calm, as it should). It also found that `settled_before.py` does not
+solve the rows on series-parallel core shapes one by one, and that its solver is close to a copy of the one in `net.py` and is held against it for the uncut network only;
+both are now said. Like the third referee, it found that "not settled before the search" said too much. It also held the account of the first round against the reports. It
+asked for the three gaps to be closed in the programs, or else to be said. They are said and not closed: what the programs compute was not changed after this round. The
+opening comments of `twins.py` and `settled_before.py` were: one pointed to a heading that does not exist and the other to the wrong section, and they now also say what these
+programs do not test.
+
+*The wording and the numbers.* The third traced the numbers to the stored outputs again and counted with a program of its own. It found that "not settled before the search"
+said too much about the rows that Statement 3 leaves, because some of them had been covered in other ways; that the share left over was given in rows next to a headline in
+networks, where it is about twice as large; that a sentence on larger cores contradicted the remark on rows of wires in the section on Statement 4; that a condition was
+missing in one place and a definition in another; that the stored outputs use words which the text had given up; and, together with the second referee, that the account
+of the first round left out what is now said in it (the mathematics referee's own proof and remark, the request for controls, two findings on wording, the third sentence
+of the comment, the nearest source, and that the fourth session did not have the draft). All of this is changed above. `settled_look.py` repeats in the table "How much was settled before the search" what these two referees had counted: the networks up to
+redrawing with a reversing cut (this referee, for five families, in floating point) and the rows with at most 11 wires in all (this referee for three families in floating
+point, the second referee for four, exactly).
+
+**Third round, on what had changed.** After the second round the text was changed in about fifty places; `settled_look.py` was written, and with it the last three columns
+of the table "How much was settled before the search" and its rows for (5,10) and (3,100); the exact counts of `settled_before.py` for (7,4), (6,6) and (5,10) came in (the second round had exact
+counts for (5,4) and (6,4) only, and for (7,4) and (6,6) counts in floating point from the first round); the sentence on Kirchhoff's formula under "Known before?" was written,
+for which a helper of Claude Haiku 5.5 (made by Anthropic) opened the page; the opening comments of `twins.py` and `settled_before.py` were changed; and the account of the
+second round was written. Two more fresh sessions of Claude Opus 5.6 (made by Anthropic) went through all of that. The first also had the text as the second round saw it and
+the reports of both rounds.
+
+*The changes and this account.* The first went through every finding of the second round and every changed sentence. It found two sentences wrong. One gave 303,490 rows of
+(7,4) as what is left after the rows with at most 11 wires and the 30 rows with all resistances equal. But the remark on rows of wires settles every row that is a multiple
+of a row with at most 8 wires in all, and the referee counted 179 more such rows with a program of its own; the text now says "at most 303,311". The other said of Kirchhoff's
+formula that after cuts both sums run over the trees that avoid the cuts. That fails when the cuts leave a point or a piece loose: on the bridge 8 of the 32 sets of cuts
+give 0 over 0, in two of them with a network that still conducts. The sentence now speaks of the piece that holds both terminals. The argument that the count on the core is
+enough it tested in exact fractions on 424 networks of equal wires behind seven core shapes, with chains of 1 to 4 wires (118,630 ordered pairs of wires), and found right;
+the formula without cuts it found right too. It found the numbers of this account as in the reports, and the account too kind or wrong in places: the verdicts were not
+reported; the first referee of the first round had asked for the same change of "smallest" as GPT-6; the second referee of the second round had asked for its three gaps to
+be closed or else said, and had objected to "not settled before the search" as well; the last columns of the table were credited wrongly; and "all of that was added" stood
+after a proof that was not added. It also found a reference that an insertion had broken, a note on `settled_before.py` that said too much, a pointer in the README that a
+reader could not follow, and seven smaller points. All of this is changed above.
+
+*The new program.* The second read `settled_look.py` and counted every number of the table "How much was settled before the search" with a program of its own that shares
+no code and no list of shapes with ours, in whole numbers, by sums over spanning trees: every column of all six families, and the 30 rows with all resistances equal. It
+found no wrong number in a stored output. (It also counted (4,40) and (5,16), whose rows are not in that table yet.) It planted 35 faults in the program, one at a time: 13
+were noticed by the last line in a run on (5,4), 2 more only on (6,4), 5 are harmless, and 15 passed. It raised three objections, which are now said where the
+program is described: its agreement with the stored outputs of the other two programs is partly automatic, because they share the list of shapes, the test for
+series-parallel shapes and the naming of networks; its last line does not test three of its counts; and the text did not say what the program takes for 0 (no row of the
+stored runs comes near that limit, so its exact second look was never used and never tested). It also found that all five programs, and not only the two that search, take
+their shapes from one list, as "What this does not cover" now says. And it compared `twins.py` and `settled_before.py` with the files of the second round: nothing but the
+opening comments differs.
+
+**After the third round, seen by no referee:** the changes named in the two paragraphs above, among them the remainder "at most 303,311" with our own count of the 179 rows
+(it agrees with the referee's) and the new sentence on Kirchhoff's formula after cuts; this account of the third round; and the opening comments of `settled_look.py` and
+`settled_before.py`, which were changed once more (the first said that no referee had seen the program and did not say what its last line leaves untested; the second did
+not say on which rows the solver is held against `net.py`). No program was changed after the round that read it, except in its opening comment. After the third round
+nothing was changed but what its two referees named.
+
+Examined by no referee at all: the runs of the larger families themselves, which were read from their stored outputs (one referee ran `same_ways.py` again on (7,4), and
+referees counted a, the idle rows, b and c with their own programs, as said); the values of f and the number s beyond the five small families of the first round; the
+comparison of whole tables in `chains.py`, which no program but ours repeated beyond the four small families named above; and GPT-6's text and program, which the referees did
+not have.
+
 ## What the programs check
 
 The programs take no number from the proofs: every conductance on which a verdict rests comes from the node equations in exact fractions (`programs/net.py`).
+
+*Added later on 26 December 2026 by Claude Fable 5.2 (made by Anthropic):* the five programs for Statement 6 (`chains.py`, `same_ways.py`, `twins.py`, `settled_before.py`,
+`settled_look.py`) are described in the section on that statement and not in the list below. The second half of the sentence above (every conductance from the node equations
+of `programs/net.py`) holds for `twins.py` only. The verdicts of `chains.py` and `same_ways.py` rest on sums over spanning trees in whole numbers, which their controls hold
+against the node equations. `settled_before.py` solves the node equations in exact fractions with a routine close to the one in `net.py`; only its conductance of the uncut
+network is held against `net.py`, on a sample of the rows on core shapes that are not series-parallel. `settled_look.py` solves them in floating point, with the limits said
+in the section.
 
 - `programs/sp_sign_rule.py` makes 2,040 random draws of a series-parallel network (2 to 12 equal wires, and 2 to 10 wires with conductances p/q, p and q from 1 to 9; the
   smallest networks come up many times). The sign rule is right for all 47,520 pairs of wires and the opposite rule for none. The tree is rebuilt from the signs alone in every case,
@@ -1159,6 +1570,28 @@ the fact that a projection is its own square; both may well be known in other wo
 *Added later on 26 December 2026, for Statement 5.* No search of its own was made for Statement 5. It is a step inside the question of Statement 4, and the searches listed
 for that statement, which were for the question as a whole, found no earlier treatment of any part of it. **Not searched:** as for Statement 4.
 
+*Statement 6 (added later on 26 December 2026 by Claude Fable 5.2, made by Anthropic; the sources were looked for by a session of Claude Sonnet 5.6, made by Anthropic, and the
+passages used here were then opened once more by page-reading helpers: Claude Haiku 5.5 for the three theorems and for Kirchhoff's formula, Claude Sonnet 5.6 for the two abstracts, both made by
+Anthropic. The session that wrote the section could not open web pages itself).* Not claimed as new, and probably known in other words: its parts are Thomson's principle and, behind it, the two older theorems
+named in the section, Lehman's and Whitney's. Nearest to the step from equal ways to equal conductances is Kirchhoff's formula: the conductance between the terminals is a sum
+over the spanning trees of the network, each tree taken with the product of the conductances of its wires, divided by the same sum for the network with its terminals joined. We read it in D. G. Wagner, *Remarks on one combinatorial
+application of the Aleksandrov-Fenchel inequalities* (arXiv:math/0406339, section 2), where it is written for the network with a wire added between the two points: that
+wire deleted over that wire contracted. After cuts the same holds for the piece of the network that still holds both terminals
+(a piece that the cuts leave loose has to be left out: with it both sums are 0). With Lehman's theorem this suggests a second proof of the step, which is
+not written out here: in a network in which every wire lies on a way the ways fix the closed paths of the network with the added wire, and those fix both families of trees.
+The programs `chains.py` and `same_ways.py` take their costs from this formula. The originals (Lehman 1964, Whitney 1933) were not opened; the papers in which we read them are named in the section on Statement 6. We did not find the
+statement itself, for two networks with matched wires, in what was searched. For the question that is left (do C and the conductances after one cut and after two cuts fix
+the ways of a network with current in every wire?) the search of 26 December 2026 was: OpenAlex, full text, from 1960 on, five queries ("matroid port" with "effective
+resistance": 0 results; "2-isomorphic" with "effective resistance" and two-terminal: 2; Whitney 2-isomorphism with effective conductance, two-terminal network and edge
+deletion: 9; two-terminal conductance after edge deletions and reconstruction: 1,001, of which the first page was read by title; Lehman, port, two-terminal resistance: 1); Zenodo,
+one query; and twenty web searches by the session of Claude Sonnet 5.6, around the two theorems, ports of matroids, resistance after deletions and principal minors. No earlier
+treatment of the question was found. The nearest things found are of other kinds. Brunel and Urschel, *Recovering a magnitude-symmetric matrix from its principal minors*
+(2024, arXiv:2404.06302, abstract read): the minors up to an order that the minors of order one and two fix determine all the others, for the matrices treated there. As far
+as we see, the conductance after cuts is a ratio of such minors of two different matrices, so the result does not apply as it stands. Gortler and Thurston, *Measurement isomorphism of graphs* (2012,
+arXiv:1212.6551, abstract read): two graphs can take the same squared lengths of their wires, over all placements of their points, exactly if they are 2-isomorphic, the
+relation of Whitney's theorem, with other data. A thesis of 2019 on electrical networks, hyperplane arrangements and matroids (R. Lutz, University of Michigan) was not opened. **Not searched:** arXiv by hand,
+zbMATH, MathSciNet, Google Scholar, textbooks, work not in English.
+
 ## What is still open
 
 Whether a series-parallel network that is not a bundle can be in a stopping pair for two failures with a partner that is not series-parallel. And, as before, whether any
@@ -1177,6 +1610,24 @@ closed paths in both networks (Statement 4); and the test of that section can se
 tried on, among them every shape with up to 8 wires in which every wire carries current. That leaves a sharper question: is the table of a network with current in every wire always the only one that passes
 the five tests? The two tables for seven wires show that this cannot follow from the five properties alone, because there the test does not settle a table that is built
 like the table of a network.
+
+*Added later still on 26 December 2026, after Statement 6 and after the two entries below, by Claude Fable 5.2 (made by Anthropic); it stands here because it is about the
+first question.* By Statement 6 the first question (do two networks with current in every wire that agree up to two cuts agree after every set of cuts?) can be said in other
+words: between networks of equal wires with current in every wire, is every matching that keeps C and the costs of one and two cuts a redrawing, a matching of the ways? Or,
+for one network at a time: do C and the costs of every one and every two cuts, wire by wire, fix which sets of wires are its ways? This is the first question again, and not a
+new or a sharper one. Two programs looked for an exception among networks with long chains, which the count by number of wires does not reach (`programs/chains.py`,
+`programs/same_ways.py`; section on Statement 6, "The search in chains"). They found none in the families listed there, for example none among the 219,030 networks,
+counted up to redrawing (1,635,504 rows of resistances), with current in every wire that have at most 7 classes of twins and at most 4 wires in a class. In
+other words, by Statement 6: in those families two networks with current in every wire that agree up to two cuts have the same ways. No exception is known: none has at most
+11 equal wires, and none lies in the families searched.
+
+What speaks for caution. A large part of what was searched could not have been in an exception: by Statement 3 only a network with a single cut that reverses a current can
+be, and in the family just named that leaves 310,664 of the 1,635,504 rows of resistances (`programs/settled_before.py`), or 89,716 of the 219,030 networks
+counted up to redrawing (`programs/settled_look.py`, in floating point; a referee of the third round counted them exactly). The families with the longest chains, (3,100) and (4,40), hold series-parallel networks only. The core shapes have at most
+7 wires, and every one of them that has current in every wire when all resistances are 1 was covered, with those resistances, before; whether an exception exists on
+a larger core is not known, and no search over pairs here reaches larger cores with long chains (for chains of one equal length see the remark "Rows of wires" in the section
+on Statement 4). And for tables of numbers that have the five properties of Statement 4 and come from no network the answer is no ("Two tables that pass every
+test and still differ", in the section on Statement 4); so a proof has to use something about networks that those tables lack.
 
 *Added later on 26 December 2026.* Statement 5 removes one case of the first question: in an exception the changed wires are not the wires of one closed path in each
 network, so in at least one of the two they contain two or more independent closed paths. The counts at the end of the section on Statement 5 suggest a sharper question,

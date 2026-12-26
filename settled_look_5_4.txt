@@ -1,0 +1,14 @@
+family (5, 4): the rows with a single cut that reverses a current, in floating point, with an exact second look at unclear rows
+1 core wires: series-parallel core shapes 1 with 4 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+2 core wires: series-parallel core shapes 1 with 16 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+3 core wires: series-parallel core shapes 2 with 128 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+4 core wires: series-parallel core shapes 4 with 1024 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+5 core wires: series-parallel core shapes 10 with 10240 rows | other core shapes 1: 128 rows with an idle wire, 896 with a single cut that reverses a current, 0 without one | 2 s
+together: rows with current in every wire 12308, with an idle wire 128 | with a single cut that reverses a current 896
+of the rows with a reversing cut: at most 11 wires in all 306 | all resistances equal and more than 11 wires in all 0 (on core shapes with current in every wire when all resistances are 1: 0)
+different networks (rows up to redrawing): 2836 with current in every wire, 236 of them with a reversing cut, 2600 without
+networks with rows of two kinds: 0 | rows on series-parallel core shapes that are not calm: 0 | rows solved again exactly: 0
+stored settled_before_5_4.txt: (128, 12308, 896) | here (128, 12308, 896) | equal True
+stored same_ways_5_4.txt: (2836,) | here (2836,) | equal True
+stored outputs found and held against: 2 | run time 2 s
+AGREES WITH ITSELF AND WITH THE STORED OUTPUTS FOUND: True

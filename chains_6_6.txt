@@ -1,0 +1,16 @@
+networks with at most 6 classes of wires in a row and at most 6 wires in a class (up to 36 wires)
+control 1, the network with 9 wires as a core with 7 (C, five single cuts, five cuts of two): True
+control 2, costs from spanning trees against the node equations of the network with its chains written out: 147 of 147 equal
+control 3, a made-up exception (the same costs up to two cuts, another whole table) is noticed: True
+control 4, twins (two in a row, two side by side, a bridge, a wire before two side by side and one after): (True, False, False, True)
+1 core wires: 1 shapes, 1 of them without twins
+2 core wires: 2 shapes, 1 of them without twins
+3 core wires: 4 shapes, 2 of them without twins
+4 core wires: 11 shapes, 4 of them without twins
+5 core wires: 31 shapes, 11 of them without twins
+6 core wires: 104 shapes, 30 of them without twins
+cores: 49 | networks: 1480098 | with an idle wire: 10776 | networks with wires alike up to two cuts: 633630 | most orders tried for one network: 720 | maps of a network onto itself that keep one and two cuts: 2718648 | EXCEPTIONS: a network with itself: 0
+classes of networks with the same costs up to two cuts (under a matching): 214335
+EXCEPTIONS (a matching that keeps one and two cuts and not every set of cuts): 0
+run time 1710 s
+CONTROLS HOLD: True | NO EXCEPTION: True

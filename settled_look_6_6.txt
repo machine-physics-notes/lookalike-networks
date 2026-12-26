@@ -1,0 +1,15 @@
+family (6, 6): the rows with a single cut that reverses a current, in floating point, with an exact second look at unclear rows
+1 core wires: series-parallel core shapes 1 with 6 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 5 s
+2 core wires: series-parallel core shapes 1 with 36 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 5 s
+3 core wires: series-parallel core shapes 2 with 432 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 5 s
+4 core wires: series-parallel core shapes 4 with 5184 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 8 s
+5 core wires: series-parallel core shapes 10 with 77760 rows | other core shapes 1: 516 rows with an idle wire, 7260 with a single cut that reverses a current, 0 without one | 36 s
+6 core wires: series-parallel core shapes 26 with 1213056 rows | other core shapes 4: 10260 rows with an idle wire, 176364 with a single cut that reverses a current, 0 without one | 598 s
+together: rows with current in every wire 1480098, with an idle wire 10776 | with a single cut that reverses a current 183624
+of the rows with a reversing cut: at most 11 wires in all 1983 | all resistances equal and more than 11 wires in all 5 (on core shapes with current in every wire when all resistances are 1: 5)
+different networks (rows up to redrawing): 214335 with current in every wire, 57228 of them with a reversing cut, 157107 without
+networks with rows of two kinds: 0 | rows on series-parallel core shapes that are not calm: 0 | rows solved again exactly: 0
+stored settled_before_6_6.txt: (10776, 1480098, 183624) | here (10776, 1480098, 183624) | equal True
+stored same_ways_6_6.txt: (214335,) | here (214335,) | equal True
+stored outputs found and held against: 2 | run time 697 s
+AGREES WITH ITSELF AND WITH THE STORED OUTPUTS FOUND: True

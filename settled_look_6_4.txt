@@ -1,0 +1,15 @@
+family (6, 4): the rows with a single cut that reverses a current, in floating point, with an exact second look at unclear rows
+1 core wires: series-parallel core shapes 1 with 4 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+2 core wires: series-parallel core shapes 1 with 16 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+3 core wires: series-parallel core shapes 2 with 128 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+4 core wires: series-parallel core shapes 4 with 1024 rows | other core shapes 0: 0 rows with an idle wire, 0 with a single cut that reverses a current, 0 without one | 1 s
+5 core wires: series-parallel core shapes 10 with 10240 rows | other core shapes 1: 128 rows with an idle wire, 896 with a single cut that reverses a current, 0 without one | 3 s
+6 core wires: series-parallel core shapes 26 with 106496 rows | other core shapes 4: 1688 rows with an idle wire, 14696 with a single cut that reverses a current, 0 without one | 11 s
+together: rows with current in every wire 133500, with an idle wire 1816 | with a single cut that reverses a current 15592
+of the rows with a reversing cut: at most 11 wires in all 1740 | all resistances equal and more than 11 wires in all 3 (on core shapes with current in every wire when all resistances are 1: 3)
+different networks (rows up to redrawing): 22768 with current in every wire, 5150 of them with a reversing cut, 17618 without
+networks with rows of two kinds: 0 | rows on series-parallel core shapes that are not calm: 0 | rows solved again exactly: 0
+stored settled_before_6_4.txt: (1816, 133500, 15592) | here (1816, 133500, 15592) | equal True
+stored same_ways_6_4.txt: (22768,) | here (22768,) | equal True
+stored outputs found and held against: 2 | run time 11 s
+AGREES WITH ITSELF AND WITH THE STORED OUTPUTS FOUND: True

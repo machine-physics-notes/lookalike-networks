@@ -1,0 +1,30 @@
+networks with at most 7 classes of wires in a row and at most 4 wires in a class (up to 28 wires)
+control 1, C and the costs of one and two cuts from spanning trees against the node equations: 513 of 513 networks equal
+control 2, the network with 9 wires as a core with 7 (C = 9/8, seven single cuts, five cuts of two, by hand): True
+control 3, a bridge has 4 ways and 4 redrawings onto itself: True
+control 4, the 8 wires with idle wires of known_pair.py: 96 maps onto itself keep one and two cuts, 64 of them are no redrawings, the known one among them, and the fast count says 96 and 64: True
+control 5, the network with 9 wires: 24 maps keep lengths and single cuts, 18 of them no redrawings; with cuts of two 6 and 0; fast count against brute force in 6 of 6 rows of lengths: True
+control 6, the two networks with 14 wires that agree up to two cuts and differ later get the same f, also after renumbering, and are reported as a clash (they have 18 and 18 ways; their lists of conductances after three cuts differ: True): True
+control 7, one changed cost of two cuts changes f: True
+1 core wires: 1 shapes, 1 of them without twins
+2 core wires: 2 shapes, 1 of them without twins
+3 core wires: 4 shapes, 2 of them without twins
+4 core wires: 11 shapes, 4 of them without twins
+5 core wires: 31 shapes, 11 of them without twins
+6 core wires: 104 shapes, 30 of them without twins
+   core 20: 16404 networks so far, 87568 maps onto itself, 0 of them no redrawing, 3 s
+   core 40: 97812 networks so far, 281024 maps onto itself, 0 of them no redrawing, 31 s
+7 core wires: 369 shapes, 93 of them without twins
+   core 60: 311676 networks so far, 1377432 maps onto itself, 0 of them no redrawing, 163 s
+   core 80: 634652 networks so far, 2309944 maps onto itself, 0 of them no redrawing, 396 s
+   core 100: 961580 networks so far, 3303864 maps onto itself, 0 of them no redrawing, 501 s
+   core 120: 1285260 networks so far, 4000008 maps onto itself, 0 of them no redrawing, 615 s
+   core 140: 1603344 networks so far, 4489448 maps onto itself, 0 of them no redrawing, 681 s
+cores: 142, different ones 97 | a  networks with current in every wire: 1635504 | with an idle wire: 23524
+b  different networks among them: 219030 | values of f: 219030 | different networks with the same f: 0
+c  redrawings of a network onto itself, summed: 4535176 | s  maps onto itself that keep lengths and the costs of one and two cuts: 4535176 | others: 0
+twins by cuts and twins by ways agree: 522 of 522 shapes | classes and maps from ways and from spanning trees agree: 142 of 142 cores
+the numbers of chains.py for this family (networks, with an idle wire, classes, maps onto itself) (1635504, 23524, 219030, 4535176): equal True
+run time 689 s
+total time 744 s
+CONTROLS HOLD: True | EVERY MATCHING THAT KEEPS ONE AND TWO CUTS IS A REDRAWING: True

@@ -1,0 +1,14 @@
+family (7, 4): core shapes without twins with at most 7 wires, every row of resistances from 1 to 4
+control, the bridge with all resistances 1 has an idle wire: True | control, the network with 9 wires as a core with 7 has a cut that reverses a current and neither of the two is series-parallel: True
+1 core wires: series-parallel core shapes 1 with 4 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+2 core wires: series-parallel core shapes 1 with 16 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+3 core wires: series-parallel core shapes 2 with 128 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+4 core wires: series-parallel core shapes 4 with 1024 rows | other core shapes 0 with 0 rows: 0 with an idle wire, 0 with a single cut that reverses a current, 0 without one | 0 s
+5 core wires: series-parallel core shapes 10 with 10240 rows | other core shapes 1 with 1024 rows: 128 with an idle wire, 896 with a single cut that reverses a current, 0 without one | 1 s
+6 core wires: series-parallel core shapes 26 with 106496 rows | other core shapes 4 with 16384 rows: 1688 with an idle wire, 14696 with a single cut that reverses a current, 0 without one | 25 s
+7 core wires: series-parallel core shapes 73 with 1196032 rows | other core shapes 20 with 327680 rows: 21708 with an idle wire, 295072 with a single cut that reverses a current, 10900 without one | 2720 s
+together: rows 1659028, with an idle wire 23524, with current in every wire 1635504 | on series-parallel core shapes 1313940 | on other core shapes with current in every wire 321564: with a single cut that reverses a current 310664, without one 10900
+not settled before the search by Statement 3: 310664 of 1635504 rows with current in every wire
+solver held against net.py: 13817 of 13817 rows equal | rows sampled on series-parallel core shapes: 32902, without an idle wire and without a reversal 32902
+run time 2720 s
+CONTROLS HOLD: True
