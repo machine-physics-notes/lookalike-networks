@@ -5,6 +5,8 @@ Added on 25 December 2026. The proofs are GPT-6's; they were worked through agai
 No person has checked them. Please report mistakes in the issue tracker of this repository.
 *Added later on 25 December 2026:* a third statement with a third proof by GPT-6, Statement 3 below. It rules out a kind of pair that contains the first two, so the title now
 says less than the file does; it is left as it was. Since then the line above names one more model and says "the proofs" where it said "both proofs".
+*Added on 26 December 2026:* a fourth statement by GPT-6, Statement 4 below, with a test that takes one network at a time. It rules out no further kind of pair. It says
+where two networks with current in every wire would have to differ, and for single networks the test shows that no partner differs later.
 
 ## What is asked
 
@@ -18,6 +20,8 @@ Here two kinds of pair are ruled out: two series-parallel networks, and a bundle
 at least 2, agrees up to two cuts, both statements also rule out these pairs for more than two failures.
 *Added later on 25 December 2026:* Statement 3 rules out a third kind: a network in which every wire carries current and no single cut reverses a current, with any partner.
 Every series-parallel network is such a network.
+*Added on 26 December 2026:* Statement 4 is about the case that Statement 3 leaves open: two networks with current in every wire, each with a cut that reverses a
+current. It does not close that case.
 
 ## Statement 1: two series-parallel networks
 
@@ -317,6 +321,155 @@ none at all. Both conditions of Statement 3 hold.
   B has a reversal (step 5); where r^A_ij is, A has one. So in each of the two networks some single cut reverses a current. A stopping pair for two failures is therefore of one of two kinds: both networks have idle wires, the same ones; or every wire carries current in both
   and each of them has a cut that reverses a current.
 
+## Statement 4: where two networks with current in every wire can differ, and a test for one network against every partner
+
+*Added on 26 December 2026.* Statement 4, its proof, tests 1 to 4 below, the remark on rows of wires and the first five networks are GPT-6's, received on 25 December 2026. They
+were worked through again by hand and are written here in other words by Claude Fable 5.2, which added test 5, the two programs and the searches; mistakes in the wording are
+its own. Three fresh sessions of Claude Opus 5.6 refereed GPT-6's text before this section was written, each in a copy with one statement made false on purpose. Each found
+its false statement, and none found a wrong step elsewhere; "What the programs check" says what else they found and what they added. Two more sessions of the same model then went through this section and the two programs as first written, each again in a copy with one planted false statement, which each found. What they found besides is corrected here and listed at the end of "What the programs check". No referee has seen the section and the programs as they stand now.
+
+Statement 3 left one case open: two networks, each with current in every wire and each with a cut that reverses a current. Can they agree up to two cuts and differ later?
+This section does not answer that. It shows where two such networks would have to differ, and it gives a finite, exact test which, for one network A at a time, can prove
+that **no** partner differs from A later, whatever the partner's points and connections.
+
+**The tables h and t.** The notation is that of the proof of Statement 3. Every wire carries current and is directed along it, y_i = v_i/|p_i| is the square root of K_i, and
+r_ij = <n_i, n_j>. Put
+
+    u_i = p_i / v_i,        h_ij = <u_i, u_j> = r_ij / (y_i y_j),        q_i = u_i - v/C,        t_ij = <q_i, q_j> = h_ij - 1/C.
+
+(<u_i, v> = v_i/v_i = 1 for every wire, and |v|^2 = C; that gives the last equation.) The diagonal is h_ii = 1/K_i. By (3) the cut of wire i multiplies the current in
+wire j by 1 - K_i h_ij, so the cut of i reverses the current in j exactly if h_ij > h_ii. Two networks that agree up to two cuts have the same y, so they have the same table h
+exactly if they have the same table r, and then they agree after every set of cuts (step 7). In words: *two such networks can differ after some set of cuts only if for some
+two wires the cut of one changes the current in the other by another factor in A than in B.*
+
+Three facts about one network in which every wire carries current.
+
+(a) *t is positive semidefinite.* For any numbers z_i the sum over i and j of z_i t_ij z_j is |sum of z_i q_i|^2, which is not negative. If it is zero, the list
+sum of z_i q_i is zero, and then the sum over j of t_ij z_j is zero for every i.
+
+(b) *Potentials.* Put any potentials on the points, at the terminals too, and let g_j be the drop along wire j, in the direction of its current. Then
+
+    sum over j of g_j v_j q_j = 0,        and so        sum over j of t_ij v_j g_j = 0   for every wire i.                 (7)
+
+Proof. v_j q_j = p_j - (v_j/C) v. Let a be the potential of the first terminal minus that of the second. Then g - a v is the drop list of potentials that are equal at the two
+terminals, and a constant may be subtracted, so it lies in W. The sum of g_j p_j is the projection of g = sum of g_j e_j onto the lists perpendicular to W; since g - a v lies
+in W and v is perpendicular to W, that projection is a v. And the sum of g_j v_j is <g, v> = a C. So the first sum in (7) is a v - (a C/C) v = 0; the product with q_i
+gives the second.
+
+(c) *Weights.* With w_i = v_i^2 > 0,
+
+    sum over l of t_il w_l t_lj = t_ij   for all i and j,        sum over l of t_il w_l = 0   for all i,        sum over l of w_l = C.        (8)
+
+Proof. Let Z be the set of lists that are perpendicular to W and to v (the currents that run in closed paths). v_i q_i = p_i - (v_i/C) v is the projection of the unit list
+e_i onto Z: p_i is its projection onto the lists perpendicular to W, and (v_i/C) v is the part of p_i along v. For a list c in Z, c = sum of c_i e_i with
+c_i = <c, e_i> = <c, v_i q_i>; projecting both sides onto Z gives c = sum over i of <c, v_i q_i> v_i q_i = sum over i of w_i <c, q_i> q_i. With c = q_a, the product with q_b
+is the first equation. The sum of w_l q_l = sum of v_l (v_l q_l) is the projection of v = sum of v_l e_l onto Z, which is zero; its product with q_i is the second equation.
+The third is |v|^2 = C.
+
+**Statement 4.** Let A and B be networks of equal wires with two terminals and matched wires that agree up to two cuts, and let every wire of A carry current (then every wire
+of B does, by step 3). Call a wire *changed* if h^A_ij differs from h^B_ij for at least one other wire j. Then **in A every changed wire lies on a closed path that
+consists of changed wires only, and in B as well.** The closed paths are those of the network in question; the two networks may be connected in quite different ways.
+
+*Proof.* Let d_ij = t^B_ij - t^A_ij = h^B_ij - h^A_ij. Its diagonal is zero, because h_ii = 1/K_i in both networks, and d_ij is zero unless i and j are both changed. Suppose
+that in A some changed wire i lies on no closed path of changed wires. Let X be the set of points of A that can be reached from one end of i along changed wires other
+than i. The other end of i is not in X, or i would lie on such a closed path. Put the potential 1 on the points of X and 0 on all other points of A. A changed wire other
+than i has both ends in X or both outside, so its drop is 0; the drop of i is 1 or -1. Put z_j = v^A_j g_j. By (7) for A, the sum over j of t^A_lj z_j is 0 for every wire l. So
+
+    sum over l and j of z_l t^B_lj z_j  =  sum over l and j of z_l d_lj z_j  =  d_ii z_i^2  =  0.
+
+(In the middle sum only pairs of changed wires count, and i is the only changed wire with z not 0.) By (a) for B the sum over j of t^B_lj z_j is then 0 for every l, and
+with it the sum over j of d_lj z_j. By the same counting that last sum is d_li z_i, and z_i is not 0 because wire i carries current in A. So d_li = 0 for every l, and
+wire i is not changed after all. With A and B exchanged the same argument gives the claim for B. This ends the proof. (It uses that C and every K_i are the same in the two
+networks and that every wire carries current; the conductances after two cuts are not used.)
+
+**What follows from it.**
+
+- A pair that agrees up to two cuts and differs later has changed wires (or step 7 would give equal conductances), and they form closed paths in both networks at once,
+  under the one matching.
+- *Wires that cannot change.* For two wires i and j, equation (4) may leave only one value for h_ij; see test 2 below. Call a wire *free* if for at least one other wire two
+  values are left. Only free wires can be changed. So if the free wires of A contain no closed path of A, no wire is changed, and A has the same conductance after every
+  set of cuts as every partner that agrees with it up to two cuts.
+- *One closed path on each side* (GPT-6). Let S be the set of changed wires, and suppose that in A they form exactly one closed path, and in B exactly one. Then S can be
+  split into two groups of at least two wires each such that, in A, the drops of each group, counted with the sense in which the path runs through the wires, add up to
+  zero; and every changed wire has the same drop in A and in B. In particular the changed wires cannot be just three wires that form a triangle in both networks, nor just one
+  closed path in which no proper part of the drops, so counted, adds up to zero. The proof is at the end of this section.
+
+**A test for one network against every partner.** Let A be a network in which every wire carries current, and let B be any network that agrees with A up to two cuts. The
+table h^B has these five properties:
+
+1. Its diagonal is that of h^A: h_ii = 1/K_i.
+2. h^B_ij is h^A_ij or the *other value* 2/K_ij - h^A_ij. (In (4), r_ij = h_ij y_i y_j, and the two roots of (4) add up to 2 y_i y_j/K_ij.) The other value can occur only
+   if it is another number and its square is below h_ii h_jj: when the two roots of (4) differ, r_ij lies strictly between -1 and 1 (step 4).
+3. t^B = h^B - 1/C is positive semidefinite, by (a).
+4. *Sign test.* h^B - h^A is zero, or it has entries of both signs. This is step 6 of the proof of Statement 3, which needs current in every wire of both networks and
+   nothing else: the sum of x^A_i (r^B_ij - r^A_ij) x^B_j is zero, and all the x are positive.
+5. *Weights test.* The equations (8), with t^B in them, have a solution in which every w_l is positive. The equations are linear in w.
+
+All five tests use only a proposed table and the numbers of A (its C, K_i, K_ij and h^A); none of them needs to know B. So take A alone and list every table that has
+properties 1 to 3. There are finitely many, at most two values for each pair of wires, and the list can be made exactly (see the program). If no table on the list, other
+than h^A itself, passes test 4 and test 5, then every partner has h^B = h^A, and so **A has the same conductance after every set of cuts as every network that agrees with it
+up to two cuts.** For such an A the search over pairs of networks is not needed, and the partner may have any number of points. If a table does pass, nothing follows: a
+table with all five properties need not belong to a network.
+
+Tests 1 to 4 are GPT-6's. Test 5 was added here after test 4 left one network undecided (below); one of the referee sessions, which had not seen it, came to an
+equivalent set of linear equations by itself. The first equation of (8) is in GPT-6's text too, in another form (a projection applied twice is the projection) and for
+another purpose: there it gives a second condition on a pair of networks. What was added here is its use on one table at a time, with the weights as unknowns.
+
+*Rows of wires* (GPT-6). Let A' be A with every wire replaced by a row of q wires. If the test settles A (no table but A's own passes), it settles A'. Reason: A' has the
+potentials of A at the old points and a q-th of each drop on every new wire, so C' = C/q, the cut of a new wire acts like the cut of its row, and h' is q times h, repeated
+over the rows. Two wires a and b of one row have K_a = K_b = K_ab, and then test 2 leaves h_ab = h_aa as the only value. In a table with properties 1 to 3 the list z that
+is 1 at a, -1 at b and 0 elsewhere then gives the sum of z_i t_ij z_j the value 0, and for a positive semidefinite table that makes the rows of a and b equal. Such a table is therefore q times a table X for A, repeated
+over the rows, and X has properties 1 to 3 for A (every K of A' is the K of A divided by q). Its differences to the own table have the same signs as those of X. And if
+w' solves (8) for the large table, q times the sums of w' over the rows solve (8) for X. So a table other than its own that passes tests 4 and 5 for A' gives one for A.
+
+**What the test finds** (`programs/certificates.py`, output [certificates.txt](certificates.txt)).
+
+- *GPT-6's five networks.* Its report names a recipe (random networks on 8, 9, 10, 12 and 14 points with 12, 14, 16, 20 and 24 wires, no wire straight between the
+  terminals and no two wires between the same two points; kept if every point has a wire, every wire carries current, some single cut reverses a current and no two cuts stop the current) and for each size the first network that tests 1 to
+  4 settle. Drawn again here from the recipe and its seed, these five networks have 4, 8, 2, 14 and 52 pairs of wires with a reversal and 1, 2, 8, 1 and 1 tables with
+  properties 1 to 3, the network's own table included: the numbers of the report. The other tables (one, and seven) fail the sign test, and they fail the weights test as well.
+  So each of the five networks, with a current that reverses, agrees after every set of cuts with every partner that agrees with it up to two cuts. With every wire replaced
+  by a row of two wires (24 to 48 wires) the program finds four times as many pairs with a reversal and the same numbers of tables, as the remark on rows says.
+- *500 more networks,* by the same recipe from another seed. 44 qualify. For 14 of them the network's own table is the only one with properties 1 to 3; for 29 there are
+  others, all with changes of one sign only; and for one network with 16 wires there are 60 such tables, of which 56 have changes of both signs, so that the sign test
+  alone does not settle it. For that network none of the 59 other tables passes the weights test. So all 44 are settled.
+- *Every network with at most 8 wires in which every wire carries current* (1,849 shapes with 2 to 8 wires, among them those that two cuts can stop). For 1,155 the
+  network's own table is the only one with properties 1 to 3; for 693 there are others, all with changes of one sign only; and one shape with 8 wires (wires 02, 23, 34, 41,
+  02 again, 12 twice and 03, terminals 0 and 1; one pair with a reversal) has two other tables, both with changes of both signs, and both fail the weights test. None is
+  left over. Up to 8 wires this was known from the search over pairs (`programs/partner_search.py`); here it shows that the tests are strong enough to see it.
+
+So far the tests have settled every network they were tried on. Whether they settle every network with current in every wire is not known, and the next paragraph says
+why that cannot follow from the five properties alone.
+
+**Two tables that pass every test and still differ** (found by a referee session; part 5 of the program). Take seven wires with the drops v = (1, 1, 4/3, 4/3, 1, 1/3, 1/3),
+so that C = |v|^2 = 61/9, the list r = (1/4, 1/4, 1/6, 1/6, -3/4, -1/2, -1/12) and the lists s = (1, -1, 1, -1, 0, 0, 0)/2 and s' = (1, -1, -1, 1, 0, 0, 0)/2. All of r, s and
+s' have length 1 and are perpendicular to v, and r is perpendicular to s and to s'. Let P be the projection onto the lists spanned by v, r and s, and P' the same with s'
+in place of s, and put h_ij = P_ij/(v_i v_j) and h'_ij = P'_ij/(v_i v_j). That is how the table of a network is built, with v, r and s in place of the lists perpendicular
+to W. The two tables have the same diagonal and differ in 4 of their 21 other entries, each time by the other value of test 2; t and t' are positive semidefinite; the
+differences have both signs; and w_i = v_i^2 solves (8) for both. So h' passes all five tests against h. Computed from the tables as for a network (what a set of cuts takes
+from the conductance is one over the smallest value of the sum of z_i h_ij z_j over lists z on the cut wires that add up to 1), all seven single cuts and all 21 pairs of
+cuts cost the same in the two, and 4 of the 35 sets of three cuts cost different amounts. Neither table belongs to a network of equal wires: seven equal wires with current
+in each conduct 7, if all of them join the terminals directly, and at most 5.5 otherwise, never 61/9. But both have all five properties, and one cut and two cuts cost the same in both. A proof that networks with current in every wire which agree up to two cuts agree later too must therefore use something
+about networks that these two tables lack. (The proof of Statement 4 already uses more than the five properties: it puts potentials on the points of B. A referee adds, by an argument that was not checked here, that
+these seven lists are the lists of no network even with unequal wires; if so, the example says nothing on whether equal wires are needed.)
+
+*Proof of the point about one closed path.* Let S be the set of changed wires and U the set of the others. In each network, take from every q_i with i in S its part in
+the span of the q_u with u in U. What this takes from the products <q_i, q_j> is fixed by the products that involve a wire of U, and those are the same in A and in B. So
+d_ij, for i and j in S, is also the difference of the products of what is left. Now in one network: a list c in Z is perpendicular to every q_u with u in U exactly if
+c_u = <c, e_u> = <c, v_u q_u> = 0 for these u, that is, if c is a current in closed paths that uses wires of S only. Call the set of these lists Z_S. What is left of
+v_i q_i is therefore its projection onto Z_S, which is the projection of e_i onto Z_S. If the wires of S form exactly one closed path, Z_S consists of the multiples of the
+list s that has s_i = 1 or -1 on the wires of S, by the sense in which the path runs through wire i, and 0 elsewhere; the projection of e_i is (s_i/k) s, with k the number of
+wires of S, and the product of what is left of q_i and q_j is s_i s_j/(k v_i v_j). So
+
+    d_ij = s^B_i s^B_j / (k v^B_i v^B_j)  -  s^A_i s^A_j / (k v^A_i v^A_j)        for i and j in S.
+
+The diagonal of d is zero, so v^B_i = v^A_i on S. Let E be the set of wires of S with s^B_i = -s^A_i. Then d_ij is not zero exactly if one of i and j is in E and the other
+is not. If E were empty or all of S, d would be zero and no wire would be changed. Around a closed path the drops, counted with the sense of the path, add up to zero: the sum
+of s^A_i v_i over S is zero, and so is the sum of s^B_i v_i. Half the sum and half the difference of the two say that the sum of s^A_i v_i over E is zero, and over the rest
+of S as well. All v_i are positive, so each of the two groups has at least two wires. (That the changed wires form one closed path when they contain only one is Statement 4:
+every changed wire lies on a closed path of changed wires. More generally, the same argument shows that d, which is a difference of two tables of inner products, has at most
+as many positive eigenvalues as B has independent closed paths among its changed wires, and at most as many negative ones as A has.)
+
 ## What the programs check
 
 The programs take no number from the proofs: every conductance on which a verdict rests comes from the node equations in exact fractions (`programs/net.py`).
@@ -487,6 +640,63 @@ networks, 23,788 pairs of wires). Of the findings of the second round they judge
 After this round `partner_search.py`, `partner_search_faults.py`, `small_pairs.py` and `from_two_cuts.py` were changed and run again. No referee has seen the state after
 these last repairs. That holds in particular for the paragraph on why the routine of `from_two_cuts.py` is often right for the cut of all wires, which is new.
 
+*Added on 26 December 2026, for Statement 4.* Two more files in `programs/`. Both use the proofs on purpose: they work with the table h, and that equal tables give equal
+conductances after every set of cuts is step 7. `partner_search.py` above, which uses no formula of the proofs, covers networks with up to 8 wires only.
+
+- `certificates.py 8 2` is the test of the section on Statement 4. It takes the table h from the projection onto the lists perpendicular to W, computed in fractions with
+  a matrix inverse, and it holds the table against the node equations (`exact.py`) for the five networks of part 1, for the 44 networks of part 2 that qualify and for every shape of part 3: the conductance, the drops, the loss by every single cut and by
+  every pair of cuts, the current in every wire after every single cut, and the number of pairs with a reversal. (The draws of parts 1 and 2 that do not qualify are judged from the table alone.) The tables with properties 1 to 3 are listed exactly, in fractions: the wires are taken one after the other, the
+  row of a new wire is filled entry by entry, and a row is given up as soon as the squared length that is left for it turns negative (or an entry does not fit a length that
+  is zero). Part 1 is GPT-6's five networks, each listed in several orders of the wires (four orders are made; for the networks with 16, 20 and 24 wires two of the four coincide, so that three differ; the same tables every time) and once more with rows of two wires. Part 2 is the 500
+  random networks (59 of the 500 draws go out because some point has no wire; the output lists the other reasons). Part 3 is every shape with up to 8 wires, built by paths (next point); up to 7 wires the shapes are the same, one by one, as those of `partner_search.py`,
+  which goes through every list of pairs of points instead, and with 8 wires their number is the same, 1,353. In parts 1 to 3 every network's own table passes test 5, and
+  the squares of its drops are the only solution of (8), with wires that have the same row in the table counted together (only the sum of their weights enters (8)). Test 5 is run in that form throughout, with one unknown for each group of such wires. If the equations for a changed table had more than one solution, the table would count as passing and the network as left over; that has happened for no network, and it does happen for the two tables of part 5. The function that judges the changed tables has to say yes to every network's own table as well. The counts of parts 2 and 3 have to be the ones written into the program. Part 4 lists the tables with properties 1 to 3 a second time for every shape with at most 6 wires, by going through
+  every choice of the two values and judging positivity by eigenvalues in floating point: the same tables (the rejected table nearest to positive has a smallest eigenvalue
+  of -0.059); it takes the two values of each pair from the same function as the first listing, so it checks the search and the test of positivity and not test 2. Part 5 is the two tables for seven wires that pass every test and differ after three cuts. The numbers are in the section on Statement 4. Output:
+  [certificates.txt](certificates.txt); about three minutes with two processes.
+- `pairs_by_paths.py 11` is the search over pairs once more, by another route and further: every two networks with the same number of wires, up to 11, in which every
+  wire carries current, under every matching of their wires. The networks are built by paths: a path between the terminals, then one more path at a time between two different points
+  that are already there. Every network in which each wire carries current arises so. (Such a wire lies on a way from terminal to terminal that passes no point twice:
+  follow the falling potentials from its lower end and the rising ones from its upper end. With one more wire between the terminals, every wire of the network then lies on
+  a closed path through that extra wire, and a network of that kind can be built from any one of its closed paths by adding paths between points that are already there;
+  that is Whitney's theorem on such networks, which is used here and not proved.) One network of each shape is kept, and those with an idle wire are dropped: 108,831 shapes
+  with 11 wires, 38,428 of them with a cut that reverses a current (24,030 and 6,382 with 10 wires). Two shapes can only be matched if they have the same C, the same K_i and the same rows of K_ij up to
+  order, so the shapes are first put into groups by these numbers (34,915 groups with 11 wires, 8,535 with 10). Inside a group the program goes through every matching of the wires under
+  which C, every K_i and every K_ij agree, and compares the two tables h. Here K_ij is taken from the table, by (4), and it is
+  held against the node equations for one pair of cuts in each of the first 40 shapes with each number of wires (in every shape if there are fewer), and for a pair in which one cut reverses the current in the other wire in each of the first 40 shapes that have one. Before the search the program puts the two tables for seven wires of part 5 through the same steps, as a control: they fall into one group and have 4 matchings, and under 2 of these the tables differ, which the program has to find. The numbers of every line have to be the ones written into the program; these are its own earlier counts, so they guard the output against a later change of the program and not against a mistake that was there from the start. Wires of the first network that can be exchanged without changing its table (the same h_ii, and the same h_ik for every third wire k)
+  are matched in one order only, and the count is multiplied back; that loses no exception, because exchanging such wires leaves the table of the first network, and with it every K_i and K_ij, as it is: a matching that agrees up to two cuts becomes another one that does, and tables that differ still differ. With 11 wires there are 724,273 ordered pairs of shapes with at least one matching, a shape with itself included, and 262,454,953 matchings, 2,126,841 of them
+  with a reversal in the first network (with 10 wires: 125,398 pairs, 24,947,611 matchings, 179,223 with a reversal). **Under none of them do the two tables differ**, with 11 wires or with fewer. So no two networks with at most 11 wires, each with
+  current in every wire, agree up to two cuts and differ after a larger set of cuts. For 2 to 8 wires the numbers of shapes and of groups are those of
+  [partner_search.txt](partner_search.txt). The method, the building by paths and the exchangeable wires, is that of a referee's program (below), which is not in this
+  repository; this program was written anew, and its numbers of shapes, groups, pairs and matchings for 8, 9 and 10 wires are the referee's. For 11 wires the numbers are this
+  program's alone. Output: [pairs_by_paths.txt](pairs_by_paths.txt); the stored run took 48 minutes on one process at low priority on a busy machine, 11 of them for the networks with up to 10 wires (an earlier run to 10 wires, on a quieter machine, took about six minutes; the seconds stand at the end of each line of the output).
+
+*The referees of Statement 4.* Three fresh sessions of Claude Opus 5.6 had GPT-6's text, each in a copy in which one statement had been made false, and none had this
+write-up. Each found the false statement of its copy: a bound of three wires where the argument gives two, a wrong right-hand side in an identity, and a wrong count in the
+table of the five networks. None found a wrong step in the rest. What they added:
+
+- one proved the statements by hand, tested them in exact fractions on 150 random networks and on 5,404 matchings of small networks that agree up to single cuts (no changed
+  wire off a closed path of changed wires in 2,680 with different tables), and built the two tables for seven wires that are part 5 of `certificates.py`;
+- one tested the statements on 400 random networks, tried to break Statement 4 directly (4,876 exact attempts to change a table at a wire that lies on no closed path of
+  changed wires; none stayed positive semidefinite), and wrote the pair search described above, up to 10 wires;
+- one drew GPT-6's five networks again with a program of its own and found its numbers, and tried the test on 4,091 random networks with 6 to 16 wires: for 26 of them
+  some other table has changes of both signs (97 tables in all), and each of the 97 fails an equivalent of the weights test, which this session had found by itself.
+
+All three proved the remark on rows of wires and tried it with rows of two (one also with rows of three, on 25 networks). Their programs are not part of this repository;
+what is said about them here was compared with their reports by Claude Fable 5.2, which read the pair search program and took its method.
+
+*A second round, on this section and the two programs as first written.* Two more fresh sessions of Claude Opus 5.6, each with a copy in which one statement had been made false (the wire named in the rule for a reversal; one count). Each found it.
+
+- The first went through the mathematics and found no wrong step. It proved the statements again by hand and tested them in exact fractions with programs of its own: Statement 4 on a sample of 18,640 matchings that agree up to single cuts, taken from small shapes and from networks with 8 to 11 wires (3,006 of them with different tables, every changed wire on a closed path of changed wires in both networks), the point about one closed path on 527 cases, the rule for a reversal on 15,042 pairs of wires in 400 random networks, and the list of shapes with up to 8 wires, with the counts given above (1,155, 693 and 1).
+- The second ran both programs again (the pair search up to 9 wires) and got the published lines, run times apart. With programs of its own it recomputed the 8-wire network that only test 5 settles, the two tables for seven wires, the first of the five networks, and the pair search for 2 to 7 wires through every list of pairs of points and every matching, without the shortcut for exchangeable wires: the same shapes, groups and matchings, and none that differs later. It also held every K_i, K_ij and h_ij against the node equations for all shapes with up to 8 wires and for the 1,025 shapes with 9 wires and a reversal, without a disagreement.
+
+What they found, and what was done about it:
+
+- Sentences that said more than was shown, or gave the wrong reason: that the squares of the drops are the only solution of (8) (only their sums over wires with the same list are; the text had been corrected after the referees' copies were made, the wording inside the program was not, and is now); that three changed wires in a triangle are impossible (shown only when they are all the changed wires); why it is enough to match exchangeable wires in one order; "40 pairs of cuts for each number of wires"; "four orders of the wires"; "every network of parts 1 and 2" held against the node equations; that the sign test "decides nothing" for the network with 60 tables; and the last sentences on the two tables for seven wires. All are reworded above.
+- The last line of both programs depended on less than the text suggested. The second referee planted 24 faults in copies of the programs, and with 14 of them, by its count, the last line stayed True: in `pairs_by_paths.py` even with a comparison of tables that always said "equal", and with no matching tried at all. Both programs now have more to pass: the control with the two tables for seven wires; counts that have to equal the ones written into the programs; the node equations for every shape of part 3 and for pairs with a reversal; the own table judged by the same function as the changed tables; at least three different orders of the wires; and no silent skipping when `partner_search.txt` is missing or assertions are switched off. Both programs were run again after these changes. The planted faults were not planted again. From reading them, all but two kinds now change a count or fail a control; the two that are known not to be caught are grouping the shapes by the rows of h instead of the rows of K_ij (with 7 wires the referee got the same numbers) and filling a changed table on one side of the diagonal only before test 5.
+
+No referee has seen the section and the programs after these repairs.
+
 
 ## Known before?
 
@@ -510,6 +720,18 @@ Rigollet, *Learning determinantal point processes with moments and cycles*, [arX
 depends on the cycles of a graph. Nothing there is about currents or cuts. **Not searched:** MathSciNet, zbMATH, Google Scholar, books, the works citing Duffin beyond their
 titles, work not in English. The statement is simple enough that it may well be known.
 
+*Added on 26 December 2026, for Statement 4.* No earlier statement of Statement 4 or of the test was found in this search. Searched on 25 December 2026: the arXiv listing
+with eleven sets of words (two hits, both about other things as far as their abstract or title shows: G. Wang, *Principal minors of effective-resistance matrices and local
+resistance radii*, [arXiv:2606.18061](https://arxiv.org/abs/2606.18061), which is about the table of resistances between points and not about cut wires, and a paper on a
+matrix tree theorem for signed graphs, of which only the title was read); five full-text searches of OpenAlex (for the conductance of a resistor network after single and
+pairwise deletions of edges, for symmetric matrices fixed by principal minors of bounded size, for networks determined by their conductances after the removal of edges,
+for the transfer current matrix and pairs of spanning trees, and for k edge failures; nothing on this among the first 15 results of each); the titles of 37 of the 39 works
+that OpenAlex lists as citing the paper of Urschel, Brunel, Moitra and Rigollet named above (ten are on principal minors, kernels or graphs, none on networks of wires); and
+three searches of GitHub (no repository) and three of Zenodo (nothing on this among the first ten records of each). The nearest neighbours are still of the other kind: when
+a symmetric matrix is fixed by its principal minors. Of the works on that question found here, only titles and two abstracts were read. **Not searched:** MathSciNet, zbMATH,
+Google Scholar, books, work not in English, and the full text of the works on principal minors. Statement 4 is a short consequence of positivity, and the weights test of
+the fact that a projection is its own square; both may well be known in other words.
+
 ## What is still open
 
 Whether a series-parallel network that is not a bundle can be in a stopping pair for two failures with a partner that is not series-parallel. And, as before, whether any
@@ -521,3 +743,10 @@ here, or at most 11 in the referees' searches. If the answer is yes, a stopping 
 among the pairs with idle wires? Pairs with idle wires that agree up to two cuts and differ later exist (8 wires, 14 wires), and in both of these some sets of cuts stop
 one network and not the other: 8 sets of four cuts in the pair with 8 wires (without 03, 12 and both wires 24 one side conducts nothing and the other 1/4) and 64 sets of six
 to nine cuts in the pair with 14. But neither is a stopping pair, because two cuts at a terminal already stop each of their networks (`programs/known_pair.py`).
+
+*Added on 26 December 2026.* The first of these two questions is still open: do two networks with current in every wire that agree up to two cuts agree after every set
+of cuts? What is new: no exception has at most 11 wires in a program of this repository (`programs/pairs_by_paths.py`); an exception would have changed wires that form
+closed paths in both networks (Statement 4); and the test of that section can settle a single network against every partner, namely when no other table passes; it has settled every network it was
+tried on, among them every shape with up to 8 wires in which every wire carries current. That leaves a sharper question: is the table of a network with current in every wire always the only one that passes
+the five tests? The two tables for seven wires show that this cannot follow from the five properties alone, because there the test does not settle a table that is built
+like the table of a network.

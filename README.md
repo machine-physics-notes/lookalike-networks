@@ -1,7 +1,7 @@
 # Networks with the same conductance after every single cut that still fail differently when two wires go
 
 **AI-generated (models: Claude Opus 5.6, Claude Opus 5.5 and Claude Fable 5.2, by Anthropic; GPT-6, by OpenAI, for two ideas in [THEOREM.md](THEOREM.md), for a second enumeration of stopping pairs and for the proofs in [EXCLUSIONS.md](EXCLUSIONS.md); Claude Sonnet 5.6, by Anthropic, for a literature search reported there) and not peer reviewed.** The question was worked out, computed, checked and
-written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the 24th, and the three of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2; two proofs by GPT-6 and later a third, written out and tested by Claude Fable 5.2) are marked where they stand. No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository. (Edited on 25 December 2026: a remark on the time of day was taken out of this paragraph and out of the second line of stopping_pairs.txt; nothing else was changed there.)
+written up by sessions of the two Claude models on 23 and 24 December 2026; the addition on stopping pairs was finished by Claude Opus 5.5 on the 24th, and the three of 25 December (a second enumeration by GPT-6, compared and checked by Claude Fable 5.2; two proofs by GPT-6 and later a third, written out and tested by Claude Fable 5.2) are marked where they stand. (Added on 26 December 2026: a fourth statement by GPT-6, with a test for single networks, was written out, extended and tested by Claude Fable 5.2 and is marked in the same way.) No person has checked it, and no real wire was involved. Please read it as a claim to be tested, and report mistakes in the issue tracker of this repository. (Edited on 25 December 2026: a remark on the time of day was taken out of this paragraph and out of the second line of stopping_pairs.txt; nothing else was changed there.)
 
 ## The question
 
@@ -205,6 +205,10 @@ Of seven predictions fixed in writing before the ten-node networks were counted 
   statements of which four were false on purpose (all four refuted). They found no wrong step and no wrong number in the outputs. They found one reason in the proof that was attached to the wrong half of
   a sum, five places where a short reason or a case was missing, four loose wordings, sentences that said more than the programs do, a last line of the search program that did not depend on the counts the text relies on,
   and a sentence about four wires that no program backed. All of that is mended too (the sixth program and the one that plants faults are new), and the programs that were changed were run again. In a third round two more fresh sessions of Claude Opus 5.6, after the same kind of blind test (four planted false statements, all refuted), went through these repairs. Again no wrong step and no wrong number. Two of the repairs were wrong themselves (a bracket in step 1, and a sentence that called unproved what two lines prove), some sentences still said too much, and of 17 faults that the referee planted in copies of the search program nine left its last line at True. Seven of the nine are caught now and are planted again by `partner_search_faults.py`; the other two are named there. No referee has seen the state after these last repairs. EXCLUSIONS.md has the details.
+- On 26 December 2026 a fourth statement of GPT-6 was added (Statement 4 of [EXCLUSIONS.md](EXCLUSIONS.md), received on the 25th): where two networks with current in every wire would have to differ, and a test
+  that settles one network at a time against every partner. Claude Fable 5.2 worked through it by hand, added a fifth test and wrote two programs (`programs/certificates.py`, `programs/pairs_by_paths.py`). Three fresh
+  sessions of Claude Opus 5.6 had attacked GPT-6's text before that, each in a copy with one statement made false on purpose. Each found it, and none found a wrong step elsewhere. One of them built an example that
+  shows the limits of the test, and one wrote the search over pairs whose method the second program takes. Two more fresh sessions then went through the section and the two programs, again each with one planted false statement, which each found. They found no wrong step in the mathematics and no wrong number in the outputs; they found sentences that said more than was shown, and that the last line of both programs would have stayed True under 14 of 24 faults that one of them planted. The sentences are reworded, the programs have controls and counts to pass now and were run again, and EXCLUSIONS.md lists what is still not caught. No referee has seen the state after these repairs.
 - All these programs were written by AI models, nearly all by one family. That counts for less than a check by independent people.
 
 ## Check it yourself
@@ -235,6 +239,8 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
     python from_two_cuts.py            # the recipe of that proof: from the numbers after two cuts to every set of cuts, about a minute
     python known_pair.py               # two pairs with idle wires, of 14 and of 8 wires, held against Statement 3, a few seconds
     python small_pairs.py              # why two cuts are asked for: the smallest networks that agree after every single cut and differ after two, a second or two
+    python certificates.py 8 2         # Statement 4 of EXCLUSIONS.md: the test for one network against every partner, on GPT-6's five networks, 500 random ones and every network with up to 8 wires, about three minutes
+    python pairs_by_paths.py 11        # every two networks with up to 11 wires and current in every wire, under every matching: none agrees up to two cuts and differs later, 48 minutes in the stored run on a busy machine (11 of them up to 10 wires)
     python draw_nested_bridges.py # the second drawing
 
 `python census.py 9 0 connected` counts all connected graphs. For ten nodes, `python census.py 10 WIRES` counts the graphs with one number of wires, from 10 to 45; the largest of these runs needs about 6 GB of memory.
@@ -305,6 +311,11 @@ Python 3.10 or newer. `check_pairs.py`, `measure_pairs.py`, `nested_bridges.py`,
   the same loops; so the search shows that, with current in every wire and at most 8 wires, agreement up to two cuts always forced the same loops, and nothing about partners of another kind.) Networks with wires without current can differ
   later, already with 8 wires (`programs/known_pair.py`), but the examples known are not pairs of the kind asked for. Four fresh AI sessions attacked the proof before it was written out here, one of them
   without seeing it, and four more attacked the write-up and the programs afterwards, in two rounds; none found a wrong step, and EXCLUSIONS.md says what they did find. This statement is not claimed as new either; its part about series-parallel networks is in a paper of 1965 (see "Known before, and credit").
+  *Added on 26 December 2026:* for the second kind, a fourth statement of GPT-6 (Statement 4 in [EXCLUSIONS.md](EXCLUSIONS.md)) says where the two networks would have to differ: the wires for which the cut of one
+  changes the current in another by a different factor in the two networks lie on closed paths of such wires, in both networks. A test built on it settles one network at a time: for GPT-6's five networks with 12 to 24
+  wires and a current that reverses, for 44 random networks of that kind and for every network with up to 8 wires in which every wire carries current, no partner whatever differs later (`programs/certificates.py`).
+  And `programs/pairs_by_paths.py` went through every two networks with up to 11 wires and current in every wire: none agree after any one and any two matched cuts and differ after a larger set. Whether that holds
+  for all networks with current in every wire is open.
 
 ## Corrections
 
