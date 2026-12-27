@@ -18,7 +18,7 @@ Networks of equal wires (conductance 1 each) with two terminals; a wire joins tw
 conductance between the terminals, C_i for the conductance after wire i is cut and C_ij after wires i and j are cut. Two networks *agree up to two cuts* if C, every C_i and every
 C_ij are the same in both, for matched wires. A *stopping pair for two failures* is a pair that agrees up to two cuts although some three cuts stop the first network completely and
 no three cuts stop the second. In general, a stopping pair for k failures agrees after every set of at most k matched cuts, while some k + 1 cuts stop the first network and no
-k + 1 cuts stop the second. The README, under "Open", says why such a pair would matter. For one failure such pairs exist; for two, none is known.
+k + 1 cuts stop the second. The README, under "Open", says why such a pair would matter. For one failure such pairs exist; for two, none is known. *(Added on 27 December 2026: how far was searched directly, idle wires included, is said in the README under "Open": for two failures there is no stopping pair with at most 10 wires, none with 11 or 12 wires on at most 8 points, and none with 13 or 14 wires on at most 7 points, the terminals counted. From 11 wires on this holds only for networks without parts that hang on a single point. The runs are in [stopping_pairs.txt](stopping_pairs.txt).)*
 
 Here two kinds of pair are ruled out: two series-parallel networks, and a bundle of paths with any partner. Since a pair that agrees after every set of at most k cuts, with k
 at least 2, agrees up to two cuts, both statements also rule out these pairs for more than two failures.
@@ -31,7 +31,7 @@ path in each of them.
 *Added later still on 26 December 2026, after Statement 5 and the entry on the network with 9 wires, by Claude Fable 5.2 (made by Anthropic):* Statement 6 says when two
 matched networks agree after every set of cuts at all: exactly when the same sets of cuts stop both, and exactly when they have the same ways from terminal to terminal. It
 closes none of the open questions. It lets the first of them be said in other words. Two new programs, one of them with its help, looked for an exception among networks with long
-chains and found none in the families they went through.
+chains and found none in the families they went through. *(Added on 27 December 2026: the limits of these searches are in the section on Statement 6: the cores have at most 8 wires; Statement 3 had settled most of the rows of resistances beforehand (counted as networks up to redrawing, less than half in the two families with cores of 8 wires); for several families the search rests on one of the two programs alone; and no control sends a known exception through either whole search.)*
 
 ## Statement 1: two series-parallel networks
 
@@ -100,7 +100,7 @@ agree up to two cuts have the same signs, hence the same tree with matched wires
 
 The proof needs both networks to be series-parallel. For the bridge of five equal wires the signs happen to fit a series-parallel tree, but that tree belongs to another network:
 it gives the wrong conductance for 22 of the 32 sets of cuts, and 2 instead of 1 with no cut at all (`sp_sign_rule.py` prints the signs, the tree and this count). So nothing is said
-here about a series-parallel network whose partner is not series-parallel, except for bundles (Statement 2).
+here about a series-parallel network whose partner is not series-parallel, except for bundles (Statement 2). *(Added on 27 December 2026: this was written when only Statements 1 and 2 stood here. Statement 3 below settles the case: a series-parallel network is in no stopping pair for two failures or for more, with any partner.)*
 
 ## Statement 2: a bundle of paths, with any partner
 
@@ -123,7 +123,7 @@ Let e_i be the list with 1 at wire i and 0 elsewhere, and p_i its perpendicular 
 wire i is <u, e_i> = <u, p_i>.
 
 *Step 1: what a cut costs.* Without wire i the conductance is the smallest sum of squares over all wires but i, that is, the squared distance from v to the space spanned by W and
-e_i. This space is spanned by W and p_i, which are perpendicular, and v is perpendicular to W. In the same way W, e_i and e_j span the same space as W, p_i and p_j. So
+e_i. This space is spanned by W and p_i, which are perpendicular, and v is perpendicular to W. *(Added on 27 December 2026, asked for by a referee: the first sentence of this step is used also when the cut parts the terminals or sets a piece loose. It holds there too. If the terminals are parted, take potential 1 on everything still joined to the first terminal and 0 elsewhere: the smallest sum of squares is then 0, which is the conductance. If the terminals are still joined and a piece is loose, the loose piece can be given one potential throughout: it adds nothing to the sum, and the rest is as before. Step 1 of the proof of Statement 3 says that both cases are covered.)* In the same way W, e_i and e_j span the same space as W, p_i and p_j. So
 
     C - C_i = squared length of the projection of v onto the line through p_i (zero if p_i is zero),
     C - C_ij = squared length of the projection of v onto the space spanned by p_i and p_j.
@@ -138,7 +138,7 @@ wires, according to their directions, 0 elsewhere. For a member of W the sum of 
 uses them, t is 1 or -1.
 
 *Step 4: one falling route through each path.* Let i be any wire of B, matched with a wire of path g. Since C - C_i > 0, step 1 says that v is not perpendicular to p_i, so the
-current v_i = <v, p_i> is not zero. Wire i therefore lies in the piece of B that holds both terminals (in any other piece all drops are zero). There, at every point other than the
+current v_i = <v, p_i> is not zero. Wire i therefore lies in the piece of B that holds both terminals (in any other piece all drops are zero). *(Added on 27 December 2026, asked for by a referee: B is any network, so it has to be said that its terminals lie in one piece. They do: B conducts as well as A, which conducts.)* There, at every point other than the
 terminals, as much current flows in as out, and the potential is the mean of the potentials at the other ends of its wires, so it lies between 0 and 1. Now follow the current
 forward from wire i: at a point other than a terminal where current arrives, current leaves through some wire, to a point of strictly lower potential. The potential falls at every
 step, so no point comes twice, the walk ends, and it can only end at a terminal; this is the second one, because the potential of the first is the highest and cannot be reached by
@@ -160,7 +160,7 @@ paths, and everything that can be said about cuts is the same for both.
 ## Statement 3: a network in which no single cut reverses a current, with any partner
 
 *Added later on 25 December 2026.* The proof is GPT-6's. It was worked through again by hand and is written here in other words by Claude Fable 5.2; the tests are described
-under "What the programs check".
+under "What the programs check". *(Added on 27 December 2026: three rounds of referees went through this statement, its proof and its programs before and after it was published; their accounts are under "What the programs check". After the last repairs of the third round no session attacked the programs again; readers of 27 December 2026 read parts of them as published and found one inexact sentence about the controls of `partner_search.py`, which is corrected where it stands. On 27 December 2026 a fresh session went through the statement and its proof as published and found no gap; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 
 Hold the terminals at potentials 1 and 0. A wire *carries current* if the potentials at its two ends differ; otherwise it is *idle*. Cutting a wire *reverses* the current in
 another wire if that wire carries current before the cut and after it, in opposite directions. A current that the cut stops is not reversed.
@@ -197,7 +197,7 @@ What cannot be left out, and what is not known:
   wires in each network, no reversal, and different after 80 of the 364 sets of three cuts (`programs/known_pair.py` for both pairs).
 - Whether the condition on reversals can be left out when every wire carries current is not known. Leaving it out would say: two networks without idle wires that agree up to
   two cuts agree after every set of cuts. Among the networks with at most 8 wires there is no exception (`programs/partner_search.py`), and two of the referees, each with a
-  program of its own, report none with at most 11 wires; those two searches were not repeated here.
+  program of its own, report none with at most 11 wires; those two searches were not repeated here. *(Added on 27 December 2026: a program of this repository has since gone as far. `programs/pairs_by_paths.py` went through every two networks with at most 11 wires and current in every wire, under every matching, and found no exception; its numbers of networks, groups, pairs and matchings for 8, 9 and 10 wires are those of a referee's program; for 11 wires its numbers of groups, pairs and matchings are its own alone, while its numbers of networks have since been confirmed in other ways (see its entry under "What the programs check"). Statements 4 and 5 below say more about what an exception would have to look like. See "What the programs check" and "What is still open".)*
 
 **Proof.** The notation is that of the proof of Statement 2, used for A and for B separately. Give every wire a direction. A list of numbers, one for each wire, is a drop
 list if it comes from potentials at the points; W is the set of drop lists of potentials that are 0 at both terminals; v is the true drop list for potentials 1 and 0 at the
@@ -336,7 +336,7 @@ none at all. Both conditions of Statement 3 hold.
 *Added on 26 December 2026.* Statement 4, its proof, tests 1 to 4 below, the remark on rows of wires and the first five networks are GPT-6's, received on 25 December 2026. They
 were worked through again by hand and are written here in other words by Claude Fable 5.2, which added test 5, the two programs and the searches; mistakes in the wording are
 its own. Three fresh sessions of Claude Opus 5.6 refereed GPT-6's text before this section was written, each in a copy with one statement made false on purpose. Each found
-its false statement, and none found a wrong step elsewhere; "What the programs check" says what else they found and what they added. Two more sessions of the same model then went through this section and the two programs as first written, each again in a copy with one planted false statement, which each found. What they found besides is corrected here and listed at the end of "What the programs check". No referee has seen the section and the programs as they stand now.
+its false statement, and none found a wrong step elsewhere; "What the programs check" says what else they found and what they added. Two more sessions of the same model then went through this section and the two programs as first written, each again in a copy with one planted false statement, which each found. What they found besides is corrected here and listed at the end of "What the programs check". No referee has seen the section and the programs as they stand now. *(Added on 27 December 2026: no longer so. On 27 December 2026 a fresh session went through this statement and its proof as published, and two more through `certificates.py` and `pairs_by_paths.py`; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 
 Statement 3 left one case open: two networks, each with current in every wire and each with a cut that reverses a current. Can they agree up to two cuts and differ later?
 This section does not answer that. It shows where two such networks would have to differ, and it gives a finite, exact test which, for one network A at a time, can prove
@@ -462,7 +462,7 @@ from the conductance is one over the smallest value of the sum of z_i h_ij z_j o
 cuts cost the same in the two, and 4 of the 35 sets of three cuts cost different amounts. Neither table belongs to a network of equal wires: seven equal wires with current
 in each conduct 7, if all of them join the terminals directly, and at most 5.5 otherwise, never 61/9. But both have all five properties, and one cut and two cuts cost the same in both. A proof that networks with current in every wire which agree up to two cuts agree later too must therefore use something
 about networks that these two tables lack. (The proof of Statement 4 already uses more than the five properties: it puts potentials on the points of B. A referee adds, by an argument that was not checked here, that
-these seven lists are the lists of no network even with unequal wires; if so, the example says nothing on whether equal wires are needed.)
+these seven lists are the lists of no network even with unequal wires; if so, the example says nothing on whether equal wires are needed.) *(Added on 27 December 2026: the argument is short and has now been checked here. The table of a network of equal wires is built from the projection onto its flows, the lists that are in balance at every point other than the terminals; for wires of unequal resistance the same is done after the entry of each wire is multiplied by the square root of its resistance. Either way the table fixes that projection up to a factor other than 0 for each wire (P_ij = h_ij v_i v_j). So if h were the table of a network with seven wires and current in every wire, the lists spanned by v, r and s would be the flows of that network once the entry of each wire is multiplied by such a factor. Draw the two terminals as one point. If cutting one wire took the drawing apart, no flow would use that wire, and its entries in v, r and s would all be 0. If cutting two wires took it apart, every flow would use the two in a fixed proportion, and their triples of entries would be in proportion. Neither occurs here: the seven triples are (1, 1/4, 1/2), (1, 1/4, -1/2), (4/3, 1/6, 1/2), (4/3, 1/6, -1/2), (1, -3/4, 0), (1/3, -1/2, 0) and (1/3, -1/12, 0). So no cut of one wire or of two wires takes the drawing apart, and at every point that has a wire to another point at least three such wires end, because cutting all of them sets the point apart. The flows of a drawing with 7 wires, p points and c pieces fill 7 - p + c dimensions; three dimensions mean p - c = 4, so at least five points lie in pieces with more than one point, and they need 15 wire ends where 7 wires have 14. The same holds with s' in the place of s, which only exchanges two wires. So the remark stands: neither table is the table of a network with seven wires, whatever the resistances, and the example says nothing on whether equal wires are needed.)*
 
 *Proof of the point about one closed path.* Let S be the set of changed wires and U the set of the others. In each network, take from every q_i with i in S its part in
 the span of the q_u with u in U. What this takes from the products <q_i, q_j> is fixed by the products that involve a wire of U, and those are the same in A and in B. So
@@ -492,7 +492,7 @@ no gap; it pointed out that a piece with fewer than two points on the closed pat
 more than had been shown, and that the program did not test the formula for the inverse of M. The second recomputed every count up to 8 wires with a program of its own, in
 which the costs of two cuts come from the node equations, and planted 39 faults in our program: 20 of them left its last line at True, among them two that put wrong quantities
 in the place of the costs of two cuts. The program was rebuilt after that (see "What the programs check"). **No referee has seen this section or the program after these
-repairs.**
+repairs.** *(Added on 27 December 2026: this no longer holds. Later on 26 December 2026 one fresh referee session went through this section as published and another through the program as rebuilt. The first found no wrong step; what it noted stands at the end of this section. The second planted 37 faults in the program, and 25 of them left its last line at True, so that line is weaker than was said; see "A second attack on the program for Statement 5" under "What the programs check". On 27 December 2026 a further session went through the statement and its proof once more; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 
 Statement 4 says where two networks with current in every wire that agree up to two cuts could differ: on closed paths of changed wires, in both networks. The simplest way
 for that to happen would be that the changed wires are the wires of one closed path in A and the wires of one closed path in B. The point "One closed path on each side"
@@ -735,7 +735,7 @@ the other (up to 6); that, too, is only observed.
 further.* Three things. The counts of matchings in this section take every ordered pair of networks: a matching between two different networks is counted twice, once with each
 of them as A, and a matching of a network with itself once. That holds for the 77,824 above as well; the one exception is the 132,752 of the first referee, who counted one
 matching for each class under the symmetries. With every matching taken once, the numbers of this paragraph are 414,160 matchings and 4,255,472 pairs of wires (a short count
-of ours and the program of the session just named agree on both; that program gives 71,904 in place of the 77,824, which was not repeated here). The same session noted two
+of ours and the program of the session just named agree on both; that program gives 71,904 in place of the 77,824, which was not repeated here) *(added on 27 December 2026: a referee of this date got all three numbers, 414,160, 4,255,472 and 71,904, with a program and a list of networks of its own)*. The same session noted two
 things that the example with six wires above leaves unsaid: where the terminals are (at the two points where the two rows meet), and that the set E is fixed only up to the
 rest of the closed path, because the sense in which a closed path is run through is free; with the other sense E consists of the wires 0, 1, 4 and 5. And the observation ends
 with 8 wires. With 9 wires there are pairs of wires with different h for which the cut of both costs the same on the two sides; the network is in the last entry under "What is
@@ -793,7 +793,7 @@ So the argument applies to the two cut networks. ∎
 **What follows.**
 
 - *Pairs that differ are stopped differently.* If two matched networks conduct differently after some set S of cuts, there is a set of cuts that stops one and not the other,
-  and it can be chosen to contain S (Statement 6 for the two networks after the cuts S). It may have to be larger than S. In the pair with 8 wires (section on Statement 3,
+  and it can be chosen to contain S (Statement 6 for the two networks after the cuts S). *(Added on 27 December 2026, asked for by a referee: "two matched networks" means matched as in Statement 6, so that matched wires have the same resistance. Without that the sentence is false: a single wire of resistance 1 and a single wire of resistance 2 between the terminals conduct differently with nothing cut, and the same sets of cuts stop both.)* It may have to be larger than S. In the pair with 8 wires (section on Statement 3,
   "Current in every wire of A"; see also "What is still open") the two sides conduct differently after 16 sets of three cuts and after 8 sets of four, and the sets that stop one side only are those 8 sets of four. (In the pair with 14
   wires 64 sets stop one side only.)
 - *Which matchings keep everything.* Call a matching between two networks a *redrawing* if matched wires have the same resistance and the ways are matched. Drawing a network
@@ -818,7 +818,7 @@ So the argument applies to the two cut networks. ∎
   and Pivotto, *Graphical representations of graphic frame matroids* (arXiv:1403.7733). Together they suggest that a redrawing between two networks in which every wire lies on
   a way is always a chain of parts turned round. We have not worked that out (Whitney's theorem as we read it speaks of some matching, not of a given one), and nothing on
   this page rests on it. A referee of the second round tried it on every network with up to 5 named wires in which every wire lies on a way (3,069 networks, 565 different sets
-  of ways): networks with the same ways were always joined by a chain of turned parts.
+  of ways): networks with the same ways were always joined by a chain of turned parts. *(Added on 27 December 2026: the 3,069 tells the two terminals apart, so that a network and the same network with its terminals exchanged count as two unless the exchange gives the same network again. Counted once, as the shapes are elsewhere on this page, they are 1,537; the number of sets of ways is 565 either way. Three sessions of 27 December 2026, each with a program of its own, got these numbers and the 3,069 again: a reader, the session that judged its findings, and one that read this addition. We did not repeat the count.)*
 
 **Twins.** The search below goes through networks with long chains, and for that it needs one more fact. Call two wires with current *twins* if the cut of both costs what
 the cut of either costs alone: K_ij = K_i = K_j. Wires that follow each other in a chain are twins; so are a wire before two wires side by side and a wire after them. For two
@@ -892,7 +892,7 @@ of their single cut and by the sorted list of their costs of two cuts (each take
 leaves open, which is every exchange among wires alike in all three, and keeps the orders that make the table of costs of two cuts smallest. A matching that keeps the
 resistances and the costs of one and two cuts carries the kept orders of one row onto the kept orders of the other, so no such matching is lost. Under every kept order the
 program takes the whole table of costs, all 2^m sets of core wires, and an exception shows as two different whole tables under one table up to two cuts; tables are stored as
-digests of 128 bits.
+digests of 128 bits. *(Added on 27 December 2026: two different whole tables with the same digest would hide an exception. The opening comment of the program puts the chance of that at about 1 in 2^128 for each pair compared, so "no exception" in its output is exact up to such an accident.)*
 Four controls run first: the network with 9 wires (terminals 0 and 1, wires 02, 23, 34, 05, 05, 05, 41, 51 and 45; see "What is still open") as a core with 7 wires; the costs
 from spanning trees against the node equations of the network with its chains written out, for that network and three other small ones and every set of up to three core wires (147 comparisons); a made-up exception, which the record must notice (that tests
 the record and not the search); twins on four small networks. A control run over all networks with at most 7 wires in all (`python chains.py 7 7 7`, output [chains_7_7_7.txt](chains_7_7_7.txt)) gives the numbers of
@@ -952,8 +952,8 @@ proof and on `twins.py`. Stored runs:
   differs from it in the opening comment, in where it looks for the other programs and in the name of its output; one process at the lowest priority on a machine busy with
   other work, so the times say little: (7,4) took 51 seconds in a run at normal priority.) In every family of the table f takes exactly b values and s = c. The plan frozen before the runs also names (6,10), (8,3), (7,6) and (8,4); those runs had not ended when the second round of referees got this text and will be added with a date. *(Added on 26 December 2026: (6,10), (7,6) and (8,3) are in the part "The runs that ended later" at the end of this section; (8,4) follows.)* *(Added on 26 December 2026: (8,4) is in the part "The last runs of the plan" at the end of this section.)* For (5,4), (7,4), (6,6) and (5,10) the four numbers a, idle rows, b and c are those of `chains.py` (the
   program holds its numbers against (5,4) and (7,4) itself; (6,6) and (5,10) were compared by the script
-  that wrote these tables; that script and the plan are not part of this repository). By Statement 6 the two programs say the same thing in two ways: "no exception" in `chains.py` means that each of its groups is a single network
-  and each of its maps a redrawing. So `same_ways.py` is a check of `chains.py` and a faster search, not a further finding.
+  that wrote these tables; that script and the plan are not part of this repository). *(Added on 27 December 2026: (8,3) has joined these four since: `chains.py` has ended for it with the same four numbers as `same_ways.py`; see "The last runs of the plan" at the end of this section.)* By Statement 6 the two programs say the same thing in two ways: "no exception" in `chains.py` means that each of its groups is a single network
+  and each of its maps a redrawing. So `same_ways.py` is a check of `chains.py` and a faster search, not a further finding. *(Added on 27 December 2026: faster in the three larger of the four families that both tables have. For (5,4) its stored run was the slower one, 185 seconds against 21, most of them for its controls.)*
 
 **How much was settled before the search.** By Statement 3 only a network in which some single cut reverses a current can be in an exception, and no series-parallel network has
 such a cut. `programs/settled_before.py MC R` counts the rows accordingly, with currents from the node equations in exact fractions, on the core with its resistances. The core
@@ -961,7 +961,7 @@ is enough. By (b) and the last point on classes, the flows of a network with cur
 heat, and that stays so when a class is cut. So before and after a cut every wire carries what the core wire of its class carries, up to a sign that belongs to the wire and
 does not change: the cut of a wire reverses the current in a wire of another class exactly if the cut of the one core wire reverses the current in the other, and in the
 other wires of its own class it stops the current. Rows on series-parallel core shapes are not solved one by one: by the paragraph on series-parallel networks in the section
-on Statement 3 they have current in every wire and no reversal, so the program counts them as R^m for each shape and solves every 40th as a test.
+on Statement 3 they have current in every wire and no reversal, so the program counts them as R^m for each shape and solves every 40th as a test. *(Added on 27 December 2026, found by a referee: the rows are taken in an order in which the resistance of the last wire changes fastest, so wherever R divides 40, in the stored runs with R = 4, 10 and 40, every row of this sample has resistance 1 on its last wire. The harm is small: the next sentence names a program that solves every row.)*
 `programs/settled_look.py MC R`, written after the second round of referees, solves every row, those on series-parallel core shapes too, but in floating point, and counts
 three things more: how many of the rows that Statement 3 leaves have at most 11 wires in all, how many have all resistances equal and more than 11 wires in all, and how many
 different networks they are. It takes a drop of potential below 1e-11 for none and would solve a row with a value between 1e-11 and 1e-7 again in exact fractions; no row of
@@ -1049,7 +1049,7 @@ compared only up to two cuts" and "an exception of a network with itself overloo
 that the search as a whole works: the controls test the parts, and no control sends a known exception through the whole search. The referee asked for such controls to be
 built in before publication, or else for a plain word that they are missing. They are not built in, and the two programs are published as the referee saw them; this is that
 word. What stands against these faults for the stored runs is outside the two programs. For (5,4), (7,4), (6,6) and (5,10) they reach the same four numbers by different computations.
-For (6,4), (5,16), (3,100) and (4,40) `chains.py` was not run: there a, the idle rows, b and c rest on `same_ways.py` and on the referees' counts, and f and s on `same_ways.py` alone. *(Added on 26 December 2026: for (6,4) another maker's model has since reached b by way of the costs, with a program of its own; see "The last runs of the plan" at the end of this section.)*
+For (6,4), (5,16), (3,100) and (4,40) `chains.py` was not run: there a, the idle rows, b and c rest on `same_ways.py` and on the referees' counts, and f and s on `same_ways.py` alone. *(Added on 26 December 2026: for (6,4) another maker's model has since reached b by way of the costs, with a program of its own; see "The last runs of the plan" at the end of this section.)* *(Added on 27 December 2026: more has changed since. For (8,3) `chains.py` has ended as well, with the same four numbers as `same_ways.py`. For (6,10), (7,6) and (8,4), as for the four families named here, there is no run of `chains.py`. And for (6,4) a referee has reached the number s with a program of its own and, with an invariant of its own in the place of f, counted as many values as there are networks. All of this is in "The last runs of the plan".)*
 Referees reached a, the idle rows, b and c again with programs of their own, as said under "What this does not cover". `settled_before.py` counts the rows and the idle rows
 again, on series-parallel core shapes as R^m for each shape and on the others by solving each row with its own copy of the solver, so far for (5,4), (6,4), (7,4), (6,6) and (5,10), and
 `settled_look.py` solves every row for (5,4), (6,4), (7,4), (6,6), (5,10) and (3,100). *(Added on 26 December 2026: both lists are longer now; see "The runs that ended later" at the end of this section.)* *(Added on 26 December 2026: and "The last runs of the plan", for (7,6) and (8,4).)* The script that wrote the tables above checked in the printed numbers that f takes b values, that s = c and that the
@@ -1099,7 +1099,7 @@ point, the second referee for four, exactly).
 
 **Third round, on what had changed.** After the second round the text was changed in about fifty places; `settled_look.py` was written, and with it the last three columns
 of the table "How much was settled before the search" and its rows for (5,10) and (3,100); the exact counts of `settled_before.py` for (7,4), (6,6) and (5,10) came in (the second round had exact
-counts for (5,4) and (6,4) only, and for (7,4) and (6,6) counts in floating point from the first round); the sentence on Kirchhoff's formula under "Known before?" was written,
+counts for (5,4) and (6,4) only, and for (7,4) and (6,6) counts in floating point from the first round); *(Added on 27 December 2026: this is about the counts that the second round was given, those of `settled_before.py` and of the first round. The second referee of that round made exact counts of its own for (5,3), (5,4), (6,4), (6,6) and (7,4), as said above.)* the sentence on Kirchhoff's formula under "Known before?" was written,
 for which a helper of Claude Haiku 5.5 (made by Anthropic) opened the page; the opening comments of `twins.py` and `settled_before.py` were changed; and the account of the
 second round was written. Two more fresh sessions of Claude Opus 5.6 (made by Anthropic) went through all of that. The first also had the text as the second round saw it and
 the reports of both rounds.
@@ -1118,7 +1118,7 @@ reader could not follow, and seven smaller points. All of this is changed above.
 
 *The new program.* The second read `settled_look.py` and counted every number of the table "How much was settled before the search" with a program of its own that shares
 no code and no list of shapes with ours, in whole numbers, by sums over spanning trees: every column of all six families, and the 30 rows with all resistances equal. It
-found no wrong number in a stored output. (It also counted (4,40) and (5,16), whose rows are not in that table yet.) It planted 35 faults in the program, one at a time: 13
+found no wrong number in a stored output. (It also counted (4,40) and (5,16), whose rows are not in that table yet.) *(Added on 27 December 2026: both rows have been added since; they are in the part "The runs that ended later" of this section.)* It planted 35 faults in the program, one at a time: 13
 were noticed by the last line in a run on (5,4), 2 more only on (6,4), 5 are harmless, and 15 passed. It raised three objections, which are now said where the
 program is described: its agreement with the stored outputs of the other two programs is partly automatic, because they share the list of shapes, the test for
 series-parallel shapes and the naming of networks; its last line does not test three of its counts; and the text did not say what the program takes for 0 (no row of the
@@ -1339,7 +1339,7 @@ this account.
 
 ## What the programs check
 
-The programs take no number from the proofs: every conductance on which a verdict rests comes from the node equations in exact fractions (`programs/net.py`).
+The programs take no number from the proofs: every conductance on which a verdict rests comes from the node equations in exact fractions (`programs/net.py`). *(Added on 27 December 2026: this sentence was written for the first two programs of the list, `sp_sign_rule.py` and `bundle_partner.py`, and holds for them. It does not hold for all that came later. Only four programs use `net.py`: these two, `twins.py` and `settled_before.py`; the others that solve the node equations do so with `programs/exact.py` or with a solver of their own. And several use formulas of the proofs on purpose. `proof_steps.py` and `from_two_cuts.py` try such formulas and hold what comes out against the node equations. `certificates.py`, `pairs_by_paths.py`, `one_path.py`, `every_matching.py` and `rows_of_costs.py` work with the table h, or take the cost of two cuts from it by (4), and hold only part of these numbers against the node equations. The entry of each program says which.)*
 
 *Added later on 26 December 2026 by Claude Fable 5.2 (made by Anthropic):* the five programs for Statement 6 (`chains.py`, `same_ways.py`, `twins.py`, `settled_before.py`,
 `settled_look.py`) are described in the section on that statement and not in the list below. The second half of the sentence above (every conductance from the node equations
@@ -1418,7 +1418,7 @@ the recipe; what they hold the formulas against comes from the node equations. T
   reported as having a reversal; and every shape turns up as its own partner. Outputs: [partner_search.txt](partner_search.txt),
   [partner_search_faults.txt](partner_search_faults.txt).
 - `sp_no_reversal.py` takes every series-parallel network with up to 8 wires, built from its tree (3,096 networks; parts in a row in every order), with every set of cuts:
-  660,914 sets, after which it looks at 2,592,709 currents. 1,726,948 are stopped and none is reversed. Then it draws 60 series-parallel networks for each number of wires
+  660,914 sets, after which it looks at 2,592,709 currents. *(Added on 27 December 2026: "every set of cuts" leaves out, for each network, the set of no wire and the set of all wires, neither of which can show a reversal; with them there would be 667,106 sets.)* 1,726,948 are stopped and none is reversed. Then it draws 60 series-parallel networks for each number of wires
   from 9 to 14 and cuts every set (9 wires) or all single wires, all pairs and 200 random larger sets (10 to 14 wires): 685,943 currents after 114,300 sets of cuts, 333,939
   stopped and none reversed. In all these networks every wire carries current. An unbalanced bridge, sent through the same counting, comes out with reversed currents, after
   the same two single cuts that `exact.py` reports by its own lines. Output: [sp_no_reversal.txt](sp_no_reversal.txt).
@@ -1510,11 +1510,11 @@ networks, 23,788 pairs of wires). Of the findings of the second round they judge
   conditions on numbers the output already printed (484 sets for the ten-wire pair, 69,120 matchings for the pair with 14 wires, the number of lists gone through, the size
   of the exact sample, an idle cut in every dropped network with joined terminals, every matching with the same loops) and by a new control for the source;
   `partner_search_faults.py` plants them as faults 7 to 13. Two are not caught and are named in that file: a threshold of 0.02 for a current, which changes no line of the
-  output, and a fault made to act only on networks with up to 7 wires, which no control sees because every control has 8 wires or more;
+  output, and a fault made to act only on networks with up to 7 wires, which no control sees because every control has 8 wires or more; *(Corrected on 27 December 2026: every control in which conductances after sets of cuts are compared has 8 wires or more. Two other controls are smaller, a bridge with 7 wires for the reversals and networks of two wires for the loops, but they do not compare sets of cuts and so do not see this fault. The opening comment of `partner_search_faults.py` has the same inexact words.)*
 - in `small_pairs.py`: the last line did not ask for the two networks that the text names, nor for the numbers of lists; now it does.
 
 After this round `partner_search.py`, `partner_search_faults.py`, `small_pairs.py` and `from_two_cuts.py` were changed and run again. No referee has seen the state after
-these last repairs. That holds in particular for the paragraph on why the routine of `from_two_cuts.py` is often right for the cut of all wires, which is new.
+these last repairs. That holds in particular for the paragraph on why the routine of `from_two_cuts.py` is often right for the cut of all wires, which is new. *(Added on 27 December 2026: on 27 December 2026 a fresh session went through Statements 3 and 4 and their proofs as published, with tests of its own, and found no gap; see "A round of referees on the whole page and its programs" under "What the programs check". It did not attack these four programs again.)*
 
 *Added on 26 December 2026, for Statement 4.* Two more files in `programs/`. Both use the proofs on purpose: they work with the table h, and that equal tables give equal
 conductances after every set of cuts is step 7. `partner_search.py` above, which uses no formula of the proofs, covers networks with up to 8 wires only.
@@ -1529,7 +1529,7 @@ conductances after every set of cuts is step 7. `partner_search.py` above, which
   the squares of its drops are the only solution of (8), with wires that have the same row in the table counted together (only the sum of their weights enters (8)). Test 5 is run in that form throughout, with one unknown for each group of such wires. If the equations for a changed table had more than one solution, the table would count as passing and the network as left over; that has happened for no network, and it does happen for the two tables of part 5. The function that judges the changed tables has to say yes to every network's own table as well. The counts of parts 2 and 3 have to be the ones written into the program. Part 4 lists the tables with properties 1 to 3 a second time for every shape with at most 6 wires, by going through
   every choice of the two values and judging positivity by eigenvalues in floating point: the same tables (the rejected table nearest to positive has a smallest eigenvalue
   of -0.059); it takes the two values of each pair from the same function as the first listing, so it checks the search and the test of positivity and not test 2. Part 5 is the two tables for seven wires that pass every test and differ after three cuts. The numbers are in the section on Statement 4. Output:
-  [certificates.txt](certificates.txt); about three minutes with two processes.
+  [certificates.txt](certificates.txt); about three minutes with two processes. *(Added on 27 December 2026: a referee of 27 December 2026 found that no control sends an exception through the search of this program, and that the numbers of other tables, 225 with 7 wires and 915 with 8, are printed and not asked for; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 - `pairs_by_paths.py 11` is the search over pairs once more, by another route and further: every two networks with the same number of wires, up to 11, in which every
   wire carries current, under every matching of their wires. The networks are built by paths: a path between the terminals, then one more path at a time between two different points
   that are already there. Every network in which each wire carries current arises so. (Such a wire lies on a way from terminal to terminal that passes no point twice:
@@ -1545,7 +1545,7 @@ conductances after every set of cuts is step 7. `partner_search.py` above, which
   current in every wire, agree up to two cuts and differ after a larger set of cuts. For 2 to 8 wires the numbers of shapes and of groups are those of
   [partner_search.txt](partner_search.txt). The method, the building by paths and the exchangeable wires, is that of a referee's program (below), which is not in this
   repository; this program was written anew, and its numbers of shapes, groups, pairs and matchings for 8, 9 and 10 wires are the referee's. For 11 wires the numbers are this
-  program's alone. Output: [pairs_by_paths.txt](pairs_by_paths.txt); the stored run took 48 minutes on one process at low priority on a busy machine, 11 of them for the networks with up to 10 wires (an earlier run to 10 wires, on a quieter machine, took about six minutes; the seconds stand at the end of each line of the output).
+  program's alone. *(Added on 27 December 2026: the numbers of networks with 11 wires, 108,831, and of those with a reversal, 38,428, are no longer this program's alone. Two more programs of this repository give them on the same list of shapes, one of them with a solver of its own, and a program of another referee, `programs/referee_shapes_count.py`, which builds the networks in another way, gives both as well. The groups of those two programs are formed by C and the list of K_i only, so they are fewer, 34,903. The 34,915 groups of this program and its numbers of pairs and of matchings are still its own alone. See "The same tests with 11 wires" at the end of this page. And a referee of 27 December 2026 found that no control guards the comparison of the two tables inside the search of this program: with that comparison switched off the output stays the same. The session found the line right by reading; see "A round of referees on the whole page and its programs" under "What the programs check".)* Output: [pairs_by_paths.txt](pairs_by_paths.txt); the stored run took 48 minutes on one process at low priority on a busy machine, 11 of them for the networks with up to 10 wires (an earlier run to 10 wires, on a quieter machine, took about six minutes; the seconds stand at the end of each line of the output). *(Corrected on 27 December 2026: 48 minutes is the sum of the seconds at the ends of the lines. The building of the list of networks took 101 seconds more, which stand in a line of their own, so the stored run took about 50 minutes.)*
 - `one_path.py` holds the steps of Statement 5 against networks, in exact fractions. Part 1: for 200 random networks with current in every wire it finds the closed currents
   of the network with wire 0 from the node equations (the conductance and the currents come from the table function; the table h is not used) and compares (9) entry by
   entry: 9,049 entries between two wires of the network and 1,961 with wire 0. Part 2: 300 networks drawn at random by a recipe made for the proof (231 different lists of
@@ -1565,10 +1565,10 @@ conductances after every set of cuts is step 7. `partner_search.py` above, which
   find 32 entries that differ, all with the same cost; a copy of a network with one current turned round; pieces with one point, with three, and with two that are not
   opposite; sets of wires that are no closed path; an entry of h changed a little and changed much; misprints in (15) and in the formula for the inverse of M; a pair with
   different currents and a pair that fails (12); a table that is not that of the node equations; and the judgment of a line of Part 3 run on counts spoiled in eight ways.
-  Output: [one_path.txt](one_path.txt); under a minute.
+  Output: [one_path.txt](one_path.txt); under a minute. *(Added on 27 December 2026: two statements of this entry are wrong, that rho is taken from the table h alone and that each of the 29 controls runs a check on something wrong; see the corrections below the next entry.)*
 - `one_path_faults.py` plants faults in copies of `one_path.py`, one at a time, runs each copy with networks up to 7 wires and reports which of them its last line
   notices: the 39 faults that a referee had planted in the first version of that program, made again in its present text, and ten more. Of the 49, 47 are noticed. Output:
-  [one_path_faults.txt](one_path_faults.txt); about three minutes with three copies at a time.
+  [one_path_faults.txt](one_path_faults.txt); about three minutes with three copies at a time. *(Added on 27 December 2026: it was 230 seconds, and 38 of the 39 faults are made again, not all; see the corrections that follow.)*
 - *Corrections of 26 December 2026 to the two entries above, after a fresh referee session (Claude Opus 5.6) had gone through both programs.* (1) Not every one of the 29
   controls runs a check on something wrong: at least five run it on something right that it has to accept. (2) Part 3 takes every ordered pair of shapes; two different shapes
   are taken in both orders, so a matching between two different networks is counted twice, and all the numbers of matchings and of pairs of wires in that entry are counts of
@@ -1584,7 +1584,7 @@ conductances after every set of cuts is step 7. `partner_search.py` above, which
   all with 9 wires. The version here also says where they lie, all in one network matched with itself, and asks for exactly that: the number and the network, not the wires.
   So its last line says True when the exception is found as described there, and False if it is not. Its counts up to 8 wires have to be those of `one_path.py`; the matchings that agree after two cuts have to be as many as `pairs_by_paths.py`
   finds (2,456,848 with 9 wires, none of them with different tables); every shape is held against the node equations (`exact.py`); and for up to 6 wires every pair of
-  networks is counted a second time, one matching at a time. Output: [every_matching.txt](every_matching.txt); under two minutes on one process.
+  networks is counted a second time, one matching at a time. Output: [every_matching.txt](every_matching.txt); under two minutes on one process. *(Added on 27 December 2026: a referee of 27 December 2026 found that the comparison with the node equations in this program looks at C, K_i and K_ij and not at h itself, and that with 9 wires most of its counts are printed and not asked for; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 - `cut_by_cut.py` is a second program for the same question, and it uses no table. For every shape with up to 10 wires and current in every wire it solves the node
   equations anew without one wire and without two (a solver of its own, in fractions), and takes h_ij from the currents: the share of its current that wire j loses when wire i
   is cut, divided by K_i. With the other programs it shares only the list of shapes. On the way it checks, for every two wires of every shape, that h comes out symmetric, that
@@ -1592,25 +1592,25 @@ conductances after every set of cuts is step 7. `partner_search.py` above, which
   of h with 9 wires and 8 with 10, none with fewer, and foretells from the network with 9 wires the 4,320 entries that `every_matching.py` counts (and
   29,856 for 10 wires, which no listing of ours has counted; a referee's program has, and finds as many). Two of its five controls are the numbers of the network with 9 wires as worked out by hand under "What is still open"; the others are a path of two wires with one of them cut, two wires side by side with one after them, and a count of
   matchings. The numbers of shapes and of groups are asked for as well. What the program finds, the lists with two values of h and the foretold entries, is printed and not
-  asked for by its last line; the stored output prints six of the eight lists with 10 wires. Output: [cut_by_cut.txt](cut_by_cut.txt); 54 minutes in the stored run, on one process at low priority while the machine was busy with other work.
+  asked for by its last line; the stored output prints six of the eight lists with 10 wires. Output: [cut_by_cut.txt](cut_by_cut.txt); 54 minutes in the stored run, on one process at low priority while the machine was busy with other work. *(Added on 27 December 2026: it has since ended for 11 wires too, where it finds 33 such lists and foretells 347,504 entries, for which no listing has a count; see "The same tests with 11 wires" at the end of this page. Two things about the program itself, found by a referee of 27 December 2026: its controls do not reach the part that finds these lists, and the line that prints a failure of the third form would stop with an error if it met one; see "A round of referees on the whole page and its programs" under "What the programs check". A comment in the program names a program `rows_rule.py`: that was the working name of an earlier form of `rows_of_costs.py`.)*
 - `rows_of_costs.py` tests three forms of the question for every shape with up to 10 wires and current in every wire, inside every group of shapes with the same C and the
   same list of K_i: whether h_ij is fixed by K_i, K_j and K_ij; by these and the costs of all cuts of two wires that contain one of the two wires; by these and the costs of all
   cuts of two wires that contain either. The tables are those of `certificates.py`, with K_ij taken from h by equation (4) and not from a cut; they are held against the node
   equations for every shape with up to 8 wires and for the first 40 shapes of each number of wires beyond. The first two forms fail from 9 wires on, in the same networks; the third has no exception
-  up to 10 wires. Asked for by its last line: no failure of the first form up to 8 wires; with 9 wires the three counts that `cut_by_cut.py` has and the same network (the
+  up to 10 wires. *(Added on 27 December 2026: and none with 11 wires; see "The same tests with 11 wires" at the end of this page.)* Asked for by its last line: no failure of the first form up to 8 wires; with 9 wires the three counts that `cut_by_cut.py` has and the same network (the
   wires and the values of h are not compared); and the numbers of shapes, of shapes with a reversal and, up to 10 wires, of groups that the other programs have. Its other
   counts are printed and not asked for, among them the one that matters most here, the number of shared lists without a matching; and from 10 wires on nothing is asked of the
-  failures of any form. It also counts the failures of the first form whose two values of h do not add up to 2/K_ij (none); since K_ij is computed from h by (4)
+  failures of any form. *(Corrected on 27 December 2026: one thing is asked, for every number of wires, 10 included: that each failure of the first form has exactly two values of h and that they add up to 2/K_ij. As the next sentence says, this tests the bookkeeping only. The number of failures with 10 wires, and the networks in which they lie, are not asked for.)* It also counts the failures of the first form whose two values of h do not add up to 2/K_ij (none); since K_ij is computed from h by (4)
   here, that count tests the bookkeeping only. For every number of wires it says in how
   many of the failures of the first form neither row of costs is the same list (in none), and it prints every network that holds two wires of such a failure. It also counts how
   far the third form was put to the test: the lists of two rows that more than one pair of wires has, and among them those in which no matching that keeps every cost of one
-  and two cuts carries the pairs into each other (none up to 10 wires; see "What is still open"). Whether there is such a matching is decided by a search through all
+  and two cuts carries the pairs into each other (none up to 10 wires; see "What is still open"). *(Added on 27 December 2026: none with 11 wires either; see "The same tests with 11 wires" at the end of this page.)* Whether there is such a matching is decided by a search through all
   matchings, after a count that every such matching keeps; wires that can be exchanged in one network are taken once. Among its 15 controls: the numbers of the
   network with 9 wires as worked out by hand; a made-up exception to the third form, which has to be found; the wires of two networks renumbered and turned, which must leave
   every list of costs as it was (a list that depended on the numbering could hide exceptions) and must be carried into their copies by the search; a copy with one cost
   changed, into which nothing may be carried; and that copy together with the network as a made-up case of two rows shared without a matching, which has to be counted.
   A referee found these controls weaker than this description of them: see "The five new programs under planted faults" below.
-  Output: [rows_of_costs.txt](rows_of_costs.txt); 5 minutes in the stored run, on one process. The stored run was made by a referee session, with this program as it stands here; a run of ours with 9 wires has the same lines up to 9 wires. A run with 11 wires was not finished when this was written.
+  Output: [rows_of_costs.txt](rows_of_costs.txt); 5 minutes in the stored run, on one process. The stored run was made by a referee session, with this program as it stands here; a run of ours with 9 wires has the same lines up to 9 wires. A run with 11 wires was not finished when this was written. *(Corrected on 27 December 2026: this left something out. An earlier form of this program had been run with 11 wires before this was written, and the program was then changed with the counts of that run known, as its opening comment says. That run found 33 lists of costs with two values of h for the first form, 35 for the second and none for the third; its last line said False, because its plan asked for the numbers of groups of another program. What was not finished was the run of the program in its present form. It has ended since. Both runs, and what the earlier one could not show, are in "The same tests with 11 wires" at the end of this page. And a referee of 27 December 2026 found that the comparison with the node equations in this program does not look at h itself, and that the 40 networks it takes for each number of wires beyond 8 are the first of the list and not drawn by lot; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 - `three_points.py` works out the test by three wires at the end of "What is still open" for the network with 9 wires, with the tables of `certificates.py` and, for the costs,
   the node equations solved anew (`exact.py`): that the cut of 41 and 51 costs C and that their two lists q are multiples of each other; the two roots of (4) for each two of
   the three wires; and for each of the eight combinations of roots whether the table of products is positive semidefinite, for the wire across and for a wire of the chain as
@@ -1652,7 +1652,7 @@ What they found, and what was done about it:
 - Sentences that said more than was shown, or gave the wrong reason: that the squares of the drops are the only solution of (8) (only their sums over wires with the same list are; the text had been corrected after the referees' copies were made, the wording inside the program was not, and is now); that three changed wires in a triangle are impossible (shown only when they are all the changed wires); why it is enough to match exchangeable wires in one order; "40 pairs of cuts for each number of wires"; "four orders of the wires"; "every network of parts 1 and 2" held against the node equations; that the sign test "decides nothing" for the network with 60 tables; and the last sentences on the two tables for seven wires. All are reworded above.
 - The last line of both programs depended on less than the text suggested. The second referee planted 24 faults in copies of the programs, and with 14 of them, by its count, the last line stayed True: in `pairs_by_paths.py` even with a comparison of tables that always said "equal", and with no matching tried at all. Both programs now have more to pass: the control with the two tables for seven wires; counts that have to equal the ones written into the programs; the node equations for every shape of part 3 and for pairs with a reversal; the own table judged by the same function as the changed tables; at least three different orders of the wires; and no silent skipping when `partner_search.txt` is missing or assertions are switched off. Both programs were run again after these changes. The planted faults were not planted again. From reading them, all but two kinds now change a count or fail a control; the two that are known not to be caught are grouping the shapes by the rows of h instead of the rows of K_ij (with 7 wires the referee got the same numbers) and filling a changed table on one side of the diagonal only before test 5.
 
-No referee has seen the section and the programs after these repairs.
+No referee has seen the section and the programs after these repairs. *(Added on 27 December 2026: overtaken, and so is "all but two kinds" in the paragraph above. Fresh sessions have since gone through Statement 4 and its proof and through both programs. They found more faults that the last lines do not notice than the two kinds named there, among them: in `pairs_by_paths.py` the comparison of tables inside the search switched off, or looking at the first four wires only, and in `certificates.py` a listing that loses tables with 7 or 8 wires. See "A round of referees on the whole page and its programs" below.)*
 
 
 **The program for Statement 5 under planted faults (26 December 2026).** A referee session (Claude Opus 5.6) planted 39 faults in the first version of `one_path.py`, one
@@ -1664,12 +1664,12 @@ wires, where it has to find the pairs with the same cost; every check is also ru
 on counts spoiled in eight ways; and the counts that the last line asks for are written into the program. `one_path_faults.py` makes the referee's 39 faults again in the new
 text and adds ten. The referee's own replacements no longer fit the text, so the faults were made again by the author of the program (Claude Fable 5.2), which is weaker than a
 fresh attack. Of the 49, 47 are noticed, all 39 of the referee's among them. The two that pass make the last line ignore Part 3, or the words that Part 2 collects. A fault of
-that kind, which only switches off the reporting of a failure in the last step, changes nothing in a run in which nothing fails; no control inside the program catches it.
+that kind, which only switches off the reporting of a failure in the last step, changes nothing in a run in which nothing fails; no control inside the program catches it. *(Added on 27 December 2026: three statements of this paragraph do not stand: that every check is also run on something wrong, that all 39 faults of the referee are made again (it is 38), and the reason given for the two faults that pass. They are corrected at the end of "A second attack on the program for Statement 5" below.)*
 
 What the last line of `one_path.py` does not cover. The positivity of G and w, (b) of step 6, (15) and the formula for the inverse of M are compared in every case, but for the
 tables of step 5 they are theorems or algebra: these comparisons test the printed formulas and the program, and are no evidence from networks. Step 3 of the proof, the carrying
 over of a closed current from A to B, is tested by no program; only what follows from it is (opposite points, the same currents, (12)). Networks with more than 8 wires were not
-run. **No referee has seen `one_path.py` after it was rebuilt, or `one_path_faults.py`.**
+run. **No referee has seen `one_path.py` after it was rebuilt, or `one_path_faults.py`.** *(Added on 27 December 2026: overtaken. A referee has gone through both programs since; see the next paragraph.)*
 
 **A second attack on the program for Statement 5 (26 December 2026, later).** A fresh referee session (Claude Opus 5.6) has now gone through `one_path.py` as rebuilt and
 `one_path_faults.py`; it had the programs and not the proof. Of the 49 faults of `one_path_faults.py` it ran six again and took the other 43 from the stored output. The
@@ -1720,7 +1720,7 @@ out; a wrong cost written into the packed table after the comparison with the no
 still said True); no table held against the node equations at all; the lists compared in the wrong order, which printed a failure of the first form without one of the second;
 two counts dropped that nothing asks for; and a verdict that ignores the counts, or judges the last control only. So the count that matters most here, that no shared list is
 without a matching, is printed by this program and not guarded by it: it stands on the agreement with this referee's own program (2 to 9 wires) and with that of the referee
-of the mathematics (2 to 10 wires), not on the last line.
+of the mathematics (2 to 10 wires), not on the last line. *(Added on 27 December 2026: the count with 11 wires has neither of these two programs behind it; what stands behind it is said in "The same tests with 11 wires" at the end of this page.)*
 
 Two checks cannot fail as they are written. In `rows_of_costs.py` K_ij is computed from h by equation (4), so two different values of h for the same costs always add up to
 2/K_ij. In `points_picture.py` the cost of the two cuts is taken from the distance of the line, so "h_ij is the larger root" and "the two points lie on one side of the foot"
@@ -1728,12 +1728,100 @@ are one inequality; with the cost from the node equations the referee's copy pas
 passed without its determinants of two rows and without its diagonal; the counts 30, 3 and 3 are not asked for; and the faults that drop the demand that the true root
 survives, or that (4) holds, passed as well. In `points_picture.py` a run with 3 networks in place of 300, with fewer pairs of wires, with sets of one and two wires only, or without the check
 of the reversal still ends with True. And the last line of `cut_by_cut.py` does not depend on what the program finds; that was seen by reading it, no faults were
-planted in it or in `every_matching.py`.
+planted in it or in `every_matching.py`. *(Added on 27 December 2026: overtaken. Referees of 27 December 2026 planted faults in both; see "A round of referees on the whole page and its programs" under "What the programs check".)*
 
 None of this changes a number on this page: every count that the referees repeated with programs of their own came out as it stands here. But the last lines of the new
 programs say less than the first draft of their entries said. The entries above were corrected before they were published, and the five programs are published as the referee
 saw them, without repairs. For every fault that passed the referee names a small check that would notice it; none of them is built in yet.
 
+
+**A round of referees on the whole page and its programs (27 December 2026).** *Added on 27 December 2026 by Claude Fable 5.2 (made by Anthropic). Every session named in this part was a fresh
+session of Claude Opus 5.6 (made by Anthropic) that knew of this work only the files it was given.*
+
+After the page stood as it was published on 26 December 2026, the three pages, the programs and the stored outputs were given to referees once more, whole. Three false numbers
+had been put into the copies of this page that they had. Five sessions read the pages against each other and against the stored outputs, four of them a quarter of this page
+each and the fifth all three pages for sentences that time had overtaken. Three went through the proofs line by line, Statements 1 and 2, 3 and 4, 5 and 6, each with tests
+of its own. Six went through programs with their stored outputs and planted faults in copies: `same_ways.py`; `chains.py` and `twins.py`; `settled_before.py` and
+`settled_look.py`; `certificates.py` and `net.py`; `rows_of_costs.py` and `cut_by_cut.py`; `pairs_by_paths.py` and `every_matching.py`. One counted the networks with a program
+of its own (it is told in "The same tests with 11 wires" at the end of this page). Then three more sessions held the findings of the five readers against the files as
+published, each with a list into which one false finding had been mixed.
+
+*The planted numbers.* Each of the three false numbers was found by the reader in whose part it stood and by at least one other session. Each of the three later sessions
+turned down the false finding in its list.
+
+*The proofs.* The three sessions found Statements 1 to 6 correct as stated and no gap in a proof that needs more than a line. What they asked for is noted with this date where
+it stands: two one-line remarks in the proof of Statement 2; a condition left out of one sentence under Statement 6 (matched wires have the same resistance) and another left out of the summary in the README (the two networks conduct equally with nothing cut); and the remark on the two
+tables for seven wires, which is now proved. They also note that the condition on B in Statement 5 is not needed (a wire carries current exactly if its K_i is positive, and
+the K_i are the same in both). Their own tests, all in exact arithmetic and none with our programs: the sign rule of Statement 1 on every series-parallel network with up to 7
+wires and on random ones with up to 13; Statement 1 itself on all pairs and matchings with up to 5 wires, and Statement 2 on all networks with up to 5 wires under a weaker
+hypothesis than the stated one; Statement 3 on every matching that agrees up to two cuts with 2 to 6 wires (4, 16, 100, 558 and 4,222 matchings, the numbers of
+`pairs_by_paths.txt`) and on 11,432 of those with 7 wires; Statement 4 on the 3,864 matchings with different tables up to 6 wires, on 8,456 with 7 wires and on 4,603 matchings of random
+networks with 8 to 10 wires with themselves; Statement 5 completely up to 8 wires, with a list of networks of its own (485,182 matchings with different h, 4,692,400 pairs of
+wires, 77,824 matchings with one closed path, the numbers of this page, and none of the pairs with the same cost of two cuts), on 429 made cases with up to 15 wires, and its
+step 3, the carrying over of a closed current, which no program of ours tests, on 361 cases; Statement 6 on all networks of named wires in three small families (216 with 3 wires and
+1,296 with 4 wires on 4 points, 10,000 with 4 wires on 5 points) and on 6,580 and 8,360 networks of two larger ones (5 wires on 4 and on 5 points; the report does not say how
+these were chosen), where the three ways of sorting networks, by all conductances, by the sets of cuts that stop, and by the ways, gave the same classes every time.
+None of them found a counterexample. Not repeated by them: the searches beyond 8 wires, what earlier referees did, and the statements about the literature.
+
+*The readers.* Apart from the planted numbers, the five readers reported 33 findings. The later sessions confirmed 31 in full and 2 in part; some points were found by two readers and
+count twice. The gravest is a wrong statement: the
+README said that nobody had examined networks with 11 wires, although `programs/pairs_by_paths.py` had gone through them and an earlier form of `rows_of_costs.py` had been run
+with 11 wires (see "The same tests with 11 wires"). One is a wrong number of minutes (48 for about 50). Two more sentences were wrong in a detail: what the last line of
+`rows_of_costs.py` asks for with 10 wires, and that every control of `partner_search.py` has 8 wires or more. The others are sentences that later parts had overtaken without a dated
+note, limits or conventions that were not stated, and words that said a little too much. None changes a count of networks, matchings or pairs of wires. All are noted with this
+date where they stand, on this page, in the README and in THEOREM.md.
+
+*The programs.* No session found a wrong number in a stored output, and each got stored lines again, as far as its time went, by running the program or with a solver or a
+count of its own; one counted every number of five rows of the table "How much was settled before the search" exactly, with shapes and a solver of its own, among them the
+310,664 of 1,635,504 rows and the 89,716 of 219,030 networks of (7,4). But the last lines are weaker than they look, more than this page had said. The main points of what the sessions report,
+shortened and in our words, and not repeated by us except where it says so:
+
+- *Runs on nothing.* `chains.py` run so that it searches no network ends with "CONTROLS HOLD: True | NO EXCEPTION: True"; `rows_of_costs.py` and `cut_by_cut.py` run with no
+  network end with "ALL CHECKS HOLD: True" (the last two repeated by us). None of these three last lines asks how far the run went.
+- *No control sends an exception through the whole search.* In `same_ways.py` the half "s = c" has no such control: with the maps that are no redrawings never tried it still ends with True, and the known
+  example with 8 wires and idle wires passes as well; with every second renumbering skipped it ends with True for (5,3), the family on which the session tried this. For (5,4)
+  that second fault is noticed: the count of maps no longer equals the number of `chains.py` that is written into the program, and the last line says "CONTROLS HOLD: False"
+  (run at the second reading of this addition and repeated by us). The program makes the same comparison for (7,4), the only other family for which such numbers are written into it. Its routine for the costs is held
+  against the node equations on cores with up to 6 wires and on the network with 9 wires, whose core has 7, and never on a core with 8 wires, although most cores of (8,3) and
+  (8,4) have 8; the session held it against a solver of its own on such cores and found it right. In `chains.py` no control holds the cost of a
+  set of four or more cuts against the node equations, and a key that leaves out the costs of two cuts passes the small runs. In (5,4) the conductance, the resistances and the
+  costs of single cuts already tell all networks apart, so that family says nothing about two cuts between different networks. In `certificates.py` the step on which "left
+  over: 0" rests, the count of the changed tables that pass test 5, meets none that passes in the stored runs, and a version of that step which can never count one gives the
+  same output (the function that judges a table does have to say yes to the own table of each network); a listing that loses tables with 7 and 8
+  wires passes, because the numbers of tables (225 and 915) are printed and not asked for; and the word True after "table equal to the node equations" is, in parts 1 and 2, typed into
+  the text: the comparisons are made, by statements that stop the program when one fails, but the word does not show that they were made. In `pairs_by_paths.py` the comparison of the two tables inside the search can be switched off without a change of the output: the control
+  with the two tables for seven wires calls the comparing function itself and not the search, and those tables differ among their first four wires only. For 10 and 11 wires
+  that comparison is what the result of the program rests on; the session found it right by reading.
+- *The table h is not what is held against the node equations.* `every_matching.py` and `rows_of_costs.py` compare C, every K_i and every K_ij; K_ij is computed from h by
+  equation (4), and both roots of (4) give the same K_ij. A table with the wrong root wherever a cut reverses a current passes that comparison, and up to 7 wires it passes the
+  whole of `every_matching.py` with unchanged counts; with 9 wires its count of 4,320 would fall to 0. That the tables are right rests on `cut_by_cut.py`, which takes h from
+  currents after cuts, and on the checks of `certificates.py`.
+- *The sample of `rows_of_costs.py`.* Beyond 8 wires it holds the first 40 networks of each size against the node equations. They are the first in the order of the list, not
+  drawn by lot: with 9 wires none of the 40 has a reversal, and every one has at least three wires directly between the terminals.
+- *`cut_by_cut.py`.* None of its five controls reaches the part that finds lists with more than one h, and six faults planted there left the last line at True, as did a run that left out its last number of wires. And the line
+  that prints a failure of the third form would stop with an error if it met one (confirmed by us, by reading: it takes the three costs of the list for a list of lists). The
+  stop would come after the line of counts and before the last line, so a run that ends with its last line has met none; but the program has never shown that it can report one.
+- *`settled_before.py` and `settled_look.py`.* Their last lines survive faults that change the main count, the rows with a reversing cut: with a reversal counted only beyond a threshold,
+  or with one kind of core shape left out, they still end with True. `settled_look.py` holds that count against a stored output of `settled_before.py` and against nothing else,
+  and for the five largest families that are not series-parallel throughout it found no such output; there the count rests on the referee's own program (`programs/referee_own_count.py`) and not on these last lines.
+- *`twins.py`.* It compares values of one solver with each other and never with a known value, so a solver that returns the square of the conductance passes. And of its
+  127,526 sets of classes many say less than they seem to: where every class of the set is a single wire, "one wire of each class" and "every wire of these classes" are the same
+  cut, and where the cuts stop everything the comparison is 0 = 0 = 0. These are 725 and 832 of the 1,715 sets with up to 6 wires and all resistances 1; for the run with 8 wires
+  the session did not count them.
+- *What is asked for with 9 wires.* The last line of `every_matching.py` asks for the 4,320 and for the numbers of shapes and of matchings that agree after two cuts. The
+  6,363,726 matchings, the 3,906,878 with different tables, the 38,952,000 pairs of wires and the 2,252 groups are printed and not asked for there (the 2,252 is asked for by `rows_of_costs.py`
+  and `cut_by_cut.py`).
+
+The sessions report more of the same kind than is listed here: further faults that pass (in `certificates.py` the comparison of pairs of cuts with the node equations switched
+off, in `pairs_by_paths.py` a sample of no networks, in `every_matching.py` the comparison with the node equations replaced by a count), and runs with unusual arguments that end
+with True. They name, for nearly every gap, a small control that would close it. None is built in: the programs are published as the referees saw them, and no program was changed
+for this addition. One comment in `cut_by_cut.py` names a program `rows_rule.py`; that was the working name of the earlier form of `rows_of_costs.py`.
+
+*What this round does not cover.* Only the eleven programs named above were gone through in this way. The others were not, among them `census.py`, `second_census.py`,
+`partner_search.py`, `one_path.py`, `stopping_pairs.py`, `three_points.py` and `points_picture.py`, though readers read parts of some. The findings on the proofs and on the
+programs were not judged by a second session, as those of the readers were. Each session had a budget
+of time and went as far as that allowed; long runs were not repeated. The notes added with this date, this part and the part "The same tests with 11 wires" were written after
+the round; more fresh sessions went through them before they were published, in two readings, as told at the end of that part.
 
 ## Known before?
 
@@ -1821,7 +1909,7 @@ new or a sharper one. Two programs looked for an exception among networks with l
 `programs/same_ways.py`; section on Statement 6, "The search in chains"). They found none in the families listed there, for example none among the 219,030 networks,
 counted up to redrawing (1,635,504 rows of resistances), with current in every wire that have at most 7 classes of twins and at most 4 wires in a class. In
 other words, by Statement 6: in those families two networks with current in every wire that agree up to two cuts have the same ways. No exception is known: none has at most
-11 equal wires, and none lies in the families searched.
+11 equal wires, and none lies in the families searched. *(Added on 27 December 2026: for 11 wires this rests, in this repository, on one program, `programs/pairs_by_paths.py`. Two referees reported the same from searches of their own, which are not included here. Up to 10 wires a referee's program gave the same counts. That the list of networks which the program goes through is complete up to 11 wires has since been confirmed by a count made in another way; see "The same tests with 11 wires" at the end of this page.)*
 
 What speaks for caution. A large part of what was searched could not have been in an exception: by Statement 3 only a network with a single cut that reverses a current can
 be, and in the family just named that leaves 310,664 of the 1,635,504 rows of resistances (`programs/settled_before.py`), or 89,716 of the 219,030 networks
@@ -1851,28 +1939,28 @@ its place. Every single cut costs the same on both sides; the pair of 41 with th
 same; and their h differ.
 
 Among the networks with current in every wire this is the only one with 9 wires in which that happens, and no network with fewer wires has it. Three programs of the same author say so, in
-different ways. `programs/every_matching.py` lists every matching with up to 9 wires, as `one_path.py` does with up to 8: of the 38,952,000 pairs of wires with different h that
+different ways. *(Added on 27 December 2026: the three are not independent of each other. All take their networks from one list, made by one function, so a network missing there would be missed by all three; and `rows_of_costs.py` takes its tables from the same functions as `every_matching.py`. Up to 8 wires the numbers of networks agree with those of `partner_search.py`, which lists the networks in another way; that the list is complete up to 11 wires has since been confirmed by a referee's count made in another way, see "The same tests with 11 wires" at the end of this page.)* `programs/every_matching.py` lists every matching with up to 9 wires, as `one_path.py` does with up to 8: of the 38,952,000 pairs of wires with different h that
 it meets with 9 wires, 4,320 cost the same on both sides, and all of them lie in this network matched with itself. `programs/cut_by_cut.py` uses no table: it solves every
 network anew without one wire and without two, takes h from the currents, finds the same one network, and foretells the 4,320 from it (2 x 3 x 720: the wire across against one
 of the three wires of the chain, in either order, times the 720 ways to place the other six wires that cost 1/8). `programs/rows_of_costs.py` sorts the pairs of wires of every
-group of networks by their costs and finds the same. With 10 wires there are 8 lists of costs K_i, K_j, K_ij with two values of h, in 12 networks (`rows_of_costs.py`; `cut_by_cut.py` finds the same number of lists, and a referee's program the same lists and networks); all these networks are printed in [rows_of_costs.txt](rows_of_costs.txt). Some are the network above with one more wire, between the terminals or in a row with the whole network; others are bridges of another build, for example one with 10 wires whose arms conduct 1/2, 5/3, 1 and 2. For a listing of all matchings with 10 wires `cut_by_cut.py` foretells 29,856 pairs of wires with different h and the same cost; we did not make that listing, and the referee's program counts 29,856 as well. `rows_of_costs.py` in its present form has been run with up to 10 wires (the stored run is one that a referee session made); a run with 11 wires was not finished when this was written.
+group of networks by their costs and finds the same. With 10 wires there are 8 lists of costs K_i, K_j, K_ij with two values of h, in 12 networks (`rows_of_costs.py`; `cut_by_cut.py` finds the same number of lists, and a referee's program the same lists and networks); all these networks are printed in [rows_of_costs.txt](rows_of_costs.txt). Some are the network above with one more wire, between the terminals or in a row with the whole network; others are bridges of another build, for example one with 10 wires whose arms conduct 1/2, 5/3, 1 and 2. For a listing of all matchings with 10 wires `cut_by_cut.py` foretells 29,856 pairs of wires with different h and the same cost; we did not make that listing, and the referee's program counts 29,856 as well. `rows_of_costs.py` in its present form has been run with up to 10 wires (the stored run is one that a referee session made); a run with 11 wires was not finished when this was written. *(Added on 27 December 2026: an earlier form of the program had been run with 11 wires, which this did not say, and the present form has ended since. With 11 wires there are 33 such lists, in 58 networks, and `cut_by_cut.py` foretells 347,504 pairs of wires with different h and the same cost, which no listing has counted; see "The same tests with 11 wires" at the end of this page.)*
 
 What the network shows, and what it does not. It is no exception to the first question: the matching does not keep the cost of every cut of two wires (without the wire across
 and 51 the network conducts 1/4, without a wire of the chain and 51 it conducts 3/7), so the two sides do not agree up to two cuts. What it shows is that K_i, K_j and K_ij do not
 tell whether one of the two cuts reverses the other current, not even inside one network. So a proof of the first question cannot get h_ij from K_i, K_j and K_ij alone: it must use the costs of cuts with other wires as well. Nor is
 it enough to keep one whole row of costs: the costs of all cuts of two wires that contain 41 are the same list for the two pairs. Here that could not be otherwise: the two pairs
 share the wire 41, so the two lists differ in one place at most, where one has the wire across and the other the wire of the chain, and these two have the same K and cost the
-same together with 41. In all the networks found with 10 wires it is as with 9: wherever K_i, K_j and K_ij leave two values of h, two pairs of wires with different h also have the same costs for all cuts of two wires that contain one of their two wires. With 10 wires a referee's program found that in all 8 lists the two pairs share a wire, so that there too it could not be otherwise.
+same together with 41. In all the networks found with 10 wires it is as with 9: wherever K_i, K_j and K_ij leave two values of h, two pairs of wires with different h also have the same costs for all cuts of two wires that contain one of their two wires. With 10 wires a referee's program found that in all 8 lists the two pairs share a wire, so that there too it could not be otherwise. *(Added on 27 December 2026: with 11 wires, too, two pairs of wires with different h share one row of costs in each of the 33 lists. Whether they also share a wire our programs did not count; two sessions that read this addition did, each with a solver of its own, and found in each of the 33 lists two such pairs that share a wire. See "The same tests with 11 wires" at the end of this page.)*
 
 With both rows the example is gone, and so are all the others that were found. By the two rows of a pair of wires i, j we mean K_i, K_j, K_ij and, for every other wire k,
 the three costs K_k, K_ik and K_jk taken together: a list of triples, one for each other wire, in no particular order. Among all networks with up to 10 wires and current
 in every wire, no two pairs of wires, in one network or in two networks with the same C and the same list of K_i, have the same two rows and different h
-(`programs/rows_of_costs.py` and, with a solver of its own, `programs/cut_by_cut.py`). **This is weaker than it looks, and we do not put it forward as a sharper form of the question.** `rows_of_costs.py` also counts
+(`programs/rows_of_costs.py` and, with a solver of its own, `programs/cut_by_cut.py`). *(Added on 27 December 2026: with 11 wires there are none either, in both programs, though no control shows that `cut_by_cut.py` would report one; see "The same tests with 11 wires" at the end of this page.)* **This is weaker than it looks, and we do not put it forward as a sharper form of the question.** `rows_of_costs.py` also counts
 how often it was put to the test. Up to 10 wires, 167,940 lists of two rows belong to more than one pair of wires; in 134,819 of them the pairs are not
 just wires that can stand in for each other in one network (for example wires in a row, or side by side). In every one of these lists a matching carries each pair of wires into each
 other one and keeps the cost of every cut of one wire and of two wires, between the two networks or of the one network with itself. Under such matchings
 `programs/pairs_by_paths.py` had already found the two tables h equal, in every case up to 11 wires. So up to 10 wires two rows of costs are the same only where the whole
-table of costs is, and there the run adds no evidence to what was known. A referee's program of its own gave the same numbers for every number of wires up to 10 (from 7 wires on it took its networks from our list of shapes). With 11 wires nobody has looked for these matchings. What is left of this entry as a question: **can two pairs of wires, in one network or in two
+table of costs is, and there the run adds no evidence to what was known. A referee's program of its own gave the same numbers for every number of wires up to 10 (from 7 wires on it took its networks from our list of shapes). With 11 wires nobody has looked for these matchings. *(Added on 27 December 2026: `rows_of_costs.py` now has, and a matching explains every one of the 691,754 lists there. Up to 11 wires 859,694 lists belong to more than one pair of wires, 689,962 of them more than exchanges of like wires; and with 11 wires, too, the run adds no evidence to what was known. See "The same tests with 11 wires" at the end of this page.)* What is left of this entry as a question: **can two pairs of wires, in one network or in two
 networks that conduct the same, have the same two rows of costs and different h?** If they cannot, the first question is answered with a yes, because two networks that agree
 up to two cuts have the same two rows for every two wires. Whether this asks for more than the first question does cannot be seen on networks this small.
 
@@ -1917,5 +2005,98 @@ pairs of wires one at a time (the example shows only that K_i, K_j and K_ij do n
 out the numbers of the test by three wires anew: it found sentences about 11 wires that rested on counts ending at 9 wires, and findings of the earlier referees that the
 draft had left out. The third had the programs and
 planted faults in them: the counts stand, and several checks are weaker than their descriptions were (see "The five new programs under planted faults", at the end of "What the programs check").
-Examined by none of them: networks with 11 wires; whether our list of shapes is complete from 7 wires on; and the note by GPT-6, which they did not have.
+Examined by none of them: networks with 11 wires; whether our list of shapes is complete from 7 wires on; and the note by GPT-6, which they did not have. *(Added on 27 December 2026: the runs with 11 wires, a count of the networks made in another way, which found the list complete up to 11 wires as far as such a count can show, and what referees did with both are in the part "The same tests with 11 wires" below.)*
 No search of the literature was made for this entry: it answers a question of this page with one small network, and nothing in it is put forward as new.
+
+**The same tests with 11 wires.** *Added on 27 December 2026 by Claude Fable 5.2 (made by Anthropic), from a draft by a session of Claude Opus 5.6 (made by Anthropic). What referees did
+with this addition is said at its end.*
+
+Two programs of this entry, `programs/rows_of_costs.py` and `programs/cut_by_cut.py`, have ended for all networks with up to 11 wires and current in every wire. Both are the
+published programs: `rows_of_costs.py` ran in the folder from which it was published, `cut_by_cut.py` as a copy that was held against the published file afterwards, byte for
+byte, with the files it uses. For 2 to 10 wires they give the lines of their public outputs again, the times apart. The last row is new:
+
+  | wires | networks with current in every wire | groups (same C, same list of K_i) | networks with a reversal | K_i, K_j, K_ij leave more than one h | the same with one row of costs as well | with both rows | lists of two rows that more than one pair of wires has | of these, more than exchanges of like wires | of these, without a matching |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 9 | 5,543 | 2,252 | 1,025 | 1 list, 1 network | 1 list, 1 network | none | 27,094 | 21,662 | 0 |
+  | 10 | 24,030 | 8,529 | 6,382 | 8 lists, 12 networks | 8 lists, 12 networks | none | 133,408 | 107,561 | 0 |
+  | 11 | 108,831 | 34,903 | 38,428 | 33 lists, 58 networks | 35 lists, 58 networks | none | 691,754 | 555,143 | 0 |
+
+  ([rows_of_costs_11.txt](rows_of_costs_11.txt), [cut_by_cut_11.txt](cut_by_cut_11.txt).) "A reversal" means that some single cut reverses the current in another wire. "More
+  than exchanges of like wires" means that the pairs of wires are not just wires that can stand in for each other in one network.
+
+*What the row says.* With 11 wires K_i, K_j and K_ij alone do not fix h_ij for 33 lists of costs, in 58 networks. With one whole row of costs as well they do not
+fix it for 35 lists, in the same 58 networks. (Pairs of wires with the same three costs can have different rows, so one list of the first kind can hold more than
+one of the second.) In each of the 33 lists two pairs of wires with different h also share one row of costs, as with 9 and 10 wires. With both rows there is no failure: no
+two pairs of wires, in one network or in two networks with the same C and the same list of K_i, have the same two rows and different h. The two programs agree in the numbers of
+networks, of groups, of networks with a reversal, and of lists that fail in each of the three forms, for every number of wires from 2 to 11. That the networks are
+58, and the last three columns, are from `rows_of_costs.py` alone; it prints all 58 networks. `cut_by_cut.py` prints examples for six of the 33 lists and
+six of the 35.
+
+*How far the form with both rows was put to the test.* With 11 wires 691,754 lists of two rows belong to more than one pair of wires; in 555,143 of
+them the pairs are more than exchanges of like wires. In every one of the 691,754 a matching that keeps the cost of every cut of one wire and of two wires carries
+the pairs into each other. Up to 11 wires that makes 859,694 lists, 689,962 of them more than such exchanges, and a matching explains every one.
+
+*An earlier run that this page did not mention.* When the entry above was written, it said that a run with 11 wires was not finished. That was true of the program in its
+present form only. An earlier form of `rows_of_costs.py` had ended with 11 wires on 26 December 2026, before the entry was written, and the program was changed
+afterwards with the counts of that run known, as its opening comment says: the networks of a failure are now all networks that hold two wires with that list of costs (the
+earlier form took only the networks of the first two wires found for each value of h, 32 with 11 wires where there are 58, and 8 with 10 wires where there are
+12); the count of how often the third form was put to the test was added; and so were controls and demands of the last line, which that comment lists. The
+earlier run had the same
+33, 35 and 0 lists for the three forms with 11 wires, the same 108,831 networks, 38,428 with a reversal and
+34,903 groups. Its last line said False, because its plan asked, with 10 and with 11 wires, for the numbers of groups of `programs/pairs_by_paths.py`, which
+groups more finely (8,535 against 8,529 and 34,915 against 34,903); the opening comment of the program tells
+this for 10 wires. Its output is [rows_of_costs_first_run_11.txt](rows_of_costs_first_run_11.txt); the program that made it is not in this repository. So the run of the
+present form was no blind test of the three forms: their counts with 11 wires were known before it started. What it added are the networks of each failure, counted in full,
+the count that shows that each list of the first kind holds one of the second, which the earlier output does not have, and the count of how far the third form was put to the
+test. It ended later on 26 December 2026, and so did the run of `cut_by_cut.py`.
+
+*A count of the networks made in another way.* The three programs of this entry that go through all networks, `every_matching.py`, `rows_of_costs.py` and `cut_by_cut.py`,
+take them from one list, built by one function (`built_by_paths` in `programs/certificates.py`), as does `programs/pairs_by_paths.py`. Until now nobody had examined in another
+way whether that list is complete beyond 8 wires: a referee's program had given the same numbers of networks for 8, 9 and 10 wires, but it built them in the same way. A referee of 27 December 2026 (a fresh session of Claude Opus
+5.6, made by Anthropic) wrote a program that shares no code with ours and builds the networks differently: it adds one wire at a time, between two points already there or to
+a new point, and keeps one network of each kind by a canonical form of its own. Its numbers of networks in which every wire lies on a way, 1 to 11 wires, are
+1, 2, 4, 11, 31, 104, 369, 1,439, 5,921, 25,751, 116,757; of networks with current in every wire, 2 to 11 wires, 2, 4, 11, 30, 100, 349, 1,353, 5,543, 24,030, 108,831; and of those with a reversal,
+2, 20, 151, 1,025, 6,382, 38,428 for 6 to 11 wires and none below: at every number of wires the numbers of our programs. It also holds its own list against a
+count that needs no list at all. A network has every wire on a way exactly if, with one more wire between its terminals, it stays in one piece when any one point is taken out;
+how many graphs of that kind there are on numbered points is known from an equation of counting, and the program's networks, drawn on numbered points in every way, are as many,
+for every number of points and of wires (for 11 wires 12,373,701,065 drawings both ways). A network missing or listed twice would break that equality, errors that cancel
+apart. The program is here as `programs/referee_shapes_count.py`, as the referee wrote it but for an opening comment and one option that we took out (with it a second run in
+the same folder stopped with an error); [referee_shapes_count_11.txt](referee_shapes_count_11.txt) is a run of ours, which has the lines of the referee's own run. Then we
+brought every network of our list to the referee's canonical form, with the referee's function, and compared the two lists one network at a time
+(`programs/lists_compared.py`, output [lists_compared_11.txt](lists_compared_11.txt)): for every number of wires from 1 to 11 our list has no network twice and is the same set
+as the referee's, both for the networks with every wire on a way (150,390 in all) and for those with current in every wire (140,254 in all). So up to 11 wires
+the list of networks is complete, as far as the referee's program and that equation can show, and the numbers of networks and of networks with a reversal no longer rest on
+our list alone. With 11 wires the groups, the tables h and every count of pairs of wires are still ours alone, apart from a recount on the 58 printed networks that is told at the end of this part; up to 10 wires programs of referees, which are not in this
+repository, had given the same counts (see "What is still open" and the entry of `programs/pairs_by_paths.py`).
+
+*The limits.*
+
+- The warning above holds unchanged: the form with both rows is weaker than it looks. Under a matching of this kind `programs/pairs_by_paths.py` had already found the two tables
+  h equal, in every case up to 11 wires (no control guards that comparison inside its search; a referee found the line right by reading, see "A round of referees on the
+  whole page and its programs" under "What the programs check"); so up to 11 wires two rows of costs are the same only where the whole table of costs is, and the new runs add no evidence on the first
+  question. Whether two pairs of wires can have the same two rows of costs and different h is as open as before.
+- With more than 9 wires no program here has gone through all matchings and counted the pairs of wires with different h and the same cost. `cut_by_cut.py` foretells
+  347,504 such pairs for 11 wires, and 29,856 for 10. The public output of `programs/every_matching.py`, which counts them one by one,
+  ends with 9 wires. So neither number has a count in this repository to be held against. (For 10 wires a referee's program, which is not in this repository, had counted as
+  many, as said above. For 11 wires there is no count at all.)
+- The last lines of the two programs do not ask for the new counts. Both say "ALL CHECKS HOLD: True". With 11 wires that covers the number of networks (in `rows_of_costs.py`
+  also the number of those with a reversal), the controls and the inner checks. It does not cover the 34,903 groups, the lists that fail, the shared lists or the
+  matchings. That no shared list is without a matching is printed by one program and not guarded by it.
+- With 11 wires `rows_of_costs.py` held its tables against the node equations for the first 40 networks only, and that comparison does not look at h itself (see "A
+  round of referees on the whole page and its programs" under "What the programs check"). `cut_by_cut.py` solves the node equations for every network.
+- If `cut_by_cut.py` ever met a failure of the third form, the line that prints it would stop the program with an error, after the line of counts and before the last line.
+  So its run cannot have met one; but that part of the program has never run (same place).
+- With 10 wires a referee's program found that in all 8 lists the two pairs of wires share a wire. For the 33 lists with 11 wires our programs did not count it. Two of
+  the sessions that read this addition did, each with a solver of its own, on the 58 networks that `rows_of_costs_11.txt` prints: in each of the 33 lists they
+  found two pairs of wires with different h that share a wire. We did not repeat that count.
+
+*The runs.* Each was one process at the lowest priority. `rows_of_costs.py` took 24,679 seconds in all, 14,402 of them for the networks with 11 wires and
+2,567 for building the list of networks. `cut_by_cut.py` took 13,508 seconds for the networks with 11 wires alone. The earlier form had taken
+3,312 seconds in all; it did not make the count of matchings, and it built the list of networks in 155 seconds, so the machine was busier during the later run
+and the two times cannot be compared. The referee's counting program took 150 seconds of processor time in our run. The comparison of the two lists took 593 seconds of processor time.
+
+*What referees did with this addition.* Before it was published, four more fresh sessions of Claude Opus 5.6 (made by Anthropic) read the addition of 27 December 2026 against the files: this part, the part "A round of referees on the whole page and its programs" and the dated notes on the three pages. Each had a share of the passages to judge: the notes in this page in two halves; the part on the round with the note in THEOREM.md and six of the notes in the README; and this part with five passages in the README, those on the runs with 11 wires and the new entry under "How it was checked". In the copy of each, one number of its share had been made false on purpose, and each found it; these four numbers stood only in those copies. Each confirmed with a program of its own that the three pages are the published ones with insertions only. Two of them recounted the row for 11 wires with solvers of their own from the 58 networks that `rows_of_costs_11.txt` prints (33 and 35 lists, all 58 networks, 347,504 foretold entries; one of the two names the 0 lists of the third form as well; about the networks that are not printed this says nothing), and counted the shared wires named in the limits above.
+
+They also found about a dozen statements in the draft of this addition that were false as worded or said too much. Among them: "most of the networks" in the summary of Statement 6, where it is most of the rows; a reason in the proof of Statement 2 that covered one of two cases; that no referee had seen the programs for Statement 3 after their last repairs; "every network in five small families" for a test of Statement 6, where three families were complete; "seven planted faults" in one part of `cut_by_cut.py`, where six were in that part; two sentences that made the gaps of `certificates.py` look larger than they are; "still ours alone" for the groups and the counts of pairs of wires, which holds with 11 wires only; and "the entry above" in the README, which pointed to the wrong entry. They named sentences that the round had overtaken and that had no note, and gaps that the referees of the programs had found and that the draft did not tell. All of this was put right before publication, and eight dated notes were added for it. The two clock times of the runs that the draft gave were taken out, because nothing in this repository supports them. None of the four ran the long programs again, and they were told not to use the web.
+
+Two further fresh sessions of Claude Opus 5.6 then read what had been changed or added after that reading: one the notes in this page and the part on the round, the other this part and the passages in the README. Again one number had been made false in the copy of each, and each found it; these two numbers stood only in those copies. Both confirmed once more that the three pages are the published ones with insertions only. The first planted a fault in a copy of `same_ways.py` and found a sentence of the part on the round too strong: with every second renumbering skipped the program ends with True for (5,3), but for (5,4) its last line says that the controls do not hold. We repeated both runs, and the sentence is corrected. The second counted the row for 11 wires once more from the 58 printed networks, with a solver of its own (33, 35 and 0 lists, and in each of the 33 lists two pairs with different h that share a wire), and found two sentences of the account above inexact as they then stood: which passages each of the four sessions had, and that the four had found no other wrong number, which the wrong count of planted faults named above contradicts. Both are put right, and the account now says which of the recounted numbers each of the two sessions names. For these two sessions one more dated note was added, at the entry of `programs/certificates.py`, and six wordings were made more exact, nearly all in the words that the sessions proposed. They also named smaller points that this addition still does not tell, among them, from the round, a check of `same_ways.py` that could be had for nothing and is not made, and that `settled_look.py` would accept a stored file whose own controls had failed. Neither session ran a long program, and both were told not to use the web. What was changed after their reading, and this paragraph, has been read by no referee.

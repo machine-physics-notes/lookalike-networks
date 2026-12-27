@@ -28,7 +28,7 @@ The pair for k = 2 and the ladder (k ≥ 2) are built in these two ways and reac
 outside them, and 18N + 4 wires are enough.
 
 **Open: which power of N is right for k ≥ 2?** It is exactly 1 or at least 2. Suppose there is, for some k, a single pair with (a) such that some k + 1 cuts stop the first network completely and no k + 1 cuts stop the second. Then a long strong line in front of both gives (b) for every N, with a number of
-wires in proportion to N. If there is no such pair, (e) applies to all, and at least the order N² is needed. For k = 1 there is one, the two stations below. For k = 2 we know none.
+wires in proportion to N. If there is no such pair, (e) applies to all, and at least the order N² is needed. For k = 1 there is one, the two stations below. For k = 2 we know none. *(Added on 27 December 2026: for k = 2 several kinds of pair have since been ruled out by proof, see [EXCLUSIONS.md](EXCLUSIONS.md), and small networks have been searched without finding one, see the [README](README.md) under "Open". Whether such a pair exists is still open.)*
 
 ## Three tools
 

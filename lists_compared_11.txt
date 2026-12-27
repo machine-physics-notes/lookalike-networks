@@ -1,0 +1,24 @@
+the referee's side, 1 wires: every wire on a way 1, current in every wire 1 | 8 s
+the referee's side, 2 wires: every wire on a way 2, current in every wire 2 | 8 s
+the referee's side, 3 wires: every wire on a way 4, current in every wire 4 | 8 s
+the referee's side, 4 wires: every wire on a way 11, current in every wire 11 | 8 s
+the referee's side, 5 wires: every wire on a way 31, current in every wire 30 | 8 s
+the referee's side, 6 wires: every wire on a way 104, current in every wire 100 | 9 s
+the referee's side, 7 wires: every wire on a way 369, current in every wire 349 | 10 s
+the referee's side, 8 wires: every wire on a way 1439, current in every wire 1353 | 13 s
+the referee's side, 9 wires: every wire on a way 5921, current in every wire 5543 | 33 s
+the referee's side, 10 wires: every wire on a way 25751, current in every wire 24030 | 102 s
+the referee's side, 11 wires: every wire on a way 116757, current in every wire 108831 | 172 s
+our side: list built up to 11 wires | 292 s
+1 wires: our list has 1 networks with every wire on a way, 1 different forms (no network twice: True); the same set as the referee's 1: True | with current in every wire 1, the same set as the referee's 1: True | 292 s
+2 wires: our list has 2 networks with every wire on a way, 2 different forms (no network twice: True); the same set as the referee's 2: True | with current in every wire 2, the same set as the referee's 2: True | 292 s
+3 wires: our list has 4 networks with every wire on a way, 4 different forms (no network twice: True); the same set as the referee's 4: True | with current in every wire 4, the same set as the referee's 4: True | 292 s
+4 wires: our list has 11 networks with every wire on a way, 11 different forms (no network twice: True); the same set as the referee's 11: True | with current in every wire 11, the same set as the referee's 11: True | 292 s
+5 wires: our list has 31 networks with every wire on a way, 31 different forms (no network twice: True); the same set as the referee's 31: True | with current in every wire 30, the same set as the referee's 30: True | 292 s
+6 wires: our list has 104 networks with every wire on a way, 104 different forms (no network twice: True); the same set as the referee's 104: True | with current in every wire 100, the same set as the referee's 100: True | 292 s
+7 wires: our list has 369 networks with every wire on a way, 369 different forms (no network twice: True); the same set as the referee's 369: True | with current in every wire 349, the same set as the referee's 349: True | 292 s
+8 wires: our list has 1439 networks with every wire on a way, 1439 different forms (no network twice: True); the same set as the referee's 1439: True | with current in every wire 1353, the same set as the referee's 1353: True | 294 s
+9 wires: our list has 5921 networks with every wire on a way, 5921 different forms (no network twice: True); the same set as the referee's 5921: True | with current in every wire 5543, the same set as the referee's 5543: True | 302 s
+10 wires: our list has 25751 networks with every wire on a way, 25751 different forms (no network twice: True); the same set as the referee's 25751: True | with current in every wire 24030, the same set as the referee's 24030: True | 347 s
+11 wires: our list has 116757 networks with every wire on a way, 116757 different forms (no network twice: True); the same set as the referee's 116757: True | with current in every wire 108831, the same set as the referee's 108831: True | 593 s
+THE TWO LISTS ARE THE SAME, NETWORK BY NETWORK, FOR 1 TO 11 WIRES: True

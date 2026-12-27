@@ -1,0 +1,24 @@
+compiled/loaded
+1 wires: kept rooted multigraphs 2 (children canonised 3) | every wire on a way 1 | CURRENT IN EVERY WIRE 1 | with a reversal 0 | drawings of the latter on 2 numbered points 1 | drawings of the way-list 1 | cpu 22 s
+2 wires: kept rooted multigraphs 7 (children canonised 9) | every wire on a way 2 | CURRENT IN EVERY WIRE 2 | with a reversal 0 | drawings of the latter on 3 numbered points 2 | drawings of the way-list 4 | cpu 22 s
+3 wires: kept rooted multigraphs 23 (children canonised 51) | every wire on a way 4 | CURRENT IN EVERY WIRE 4 | with a reversal 0 | drawings of the latter on 4 numbered points 9 | drawings of the way-list 22 | cpu 22 s
+4 wires: kept rooted multigraphs 88 (children canonised 233) | every wire on a way 11 | CURRENT IN EVERY WIRE 11 | with a reversal 0 | drawings of the latter on 5 numbered points 64 | drawings of the way-list 157 | cpu 22 s
+5 wires: kept rooted multigraphs 339 (children canonised 1187) | every wire on a way 31 | CURRENT IN EVERY WIRE 30 | with a reversal 0 | drawings of the latter on 6 numbered points 623 | drawings of the way-list 1387 | cpu 22 s
+6 wires: kept rooted multigraphs 1396 (children canonised 5804) | every wire on a way 104 | CURRENT IN EVERY WIRE 100 | with a reversal 2 | drawings of the latter on 7 numbered points 7816 | drawings of the way-list 14612 | cpu 23 s
+7 wires: kept rooted multigraphs 5915 (children canonised 29510) | every wire on a way 369 | CURRENT IN EVERY WIRE 349 | with a reversal 20 | drawings of the latter on 8 numbered points 118992 | drawings of the way-list 178520 | cpu 23 s
+8 wires: kept rooted multigraphs 26043 (children canonised 150572) | every wire on a way 1439 | CURRENT IN EVERY WIRE 1353 | with a reversal 151 | drawings of the latter on 9 numbered points 2148588 | drawings of the way-list 2477648 | cpu 27 s
+9 wires: kept rooted multigraphs 113830 (children canonised 759934) | every wire on a way 5921 | CURRENT IN EVERY WIRE 5543 | with a reversal 1025 | drawings of the latter on 10 numbered points 44749427 | drawings of the way-list 38457218 | cpu 42 s
+10 wires: kept rooted multigraphs 384229 (children canonised 2906284) | every wire on a way 25751 | CURRENT IN EVERY WIRE 24030 | with a reversal 6382 | drawings of the latter on 11 numbered points 1053458470 | drawings of the way-list 659492429 | cpu 100 s
+11 wires: kept rooted multigraphs 373769 (children canonised 3013066) | every wire on a way 116757 | CURRENT IN EVERY WIRE 108831 | with a reversal 38428 | drawings of the latter on 12 numbered points 27710297573 | drawings of the way-list 12373701065 | cpu 150 s
+labelled 2-connected simple graphs on 3,4,5,6 points: [1, 10, 238]
+1 wires: drawings of the way-list 1, by the block formula 1, equal for every number of points: True | cpu 150 s
+2 wires: drawings of the way-list 4, by the block formula 4, equal for every number of points: True | cpu 150 s
+3 wires: drawings of the way-list 22, by the block formula 22, equal for every number of points: True | cpu 150 s
+4 wires: drawings of the way-list 157, by the block formula 157, equal for every number of points: True | cpu 150 s
+5 wires: drawings of the way-list 1387, by the block formula 1387, equal for every number of points: True | cpu 150 s
+6 wires: drawings of the way-list 14612, by the block formula 14612, equal for every number of points: True | cpu 150 s
+7 wires: drawings of the way-list 178520, by the block formula 178520, equal for every number of points: True | cpu 150 s
+8 wires: drawings of the way-list 2477648, by the block formula 2477648, equal for every number of points: True | cpu 150 s
+9 wires: drawings of the way-list 38457218, by the block formula 38457218, equal for every number of points: True | cpu 150 s
+10 wires: drawings of the way-list 659492429, by the block formula 659492429, equal for every number of points: True | cpu 150 s
+11 wires: drawings of the way-list 12373701065, by the block formula 12373701065, equal for every number of points: True | cpu 150 s
